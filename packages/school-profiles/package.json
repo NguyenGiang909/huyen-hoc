@@ -1,0 +1,13 @@
+{
+  "name": "@huyen-hoc/school-profiles",
+  "version": "0.1.0",
+  "description": "Khẩu quyết tử vi theo hệ phái (nam phái, Trung Châu, Nghi Hải Hạ, khâm thiên tứ hóa, Lương phái) — adapter sang iztro Config",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "verify": "node --experimental-strip-types verify.mts"
+  },
+  "dependencies": {
+    "iztro": "^2.6.5"
+  }
+}

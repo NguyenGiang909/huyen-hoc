@@ -1,0 +1,14 @@
+import { astro } from 'iztro';
+const c = astro.withOptions({ type: 'solar', dateStr: '1990-05-15', timeIndex: 8, gender: 'male', language: 'vi-VN' });
+const p = c.palaces.find(x => x.name === 'Mệnh') ?? c.palaces[7];
+console.log('changsheng12:', JSON.stringify(p.changsheng12));
+console.log('boshi12:', JSON.stringify(p.boshi12));
+console.log('jiangqian12:', JSON.stringify(p.jiangqian12));
+console.log('suiqian12:', JSON.stringify(p.suiqian12));
+console.log('ages:', JSON.stringify(p.ages));
+console.log('decadal:', JSON.stringify(p.decadal));
+console.log('adjective count:', p.adjectiveStars?.length, 'sample:', p.adjectiveStars?.slice(0,6).map(s=>s.name).join(','));
+console.log('adj keys:', p.adjectiveStars?.[0] ? Object.keys(p.adjectiveStars[0]).join(',') : 'none');
+console.log('center fields:', Object.keys(c).filter(k => typeof c[k] === 'string' || typeof c[k] === 'number').map(k => k + '=' + c[k]).join(' | '));
+const starSample = p.adjectiveStars?.[0];
+console.log('adj star sample:', JSON.stringify(starSample));

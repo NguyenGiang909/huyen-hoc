@@ -1,0 +1,210 @@
+[
+ {
+  "key": "pair|夫妻|科|迁移",
+  "text": "1. Phối ngẫu tú tuệ hiện ra bên ngoài; 2. Hôn nhân có thanh danh tốt."
+ },
+ {
+  "key": "pair|迁移|科|夫妻",
+  "text": "1. Cựu tình xa xăm, hoặc tương tư hai nơi buồn; 2. Thêm Lộc thì dễ có một đoạn tình hồi trường đãng khí, lay động lòng người."
+ },
+ {
+  "key": "pair|夫妻|忌|迁移",
+  "text": "1. Phối ngẫu ngay thẳng có thừa, hôn nhân không giỏi vun đắp không khí, thiếu tình thú; là hôn nhân bình đạm vô vị; 2. Bản thân duyên khác phái không tốt, cũng không giỏi biểu đạt tình cảm; 3. Phòng hôn nhân mạo hợp thần ly hoặc vợ chồng sinh ly tâm lực, mỗi người ôm dị chí, tình nghĩa mất hết; 4. Chớ đánh bạc, đầu cơ."
+ },
+ {
+  "key": "pair|迁移|忌|夫妻",
+  "text": "1. Phòng đệ tam giả can thiệp hoặc ngoại lực phá hoại, cản trở hôn nhân (tình cảm) của ta; 2. Không giỏi ngụy sức, không biết nói lời ngon tiếng ngọt; 3. Phòng ngoài ý, tai bệnh, hoành họa (xung Quan Lộc); 4. Chớ đánh bạc, đầu cơ."
+ },
+ {
+  "key": "tu|福德|禄|福德",
+  "text": "1. Lạc quan ít cảnh giác, tùy duyên quên chí, cảm tính tràn lan; lơ đãng không để tâm, vui vẻ tự đủ; thích mơ mộng, như hải ngoại tán tiên; 2. Phòng tiêu dao tự tại mà mạn vô mục tiêu; thiếu ý thức lo hoạn, không có kế hoạch nhân sinh; 3. Gặp cung khác phi Kỵ nhập vào (cùng một sao thì Lộc Kỵ thành song Kỵ), đem lợi lót cho người, bị bán còn giúp đếm tiền."
+ },
+ {
+  "key": "tu|福德|权|福德",
+  "text": "1. Phòng tự đại, tự ngạo, tự mình bành trướng; thích khoe, thích thể diện (không hiểu rõ cục diện); 2. Nhìn như tích cực, nhưng phòng nhiệt tình năm phút hoặc thiếu cảm giác phương hướng; 3. Phòng được nhìn trọng bề ngoài nhưng không được trọng dụng."
+ },
+ {
+  "key": "tu|福德|科|福德",
+  "text": "1. Tuy điềm đạm tự thích, nhưng phòng ưu nhu thiện cảm."
+ },
+ {
+  "key": "tu|福德|忌|福德",
+  "text": "1. Phòng ưu não vô danh, hỷ lạc bất thường, yêu ghét tự biến đổi; 2. Nhẫn nại không đủ, không chịu nổi phiền não lâu dài; 3. Gặp cung khác phi Lộc nhập vào, được lợi còn khoe khoang (cùng một sao thì Lộc Kỵ thành song Lộc), chỉ sinh thêm thù oán; 4. Phúc không đủ, phòng tai bệnh; 5. Nhìn như tự tại, nhưng quyết không phải cảnh giới “diệu hữu chân không” của tu hành."
+ },
+ {
+  "key": "tu|夫妻|禄|夫妻",
+  "text": "1. Duyên khác phái vượng, nhưng tình không hằng thường; 2. Quan niệm tình cảm không nguyên tắc, thích tán tỉnh đùa giỡn qua lời nói; dễ tình một đêm, xuân hoa lại thu nguyệt (đào hoa tinh); 3. Nhìn như ngọt ngào, nhưng còn phòng mạo hợp thần ly; 4. Phối ngẫu tự cấp tự túc, tự cầu đa phúc; 5. Dễ gặp tình cảm bị kiếp nạn (cung khác cùng sao Kỵ nhập), hoặc ta ý loạn tình mê, hành vi mất tắc (cung của ta cùng sao Kỵ nhập), chỉ sinh oán hận."
+ },
+ {
+  "key": "tu|夫妻|权|夫妻",
+  "text": "1. Phối ngẫu tương đối tự thị, tùy hứng, tự cho mình đúng, chưa chắc có tác vi; 2. Phòng hôn nhân trong lòng ôm dị chí."
+ },
+ {
+  "key": "tu|夫妻|科|夫妻",
+  "text": "1. Phối ngẫu thanh tú, nhưng phòng đời sống hôn nhân nhạt dần mà mất tình thú; 2. Phòng hai lòng dần không buộc nhau, nói là vô tình mà vẫn như hữu tình; 3. Hôn duyên thường do tự mình kết giao."
+ },
+ {
+  "key": "tu|夫妻|忌|夫妻",
+  "text": "1. Phòng hôn nhân không giỏi vun đắp hoặc ít gặp nên tình cảm sơ lãnh; 2. Còn phòng mạo hợp thần ly, tình cảm sinh ly tâm lực."
+ },
+ {
+  "key": "tu|迁移|禄|迁移",
+  "text": "1. Thích cái mới, thích nếm trải, mạn tự hoan hân; tùy duyên sinh cảnh, hồn nhiên quên ngã; 2. Dời tình quên chí, phụ họa cong thẳng, thiếu ý chí tự ngã (hoặc thiếu trí tuệ); 3. Dễ bị người khác chi phối, còn phòng bị người lợi dụng (cung khác cùng sao Kỵ nhập thành Lộc Kỵ song Kỵ), sinh oán hận."
+ },
+ {
+  "key": "tu|迁移|权|迁移",
+  "text": "1. Phòng thích khoe, tự bành trướng; hư vinh thích thể diện (hội Lộc càng rõ); 2. Thiếu nguyên tắc, lực kiên trì không đủ; 3. Nhìn như tích cực nhưng phòng nhiệt tình năm phút, chỉ làm công phu bề mặt."
+ },
+ {
+  "key": "tu|迁移|科|迁移",
+  "text": "1. Phòng do dự nho nhã, uốn éo kiểu cách, giả tạo che đậy."
+ },
+ {
+  "key": "tu|迁移|忌|迁移",
+  "text": "1. Phòng ngay thẳng mà thiếu trí, mạn loạn không chương pháp; 2. Thô chi đại diệp, tính hay quên không mẫn mà ít lòng đề phòng người, không thể rút ra bài học vết xe đổ; 3. Hoặc có người không thích giao du, không thích xu nịnh, mà di thế miểu tục."
+ },
+ {
+  "key": "pair|田宅|禄|兄弟",
+  "text": "1. Hoàn cảnh gia đình tốt (hoặc gia thế tốt), gia đình hòa thuận, cuộc sống dư dả; nhưng quản lý tài chính không nghiêm cẩn; 2. Có thể tự nhà mở tiệm kinh doanh sinh lợi; dễ điếm gia hợp nhất; 3. Tài khố đầy tràn, chi tiêu thuận tiện, nhưng huynh đệ được lợi nhiều; 4. Bất động sản sinh tài có thể được lợi, thích hợp kinh doanh nghề nghỉ dưỡng, khách sạn, nhà trọ, cho thuê; cũng lợi cho đầu tư bất động sản (thiên tài tinh); 5. Gia tộc nhân khí tốt."
+ },
+ {
+  "key": "pair|兄弟|禄|田宅",
+  "text": "1. Huynh đệ hòa thuận, tình tay chân đậm, ít so đo; 2. Thu nhập gia đình tốt, kinh tế phong túc; sự nghiệp càng làm càng thuận, sản nghiệp và tài phú tăng lên; 3. Lần lượt mua thêm tài sản (tượng tăng tiến); 4. Cách con trưởng."
+ },
+ {
+  "key": "pair|田宅|权|兄弟",
+  "text": "1. Hoàn cảnh gia đình tốt (gia thế tốt); đời sống vật chất cao cấp; 2. Có thể tự nhà mở tiệm kinh doanh sinh lợi; dễ điếm gia hợp nhất; 3. Kinh tế hùng hậu, gia đình thành tựu huynh đệ và cũng giúp kinh tế của ta; 4. Bất động sản sinh tài, cũng có thể đầu tư sự nghiệp bất động sản (thiên tài tinh); 5. Phòng gia môn bá khí (xung Nô Bộc), xa hoa lãng phí."
+ },
+ {
+  "key": "pair|兄弟|权|田宅",
+  "text": "1. Giỏi kinh doanh, tiền càng lăn càng nhiều, sự nghiệp càng làm càng thuận; 2. Huynh đệ mở rộng sản nghiệp, huynh đệ bá khí; huynh đệ tranh quyền; 3. Mua nhà đứng tên tài sản, tài sản tăng lên (tượng tăng tiến)."
+ },
+ {
+  "key": "pair|田宅|科|兄弟",
+  "text": "1. Gia đình quản lý tài chính có kế hoạch, thu chi cân bằng; 2. Cuộc sống điềm đạm, giản ước."
+ },
+ {
+  "key": "pair|兄弟|科|田宅",
+  "text": "1. Huynh đệ nhược tức nhược ly, lúc gần lúc xa (không mất lễ nghi); 2. Kinh tế bình thỏa, tích trữ có kế hoạch."
+ },
+ {
+  "key": "pair|田宅|忌|兄弟",
+  "text": "1. Nếu gia cảnh kém thì huynh đệ gánh vác gia kế; không phải cách con trưởng; 2. Nếu gia cảnh tốt thì huynh đệ mưu tư, độc lập môn hộ; 3. Phòng thối tài, hao tán, dần tiêu điều; 4. Không thích hợp điếm gia hợp nhất; 5. Phòng thân sơ bằng hữu rời xa, trước cửa lạnh lẽo xe ngựa thưa (xung Nô Bộc)."
+ },
+ {
+  "key": "pair|兄弟|忌|田宅",
+  "text": "1. Huynh đệ mỗi người lo nhà mình, phòng mỗi người ôm tư tâm; 2. Tình tay chân nhạt, trợ lực không lớn; 3. Tiết kiệm, tích trữ, dần tích lũy; 4. Một bước một dấu chân, khổ cực dựng nhà."
+ },
+ {
+  "key": "pair|田宅|禄|疾厄",
+  "text": "1. Gia đình hòa thuận, gia vận bình thuận; 2. Cuộc sống ung nhàn, chỗ ở rộng rãi thoải mái; 3. Đời sống vật chất dư dả hưởng thụ; không phải cách con trưởng; 4. Thích hợp điếm gia hợp nhất để kinh doanh sinh lợi."
+ },
+ {
+  "key": "pair|疾厄|禄|田宅",
+  "text": "1. Gia vận tốt, nhà an trạch hòa; 2. Thời gian ở nhà nhiều, với người nhà dễ ở chung; 3. Thích không gian rộng rãi, sáng sủa, hưởng thụ cuộc sống; 4. Sức khỏe tốt, nhưng phòng vận động không đủ, béo phì."
+ },
+ {
+  "key": "pair|田宅|权|疾厄",
+  "text": "1. Hoàn cảnh sinh hoạt tích cực, có sức sống; gia đình triều khí, hoạt lực; 2. Đời sống vật chất cao cấp; 3. Thích hợp tự nhà mở tiệm kinh doanh sinh lợi."
+ },
+ {
+  "key": "pair|疾厄|权|田宅",
+  "text": "1. Gia vận hưng vượng; 2. Thích không gian sáng sủa, rộng lớn; 3. Khỏe mạnh, hoạt lực, ít bệnh đau; hoạt động hoặc vận động có tính liên tục lâu dài."
+ },
+ {
+  "key": "pair|田宅|科|疾厄",
+  "text": "1. Hoàn cảnh sinh hoạt điềm thích, ưu nhã, thanh tĩnh."
+ },
+ {
+  "key": "pair|疾厄|科|田宅",
+  "text": "1. Cuộc sống điềm đạm, trong điềm đạm mà có tư vị."
+ },
+ {
+  "key": "pair|田宅|忌|疾厄",
+  "text": "1. Hoàn cảnh sinh hoạt trở ngại; phòng gia đình phân nhiễu, gia trạch không yên; 2. Mắc nợ gia đình; cuộc sống bận rộn, việc nhà hoặc kinh tế áp lực lớn; 3. Không nên điếm gia hợp nhất; 4. Dễ không chịu ở yên trong nhà."
+ },
+ {
+  "key": "pair|疾厄|忌|田宅",
+  "text": "1. Túc tật, bệnh lâu, cảm xúc lâu không khai lãng; 2. Tính cách không muốn bước chân ra khỏi nhà, ít xã giao; 3. Gia vận trì trệ."
+ },
+ {
+  "key": "pair|兄弟|禄|疾厄",
+  "text": "1. Tình tay chân đậm, nhiều tụ họp, đầu duyên, dễ thương lượng; 2. Kinh tế dư dả, tay tiện lợi, kiếm tiền nhẹ nhàng; thích hợp kinh doanh; 3. Thể chất khỏe mạnh, ít bệnh đau; 4. Đời sống vật chất tốt."
+ },
+ {
+  "key": "pair|疾厄|禄|兄弟",
+  "text": "1. Thân cận huynh đệ; 2. Sức khỏe bình thuận, hưởng thụ cuộc sống; 3. Thân cận con cái (Huynh Đệ là cung Phúc Đức của Tử Tức); 4. Nơi công việc nên rộng rãi thì kiếm tiền càng thuận."
+ },
+ {
+  "key": "pair|兄弟|权|疾厄",
+  "text": "1. Huynh đệ thân thể tráng kiện, tính cách thô khoáng; 2. Công việc của ta hao thể lực, lượng hoạt động lớn; 3. Khả năng chịu áp lực cao, càng lao động càng khỏe; 4. Thu nhập cao, kinh tế không lo."
+ },
+ {
+  "key": "pair|疾厄|权|兄弟",
+  "text": "1. Hoạt lực, khỏe mạnh, vận động, kiện thân; 2. Có sức chịu đựng, chống áp lực; thu nhập cao; 3. Tính cách thô khoáng, dứt khoát, chủ động (Quyền xung Nô Bộc)."
+ },
+ {
+  "key": "pair|兄弟|科|疾厄",
+  "text": "1. Tình tay chân điềm đạm (lui tới mang tính lễ phép)."
+ },
+ {
+  "key": "pair|疾厄|科|兄弟",
+  "text": "1. Dưỡng sinh, bảo kiện."
+ },
+ {
+  "key": "pair|兄弟|忌|疾厄",
+  "text": "1. Huynh đệ cần lao, hoặc ta bị huynh đệ liên lụy mệt mỏi; 2. Tay chân không thân, mỗi người lo nhà mình (Kỵ nhập tam phương Điền Trạch không tránh khỏi ích kỷ); 3. Công việc của ta bận rộn, quá lao, ít được người thay thế giúp đỡ."
+ },
+ {
+  "key": "pair|疾厄|忌|兄弟",
+  "text": "1. Thể chất kém, cảm xúc lâu không khai lãng; 2. Ít xu nịnh lui tới xã giao (xung Nô Bộc); 3. Túc tật, thể chất yếu nhược, rất cần dưỡng sinh và vận động liên tục."
+ },
+ {
+  "key": "tu|田宅|禄|田宅",
+  "text": "1. Ít dụng tâm vào việc nhà và quản lý tài chính; trách nhiệm tâm với gia đình không đủ; 2. Gia đình dễ bề ngoài đẹp mà bên trong không đủ; 3. Gia đình nên kinh doanh tiền mặt, dễ tự cấp tự túc; 4. Gặp cung khác Kỵ nhập vào thì khố của ta gặp kiếp (cùng một sao thì Lộc Kỵ thành song Kỵ)."
+ },
+ {
+  "key": "tu|田宅|权|田宅",
+  "text": "1. Gia trạch nhìn như hưng vượng, nhưng phòng mỗi người tự làm theo ý mình; 2. Còn phòng các thành viên nhiều người tranh ra đầu mà không đoàn kết."
+ },
+ {
+  "key": "tu|田宅|科|田宅",
+  "text": "1. Thư hương, chất phác, thanh danh tự vang."
+ },
+ {
+  "key": "tu|田宅|忌|田宅",
+  "text": "1. Lậu tài, thầm hao, kinh tế trống không; 2. Tối kỵ thiếu ánh sáng, tạp vật chất đống, bẩn loạn trở ngại, khiến gia vận ác tính tuần hoàn; 3. Phòng gia đình ly tâm, mỗi người ôm dị chí; phòng tông sơ thân ly; 4. Dễ nhiều lần chuyển nhà, bán hoặc thoát tài sản; phòng gia đình trống rỗng hóa."
+ },
+ {
+  "key": "tu|兄弟|禄|兄弟",
+  "text": "1. Tay chân nhìn như hữu tình, nhưng phòng huynh đệ tùy hứng không thể trông cậy; 2. Kinh tế tự túc, nhưng ít có kế hoạch quản lý tài chính; 3. Tốt nhất là kinh doanh tiền mặt kiểu ngày ngày thấy tài; hoặc bán hàng, nghiệp vụ, dịch vụ và các công việc thấy lợi trong ngắn hạn; 4. Gặp cung khác Kỵ nhập vào thì khố của ta gặp kiếp (cùng một sao thì Lộc Kỵ thành song Kỵ)."
+ },
+ {
+  "key": "tu|兄弟|权|兄弟",
+  "text": "1. Huynh đệ bành trướng, tự ngạo, tranh ra đầu; huynh đệ mỗi người tự làm theo ý mình, không đoàn kết; 2. Kinh tế tuy mạnh nhưng không có kế hoạch quản lý tài chính, phòng chi tiêu vô nghĩa, lãng phí; 3. Thích hợp kinh doanh tiền mặt hoặc bán hàng, nghiệp vụ, kỹ thuật, chuyên môn và các nghề dịch vụ, công việc không kẹt vốn, thu hồi nhanh; 4. Nhìn như tích cực nhưng phòng thiếu mục tiêu và phương hướng rõ ràng."
+ },
+ {
+  "key": "tu|兄弟|科|兄弟",
+  "text": "1. Huynh đệ văn chất; 2. Nên có kế hoạch quản lý tài chính."
+ },
+ {
+  "key": "tu|兄弟|忌|兄弟",
+  "text": "1. Tay chân tư tâm, mỗi người tự lo, vô tình ít trợ lực; 2. Ta dễ lậu tài, thầm hao, rất cần quản lý tài vụ; 3. Thể chất suy giảm, cần vận động và dưỡng sinh liên tục để duy trì thể năng."
+ },
+ {
+  "key": "tu|疾厄|禄|疾厄",
+  "text": "1. An lạc, uể oải, hưởng thụ cuộc sống, cẩn thận béo phì; 2. Lơ đãng không để tâm, ý chí không kiên, dễ bị người dắt mũi; 3. Thiếu tích cực, ôn đôn hoãn tán, cơ hội dễ trôi qua ngay bên tay."
+ },
+ {
+  "key": "tu|疾厄|权|疾厄",
+  "text": "1. Thể hình cứng cáp, quá động ít tĩnh; 2. Tính cách thô tuyến, không kiểu cách; 3. Dễ nhất bị va chạm, ngã, ứ huyết hoặc nội thương, thương tổn vận động; 4. Tích cực có thừa, nhưng phòng lỗ mãng thiếu phương hướng."
+ },
+ {
+  "key": "tu|疾厄|科|疾厄",
+  "text": "1. Nho nhã có thừa, nhưng phòng ưu nhu, kiểu cách."
+ },
+ {
+  "key": "tu|疾厄|忌|疾厄",
+  "text": "1. Dễ lao quá độ hoặc bận lao vô ích do thiếu ý chí; 2. Nhẫn nại không đủ, trận cước hoảng loạn, lỗ mãng; 3. Nếu cách cục kém thì dễ khi phát bệnh thuốc không còn hiệu quả, hoặc rất nhanh tử vong, dễ tàn thương (khuyết hãm hoặc bị cắt bỏ khí quan) (Tật Ách kỵ xuất); 4. Chú thích: tam phương Điền Trạch nhiều Lộc, Quyền thì nếu cách cục cao sẽ hưng gia vượng trạch; cách cục kém cũng có thể tự nhà mở tiệm kinh doanh, an cư nuôi miệng ăn; tam phương Điền Trạch nhiều Kỵ thì chỉ nên bảo thủ làm việc hoặc đi làm an ổn."
+ }
+]

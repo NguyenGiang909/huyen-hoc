@@ -1,0 +1,70 @@
+import { useState, type ReactNode } from 'react';
+import { ZiweiTab } from './components/ZiweiTab';
+import { BaziTab } from './components/BaziTab';
+import { KhamThienTab } from './components/KhamThienTab';
+import { DaliurenTab } from './components/DaliurenTab';
+import { XiaoliurenTab } from './components/XiaoliurenTab';
+import { QimenTab } from './components/QimenTab';
+import { LiuyaoTab } from './components/LiuyaoTab';
+import { MeihuaTab } from './components/MeihuaTab';
+import type { BirthInput, CalSystem } from './lib/ziwei';
+
+export default function App() {
+  const [tab, setTab] = useState<string>('ziwei');
+  // ngày sinh + hệ phái dùng chung cho Tử Vi và Khâm Thiên — nhập một lần,
+  // chuyển tab không mất; state nâng lên đây vì 2 tab cùng phân tích 1 lá số
+  const [birth, setBirth] = useState<BirthInput>({ dateStr: '1990-05-15', timeIndex: 8, gender: 'male' });
+  const [profileId, setProfileId] = useState<string>('nam-phai-vn');
+  // hệ lịch âm dùng chung mọi bộ môn: VN (điểm sóc UTC+7) hay TQ (engine gốc)
+  const [cal, setCal] = useState<CalSystem>('vn');
+  const shared = { birth, setBirth, profileId, setProfileId, cal, setCal };
+  const calOnly = { cal, setCal };
+
+  // mọi tab render một lần và giữ nguyên mount — tab ẩn bằng display:none,
+  // để state trong từng tab (checkbox, năm xem, giờ quẻ…) không bị reset
+  const panes: [string, ReactNode][] = [
+    ['ziwei', <ZiweiTab {...shared} />],
+    ['khamthien', <KhamThienTab {...shared} />],
+    ['bazi', <BaziTab {...shared} />],
+    ['daliuren', <DaliurenTab {...calOnly} />],
+    ['xiaoliuren', <XiaoliurenTab {...calOnly} />],
+    ['qimen', <QimenTab {...calOnly} />],
+    ['liuyao', <LiuyaoTab {...calOnly} />],
+    ['meihua', <MeihuaTab {...calOnly} />],
+  ];
+  const TABS: [string, string][] = [
+    ['ziwei', 'Tử Vi Đẩu Số'],
+    ['khamthien', 'Khâm Thiên'],
+    ['bazi', 'Bát Tự'],
+    ['daliuren', 'Đại Lục Nhâm'],
+    ['xiaoliuren', 'Tiểu Lục Nhâm'],
+    ['qimen', 'Kỳ Môn Độn Giáp'],
+    ['liuyao', 'Lục Hào'],
+    ['meihua', 'Mai Hoa'],
+  ];
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <h1>Huyền Học</h1>
+        <nav className="tabs">
+          {TABS.map(([id, label]) => (
+            <button key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ))}
+        </nav>
+      </header>
+      <main>
+        {panes.map(([id, node]) => (
+          <div key={id} style={{ display: tab === id ? undefined : 'none' }}>
+            {node}
+          </div>
+        ))}
+      </main>
+      <footer className="app-footer dim">
+        Engine: iztro (MIT) + taibu-core (MIT) · Hệ phái: @huyen-hoc/school-profiles · Mọi tính toán client-side
+      </footer>
+    </div>
+  );
+}

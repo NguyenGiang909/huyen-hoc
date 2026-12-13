@@ -1,0 +1,10 @@
+references/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+lab/package-lock.json
+packages/*/package-lock.json
+apps/*/package-lock.json
+.git-corrupt-backup*/
+apps/web/src-tauri/target/

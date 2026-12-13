@@ -1,0 +1,418 @@
+[
+ {
+  "kind": "pair",
+  "from": "夫妻",
+  "hua": "科",
+  "to": "迁移",
+  "zh_text": "1.配偶秀慧于外。\n2.婚姻「好名声」。",
+  "vi_pdf": "1.phối ngẫu tú tuệ bên ngoài\n2.hôn nhân thanh danh tốt."
+ },
+ {
+  "kind": "pair",
+  "from": "迁移",
+  "hua": "科",
+  "to": "夫妻",
+  "zh_text": "1.旧情悠悠或相思两地愁。\n2.加禄，容易有「回肠荡气」的一段感情。",
+  "vi_pdf": "1.tình xưa xa vời hoặc tương tư lưỡng địa sầu\n2.thêm lộc dễ có một đoạn tình cảm xúc động"
+ },
+ {
+  "kind": "pair",
+  "from": "夫妻",
+  "hua": "忌",
+  "to": "迁移",
+  "zh_text": "1.「配偶耿直」有余、婚姻「不善营造」气份、\n「少了情趣」。\n「平\n淡无趣」的婚姻。\n2.己身异性缘非佳，也「不善表达」感情。\n3.防婚姻的「貌合神离」或夫妻间产生了「离心力」，各怀异志\n的「情义尽失」\n。\n4.勿赌、投机。",
+  "vi_pdf": "1.phối ngẫu ngay thẳng có thừa, hôn nhân có phần khó kiến\ntạo, ít tình cảm,bình thản không thú vị\n2. bản thân với người khác phái duyên không đẹp,cũng khó\ndiễn tả tình cảm\n3.phòng hôn nhân bằng mặt không bằng lòng, vợ chồng sản\nsinh khoảng cách,trong lòng sinh điều ngờ vực mất hết tình\n\n\ncảm\n4. chớ đánh bạc,đầu cơ."
+ },
+ {
+  "kind": "pair",
+  "from": "迁移",
+  "hua": "忌",
+  "to": "夫妻",
+  "zh_text": "1.防「第三者」介入或「外力」破坏〈阻碍〉我婚姻〈感情〉。\n2.「不善伪饰」\n、不会「甜言蜜语」。\n3.防「意外」、「灾病」、「横祸」〈冲事业〉。\n4.勿赌、投机。",
+  "vi_pdf": "1.phòng có người thứ ba hoặc ngoai lực phá hoai( trở ngại)\nhôn nhân của mình( tình cảm)\n2.bất thiện ngụy sức,sẽ không có lời ngon tiếng ngọt\n3.phòng ý ngoại,tai bệnh,tai họa bất ngờ( xung sự nghiệp)\n4.chớ đánh bạc,đầu cơ\nCUNG PHÚC ĐỨC TỰ HÓA"
+ },
+ {
+  "kind": "tu",
+  "from": "福德",
+  "hua": "禄",
+  "to": "福德",
+  "zh_text": "1.「乐天少觉」，\n「随缘忘志」、\n「感性澜漫」。\n「漫不经心」、\n「快乐自\n足」。「爱做梦」、\n「海外散仙」。\n2.防「逍遥自在」、\n「漫无目标」。少了「忧患意识」，没有「生涯规\n划」。\n3.逢他宫飞「忌」以入〈同星曜「禄忌成双忌」〉，「倒贴于人」，被\n卖了还帮着数钞票。",
+  "vi_pdf": "1.sống vô tư,tùy duyên vong chí,cảm tính tràn lan.thờ ơ,vui\nvẻ,thích mơ mộng, hải ngoại tán tiên\n2.Phòng tiêu diêu tự tại không có mục tiêu,ít đi lo nghĩ,sống\nkhông kế hoạch\n3.gặp tha cung phi kỵ nhập( đồng tinh diệu lộc kỵ thành song\nkỵ)bị người ta lừa còn giúp người ta tiền."
+ },
+ {
+  "kind": "tu",
+  "from": "福德",
+  "hua": "权",
+  "to": "福德",
+  "zh_text": "1.防「自大」、\n「自傲」、自我「膨胀」。\n「爱现」、\n「好面子」\n〈搞不清\n楚局面〉。\n2.看似积极，但防「五分钟热度」或「少了方向感」。\n3.防「重看不重用」。",
+  "vi_pdf": "1.phòng tự đại,kiêu ngạo,tự mình bành trướng,sĩ diện\nhão(không biết rõ cục diện)\n2.nhìn như tích cực nhưng phòng dễ thối chí,hoặc ít cảm giác\nphương hướng\n3.Phòng trọng khán bất trọng dụng"
+ },
+ {
+  "kind": "tu",
+  "from": "福德",
+  "hua": "科",
+  "to": "福德",
+  "zh_text": "1.虽恬淡自适，防「优柔善感」。",
+  "vi_pdf": "1.tuy điềm đạm tự thích,phòng ưu nhu thiện cảm."
+ },
+ {
+  "kind": "tu",
+  "from": "福德",
+  "hua": "忌",
+  "to": "福德",
+  "zh_text": "1.防「忧恼无名」\n、「喜乐非常」、「好恶自变」。\n2.「耐性不足」，不耐久烦。\n3.逢他宫飞「禄」以入，得了便宜还卖乖〈同星曜「禄忌成双禄」〉，\n徒生仇怨。\n4.福不足，防「灾病」。\n5.看似自在，决非修行的「妙有真空」。",
+  "vi_pdf": "1 phòng phiền não vo danh, vui mừng quá,yêu ghét tự đổi\n2.chịu đựng chưa đủ\n3.gặp tha cung phi lộc nhập,được tiện nghi còn khoe tài(cùng\ntinh diệu lộc kỵ thành song lộc) dễ sinh thù oán\n4.phúc chưa đủ phòng tai bệnh\n5.nhìn như tự tại nhưng chẳng phải là tu hành( diệu hữu chân\nkhông).\n\nCUNG PHU THÊ TỰ HÓA"
+ },
+ {
+  "kind": "tu",
+  "from": "夫妻",
+  "hua": "禄",
+  "to": "夫妻",
+  "zh_text": "1.「异性缘旺」，但「情不恒常」。\n2.「没原则」、「好嘴斗」的「感情观」，容易「一夜情」、「春花又\n秋月」〈桃花星〉。\n3.「看似甜蜜」，还防「貌合神离」。\n4.配偶「自给自足」、「自求多福」。\n5.容易「感情遭劫」〈他宫同星曜「忌」入〉，或我「意乱情迷」，\n行为失则〈我宫同星曜「忌」入〉，「徒生怨、恨」。",
+  "vi_pdf": "1.Khác phái duyên vượng nhưng tình không bền vững\n2.Không nguyên tắc,thích đấu khẩu.dễ phát sinh tình cảm, dễ\ntình một đêm,Xuân hoa hựu thu nguyệt(đào\nhoa tinh).\n3.nhìn như ngọt ngào lại phòng bằng mặt không bằng lòng.\n4.phối ngẫu tự cấp tự phúc,tự cầu đa phúc\n5.Dễ gặp nạn tình cảm(Tha cung đồng tinh diệu kỵ nhập)\nhoặc là ý loạn tình mê,hành vi sỗ sang mất\ncả phép tắc( tha cung đồng tinh diệu kỵ\nnhập) dẫn đến oán,hận."
+ },
+ {
+  "kind": "tu",
+  "from": "夫妻",
+  "hua": "权",
+  "to": "夫妻",
+  "zh_text": "1.配偶较「自恃」\n、「任性」、「自以为是」，未必有作为。\n2.防婚姻心怀异志。",
+  "vi_pdf": "1.phối ngẫu kiểu tự thị, tự do phóng khoáng,tự cho là đúng\n\n\nchưa chắc có hành động.\n2.Phòng hôn nhân tâm hoài dị chí."
+ },
+ {
+  "kind": "tu",
+  "from": "夫妻",
+  "hua": "科",
+  "to": "夫妻",
+  "zh_text": "1.配偶秀气，防婚姻生活淡处而渐失情趣。\n2.防两心渐不系、说无情还似有情。\n3.婚缘常由己结识。",
+  "vi_pdf": "1.Phối ngẫu thanh tú,phòng cuộc sống hôn nhân lãnh đạm mà\nthiếu đi gợi cảm.\n2.Phòng nói thì vô tình mà trong lòng hữu tình\n3.hôn duyên thường do tự mình làm quen."
+ },
+ {
+  "kind": "tu",
+  "from": "夫妻",
+  "hua": "忌",
+  "to": "夫妻",
+  "zh_text": "1.防「不善经营」或「少聚情疏」的婚姻。\n2.还防「貌合神离」、感情生了「离心力」。",
+  "vi_pdf": "1.Phòng bất thiện kinh doanh, hoặc ít gặp mà sơ tình trong\nhôn nhân.\n2.còn phòng bằng mặt không bằng lòng,tình cảm sinh khoảng\ncách.\nCUNG THIÊN DI TỰ HÓA"
+ },
+ {
+  "kind": "tu",
+  "from": "迁移",
+  "hua": "禄",
+  "to": "迁移",
+  "zh_text": "1.「喜新尝鲜」、「漫自欢欣」。「随缘生境」、「浑然忘我」。\n2.「移情忘志」、「附和曲直」，少了「自我意志」〈或少了智慧〉。\n3.「易受左右」，还防「被人利用」\n〈他宫同星曜「忌」入「禄忌成\n双忌」〉，产生「怨、恨」。",
+  "vi_pdf": "1. .\"Thích mới nếm thức ăn tươi\", \"Khắp nơi tự hân\nhoan\".\"Tùy duyên sinh cảnh\", \"Hồn nhiên\nquên mình\".\n2. .\"Dời tình quên chí\", \"Hùa theo đúng sai\", ít\" bản thân ý\nchí\" [ hoặc thiếu trí tuệ ] .\n3. .\"Dễ được tả hữu\", còn phòng \"Bị người lợi dụng\" [ tha\ncung cùng tinh diệu \"Kị\" nhập \"Lộc kị thành\nđôi kị\" ] , sinh ra \"Oán , hận\"."
+ },
+ {
+  "kind": "tu",
+  "from": "迁移",
+  "hua": "权",
+  "to": "迁移",
+  "zh_text": "1.防「爱现」、「自我膨胀」。「虚荣爱面子」〈会禄尤显〉。\n2.「少了原则」、坚持力不足。\n3.看似积极，但防「五分钟热度」、「表面功夫」。",
+  "vi_pdf": "1. Phòng “Ái Hiện”,tự mình bành trướng, hư vinh thích thể\ndiện(hội lộc càng hiển rõ).\n\n\n2.thiếu nguyên tắc,thiếu kiên trì\n3.nhìn thì tích cực nhưng phòng chỉ có vẻ bên ngoài."
+ },
+ {
+  "kind": "tu",
+  "from": "迁移",
+  "hua": "科",
+  "to": "迁移",
+  "zh_text": "1.防「犹豫斯文」\n、「矫柔作饰」。",
+  "vi_pdf": "1.Phòng “do dự lịch sự” “kiểu cách hoa mỹ”."
+ },
+ {
+  "kind": "tu",
+  "from": "迁移",
+  "hua": "忌",
+  "to": "迁移",
+  "zh_text": "1.防「耿直而少智」、「漫乱无章法」。\n2.「粗枝大叶」、「忘性不敏」而少有「防人之心」，不能记取「前\n车之鉴」。\n3.或有「不爱交游」、「不喜逢迎」而「遗世渺俗」。",
+  "vi_pdf": "1.Phòng “ngay thẳng mà thiếu trí”,”loạn bậy thiếu phép tắc”.\n2.luộm thuộm,tính hay quyên mà ít đề phòng.Không có nhớ\nkinh nghiệm vết xe đổ.\n3.hoặc là không thích giao du,không thích xu nịnh mà mất\nlòng người.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nĐIỀN TRẠCH TAM PHƯƠNG HỖ HÓA CÙNG TỰ\nHÓA TƯỢNG NGHĨA\n\nCUNG ĐIỀN TRẠCH-CUNG HUYNH ĐỆ"
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "禄",
+  "to": "兄弟",
+  "zh_text": "1.家庭「环境好」\n〈或家世好〉、\n「家庭和睦」、\n「生活优渥」。但理\n财不严谨。\n2.可自家开店营利。容易「店家合一」。\n3.「财库盈溢」\n，支出方便，但「兄弟利多」。\n4.「不动产生财」可获利，适合经营休闲产业、饭店、旅馆、出\n租业。也利于「房地产投资」〈偏财星〉\n5.家族「人气好」。",
+  "vi_pdf": "1.Gia đình hoàn cảnh tốt(hoặc gia thế tốt).Gia đình hòa\nthuận,cuộc sống hậu đãi.Nhưng quản lý tài sản không nghiêm\ncẩn.\n2.tự mình mở tiệm kinh doanh kiếm lợi.Dễ quán,nhà kết hợp.\n3.Tài khố dồi dào,chi ra thuận lợi,nhưng anh em lợi nhiều.\n4.Bất động sản sinh tài có thể thu lợi,thích hợp kinh doanh\nhưu nhàn sản nghiệp(trồng cây cảnh chẳng hạn),tiệm\ncơm,quán trọ,cho mướn nghiệp.Cũng lợi cho đầu tư tài\nsản( thiên tài tinh).\n5. Gia tộc nhân khí tốt đẹp."
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "禄",
+  "to": "田宅",
+  "zh_text": "1.「兄弟和睦」\n、「手足情浓」，少有计较。\n2.家庭「收入好」、\n「经济丰足」。事业越做越顺。产业、财富「蒸\n蒸日上」。\n3.陆续「置产」\n〈增进象〉。\n4.长子格。",
+  "vi_pdf": "1.huynh đệ hòa thuận,thủ túc đậm tình,ít có so bì.\n2.gia đình thu nhập tốt,kinh tế sung túc,sự nghiệp càng làm\ncàng thuận,tài sản tăng cao.\n3.lần lượt “trí sản” (tăng tiến giống).\n4. trưởng tử cách."
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "权",
+  "to": "兄弟",
+  "zh_text": "1.家庭「环境好」〈家世好〉。「物质生活」高档。\n2.可自家开店营利。容易「店家合一」。\n3.「经济雄厚」\n，家庭「成就兄弟」也「助我经济」。\n4.「不动产生财」、也可以投资房地产事业〈偏财星〉。\n5.防家门霸气〈冲交友〉、奢华浪费。",
+  "vi_pdf": "1.Gia đình hoàn cảnh tốt(gia thế tốt).Đời sống vật chất mắc\ntiền.\n2. tự mở tiệm kinh doanh kiếm lợi. dễ nhà,quán kết hợp.\n\n\n3.kinh tế hùng hậu,gia đình anh em cũng giúp đỡ kinh tế cho\nmình.\n4.Bất động sản sinh tài,cũng có thể đầu tư địa ốc sản\nnghiệp( thiên tài tinh)\n5.phòng gia môn thô bạo ngang ngược( xung giao hữu) xa\nhoa lãng phí."
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "权",
+  "to": "田宅",
+  "zh_text": "1.「善经营」，钱越滚越多、事业「越做越顺」。\n2. 兄弟「扩张产业」、「兄弟霸气」。「兄弟争权」。\n3.「购屋置产」\n、「蒸蒸日上」〈增进象〉。",
+  "vi_pdf": "1.giỏi kinh doanh,tiền càng xoay càng nhiều,Càng làm càng\nthuận.\n2.huynh đệ khuyếch trương sản nghiệp,anh em thô bạo,huynh\nđệ tranh quyền.\n3.mua nhà trí sản,chưng chưng nhật thượng(tượng tăng tiến)."
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "科",
+  "to": "兄弟",
+  "zh_text": "1.家庭计划理财、「收支平衡」。\n2.生活恬淡、简约。",
+  "vi_pdf": "1.gia đình quản lý tài sản kế hoạch,thu chi cân bằng.\n2.Cuộc sống điềm đạm giản lược."
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "科",
+  "to": "田宅",
+  "zh_text": "1.兄弟若即若离〈不失礼仪〉。\n2.经济平妥、计划性「储蓄」。",
+  "vi_pdf": "1.Huynh đệ lúc gần lúc xa( không mất lễ nghi)\n2.kinh tế bình thỏa,kế hoạch tính “trữ súc”"
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "忌",
+  "to": "兄弟",
+  "zh_text": "1.家境差，兄弟「承担家计」。非长子格。\n2.家境好，兄弟「营私」、「独立门户」。\n3.防「退财」、「耗散」，「逐渐萧条」。\n4.不适合「店家合一」。\n5.防「亲疏朋离」、「门前冷落」车马稀〈冲交友〉。",
+  "vi_pdf": "1.gia cảnh kém,anh em gánh vác gia đình sinh hoạt, không\nphải là con trưởng.\n2.gia cảnh mà tốt,anh em tự kinh doanh,độc lập môn hộ\n3.Phòng thối tài,hao tán,dần dần tiêu điều\n4.Không thích hợp nhà,quán kết hợp kinh doanh\n5.Phòng thân sơ bạn hữu rời xa,trước cửa đìu hiu không ai lui\n\n\ntới( xung giao hữu)"
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "忌",
+  "to": "田宅",
+  "zh_text": "1.兄弟「各顾自家」、防「各存私心」。\n2.手足情淡，助力不大。\n3.「俭约」、「储蓄」、逐渐「累积」。\n4.一步一脚印，辛苦起家。",
+  "vi_pdf": "1.Anh em rãnh nhà ai người nẩy xẻ\n2.thủ túc tình đạm,trợ lực không lớn.\n3.Kiệm ước ,trữ súc,dần dần tích lũy.\n4.bước một bước cho vững,gian khổ dựng nghiệp\n\nCUNG ĐIỀN TRẠCH-CUNG TẬT ÁCH"
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "禄",
+  "to": "疾厄",
+  "zh_text": "1.「家庭和睦」\n、「家运平顺」。\n2.「生活悠闲」\n，住所「宽敞舒适」。\n3.物质生活「优渥享受」。非长子格。\n4. 适合「店家合一」营利。",
+  "vi_pdf": "1.gia đình hòa thuận, gia vận bình thuận\n2.sinh hoạt nhàn rỗi chỗ ở rộng rãi dễ chịu\n3. đời sống vật chất hưởng thụ hậu đãi,không phải con trai\ntrưởng cách\n4.thích hợp nhà,quán hợp nhất kinh doanh"
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "禄",
+  "to": "田宅",
+  "zh_text": "1.家运好、「家安宅和」。\n2.「在家时间多」、与家人「好相处」。\n3.喜欢「宽敞、明亮」的空间、「享受生活」。\n4.健康好，防「运动量不足」、「发胖」。",
+  "vi_pdf": "1.gia vận tốt, nhà an trạch hảo\n2.ở nhà thời gian nhiều,cùng người nhà dễ ở chung\n3.thích không gian rộng rãi,sáng sủa. Cuộc sống hưởng thụ\n4. Sức khỏe tốt,phòng ít vận động mà mập ra."
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "权",
+  "to": "疾厄",
+  "zh_text": "1.生活环境「积极」、「有劲」，家庭「朝气」、「活力」。\n2.「物质生活」高档。\n3.适合「自家开店」营利。",
+  "vi_pdf": "1.Hoàn cảnh sinh hoạt tích cực,hữu kính.Gia đình tinh thần\nphấn chấn,sức sống.\n2.đời sống sinh hoạt mắc tiền\n\n\n3.thích hợp tại nhà mở tiệm thu doanh lợi.\nTật ách quyền nhập điền:\n1. Gia vận hưng vượng.\n2.thích không gian sáng sủa rộng lớn.\n3.kiện khang,hoạt lực, ít đau bệnh. Tính duy trì lâu dài chính\nlà hoạt(vận) động."
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "权",
+  "to": "田宅",
+  "zh_text": "1.「家运兴旺」\n。\n2.喜欢「明亮、宽大」空间。\n3.「健康、活力」、「少病痛」，「持续性」的活〈运〉动。",
+  "vi_pdf": null
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "科",
+  "to": "疾厄",
+  "zh_text": "1.生活环境「恬适」、「优雅」、「清静」。",
+  "vi_pdf": "1.sinh hoạt hoàn cảnh điềm tĩnh,ưu nhã."
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "科",
+  "to": "田宅",
+  "zh_text": "1.生活「恬淡」\n、淡中有味。",
+  "vi_pdf": "1.sinh hoạt điềm đạm, điềm đạm mà có tư vị."
+ },
+ {
+  "kind": "pair",
+  "from": "田宅",
+  "hua": "忌",
+  "to": "疾厄",
+  "zh_text": "1.生活环境「窒碍」。防「家庭纷扰」、「家宅不宁」。\n2.「欠家庭债」\n。生活「忙碌」、家务或经济「压力大」。\n3.不宜「店家合一」。\n4.容易「在家呆不住」。",
+  "vi_pdf": "1.Hoàn cảnh sinh hoạt trở ngại,phòng gia đình rối bời,gia\ntrạch không yên.\n2.Thiếu nợ gia đình,cuộc sống bận rộn, việc nhà hoặc kinh tế\náp lực lớn.\n3.không thích hợp kinh doanh tại nhà\n4.dễ mà khó ở trong nhà."
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "忌",
+  "to": "田宅",
+  "zh_text": "1.「宿疾、久病」，情绪「久不开朗」。\n2.个性「足不出户」，少社交。\n3.「家运窒滞」\n。",
+  "vi_pdf": "1.bệnh cũ,bệnh lâu tâm tình u ám lâu dài.\n2.Cá tính không bước chân ra khỏi nhà,ít giao tế\n3.gia vận tắc nghẽn trì trệ.\n\n\nCUNG HUYNH ĐỆ-CUNG TẬT ÁCH"
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "禄",
+  "to": "疾厄",
+  "zh_text": "1.「手足情浓」\n、「多聚」、「投缘」、「好商量」。\n2.「经济裕如」\n、「手头方便」、「赚钱轻松」。适合做生意。\n3.「体质健康」\n、少病痛。\n4.「物质生活」好。",
+  "vi_pdf": "1.tay chân tình thâm,đa tụ,dễ thương lượng\n2.kinh tế sung túc,kiếm tiền nhàn hạ,dễ làm ăn\n3.thể chất kiện khang,ít đau bệnh\n4.đời sống vật chất tốt."
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "禄",
+  "to": "兄弟",
+  "zh_text": "1.「亲近兄弟」\n。\n2.「健康平顺」\n、「享受生活」。\n3.「亲近子女」\n〈兄弟为子女的福德宫〉。\n4.工作场宜宽敞，赚钱更顺。",
+  "vi_pdf": "1.thân cận anh em\n2.sức khỏe bình thuận,hưởng thụ cuộc sống\n3.thân cận con cái( huynh đệ là tử nữ đích phúc đức cung).\n4.công tác phương diện rộng kiếm tiền càng thuận lợi"
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "权",
+  "to": "疾厄",
+  "zh_text": "1.「兄弟体壮」\n、个性粗旷。\n2.我工作「耗体力」、「活动量大」。\n3.「抗压性」高，「越操越健康」。\n4. 收入高，经济无虞。",
+  "vi_pdf": "1. Huynh đệ thân thể cường tráng,cá tính thô thoáng\n2.bản thân công tác hao tổn thể lực,hoạt động nhiều\n3.sức đề kháng cao,càng tập thể thao càng khỏe\n4.thu nhập cao,kinh tế không lo lắng."
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "权",
+  "to": "兄弟",
+  "zh_text": "1.「活力」、「健康」、运动、健身。\n2.「耐力」、「抗压」。收入高。\n3.个性「粗旷」\n、「干脆」、「主动」〈权冲交友〉。",
+  "vi_pdf": "1.sức sống,sức khỏe,vận động kiện thân\n2.sức chịu đựng,sức đề kháng, thu nhập cao\n3.cá tính thô thoáng,dứt khoát,chủ động(quyền xung giao\nhữu)."
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "科",
+  "to": "疾厄",
+  "zh_text": "1.「手足情淡」\n〈礼貌性的往来〉。",
+  "vi_pdf": "1.thủ túc tình đạm( lễ phép tới lui)"
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "科",
+  "to": "兄弟",
+  "zh_text": "1.「养生」、「保健」。",
+  "vi_pdf": "1.dưỡng sinh,bảo kiện."
+ },
+ {
+  "kind": "pair",
+  "from": "兄弟",
+  "hua": "忌",
+  "to": "疾厄",
+  "zh_text": "1.「兄弟勤劳」或我为「兄弟所累」。\n2.「手足不亲」\n，各顾自家〈忌入田宅三方不免自私〉。\n3.我工作「忙碌」、「过劳」，少得替代帮手。",
+  "vi_pdf": "1.anh em cần cù hoặc ta làm anh em mệt mỏi\n2.thủ túc bất thân,ai lo nhà nấy(kỵ nhập điền trạch tam\nphương không khỏi ích kỷ)\n3.ta công tác bận rộn,quá mệt nhọc, hiếm khi thay người giúp\nviệc."
+ },
+ {
+  "kind": "pair",
+  "from": "疾厄",
+  "hua": "忌",
+  "to": "兄弟",
+  "zh_text": "1.「体质欠佳」\n、情绪「久不开朗」。\n2.「少逢迎」往来的「社交」〈冲交友〉。\n3.「宿疾」、「瀛弱体质」，亟需持续的养生与运动。",
+  "vi_pdf": "1.thể chất nghèo nàn,tâm tình u ám\n2.ít giao lưu ,xã giao(xung giao hữu)\n3.bệnh lâu,dinh vệ kém,cần kéo dài dưỡng sinh cùng vận\nđộng.\nCUNG ĐIỀN TRẠCH TỰ HÓA"
+ },
+ {
+  "kind": "tu",
+  "from": "田宅",
+  "hua": "禄",
+  "to": "田宅",
+  "zh_text": "1.「少有用心」于家务与理财。家庭「责任心」不足。\n2.家庭容易「表象好看」而「里子不足」。\n3.家庭宜经营「现金生意」，容易「自给自足」。\n4.逢他宫「忌」入，则我「库遭劫」〈同星曜「禄忌成双忌」〉。",
+  "vi_pdf": "1.ít có dụng tâm vào gia vụ cùng quản lý tài sản.tinh thần\ntrách nhiệm trong gia đình kém.\n2.gia đình dễ bên ngoài thì đẹp mà trong thì chưa đẹp\n3.gia đình dễ kinh doanh tiền mặt buôn bán ,dễ tự cung tự cấp\n4.gặp tha cung kỵ nhập thì tài khố của ta gặp tai kiếp( lộc kỵ\nthành song kỵ)."
+ },
+ {
+  "kind": "tu",
+  "from": "田宅",
+  "hua": "权",
+  "to": "田宅",
+  "zh_text": "1.家宅「看似兴旺」，防各自为政。\n2.但防「成员」多「强出头」而「不团结」。",
+  "vi_pdf": "1. Gia trạch nhìn như hưng vượng, phòng tự làm theo ý mình\n2.phòng thành viên nhiều can thiệp mà không đoàn kết."
+ },
+ {
+  "kind": "tu",
+  "from": "田宅",
+  "hua": "科",
+  "to": "田宅",
+  "zh_text": "1.书香、朴实、名声自扬。",
+  "vi_pdf": "1 Nhà dòng dõi nho học , giản dị , tiếng tăm lan xa."
+ },
+ {
+  "kind": "tu",
+  "from": "田宅",
+  "hua": "忌",
+  "to": "田宅",
+  "zh_text": "1.「漏财」、「暗耗」，「经济空虚」。\n2.最忌「采光不足」、「杂物堆积」、「脏乱窒碍」，令家运「恶性循\n环」。\n3.防家庭「离心力」，各怀异志。防「宗疏亲离」。\n4.容易多「搬家」\n、「脱产」。防家庭「空洞化」。",
+  "vi_pdf": "1 lậu tài, thầm hao tổn,kinh tế trống không\n2.tối kỵ : thiếu ánh sáng,đồ vật để bừa bãi,bẩn thỉu dơ dáy\nlàm gia vận ác tính tuần hoàn\n3.phòng gia đình có khoảng cách,tông thân ly biệt\n4.dễ dàng thoá ly sản xuất,chuyển nhà,phòng gia đình hóa\ntrống trải.\nCUNG HUYNH ĐỆ TỰ HÓA"
+ },
+ {
+  "kind": "tu",
+  "from": "兄弟",
+  "hua": "禄",
+  "to": "兄弟",
+  "zh_text": "1.手足「看似有情」，但防「兄弟」随性「靠不住」。\n2.「经济自足」，但少有「理财计划」。\n3.最宜现金生意的「日日见财」。或销售、业务、服务业等短期见\n利的工作。\n4.逢他宫「忌」入，则我「库遭劫」〈同星曜「禄忌成双忌」〉。",
+  "vi_pdf": "1.thủ túc nhìn như hữu tình nhưng phòng anh em không nhờ\nvả được\n2.kinh tế tự túc nhưng ít có kế hoạch quản lý tài sản\n3.tốt nhất là tiền mặt buôn bán mỗi ngày đều thấy tài, hoặc\ntiêu thụ,nghiệp vụ, nghề phục vụ chờ ngắn\nhạn thấy công tác.\n4.gặp tha cung kỵ nhập thì tài khố của ta gặp tai kiếp(lộc kỵ\nthành song kỵ)"
+ },
+ {
+  "kind": "tu",
+  "from": "兄弟",
+  "hua": "权",
+  "to": "兄弟",
+  "zh_text": "1.兄弟「膨胀」、「自傲」、强出头。兄弟「各自为政」、「不团结」。\n2.经济虽强但没有「理财计划」，防无意义的「支出」、「浪费」。\n3.适合现金生意或销售、业务、技术、专业等服务业，不压本、回\n收快的工作。\n4.看似积极，但防「少了」明确的「目标和方向」。",
+  "vi_pdf": "1.huynh đệ bành trướng kiêu ngạo can thiệp vào chuyện của\nnhau,an hem ai cũng cho mình là nhất,không đoàn kết\n\n\n2.kinh tế tuy mạnh nhưng không có quản lý tài sản,phòng chi\nra không mục đích,lãng phí.\n3.thích hợp tiền mặt buôn bán hoặc tiêu thụ,nghiệp vụ,kỹ\nthuật,không áp vốn,thu hồi các loại công tác.\n4.nhìn như tích cực nhưng phòng thiếu mục tiêu phương\nhướng."
+ },
+ {
+  "kind": "tu",
+  "from": "兄弟",
+  "hua": "科",
+  "to": "兄弟",
+  "zh_text": "1.兄弟文质。\n2.宜理财计划。",
+  "vi_pdf": "1.anh em văn chất\n2.thường quản lý tài sản kế hoạch."
+ },
+ {
+  "kind": "tu",
+  "from": "兄弟",
+  "hua": "忌",
+  "to": "兄弟",
+  "zh_text": "1.「手足私心」各顾自、无情「少助力」。\n2.我容易「漏财、暗耗」，亟需「财务管理」。\n3.「体质下降」，需持续运动、养生以维持体能。",
+  "vi_pdf": "1.thủ túc tư tâm,vô tình thiếu trợ lực\n2.ta dễ dàng thầm hao tổn,lậu tài.Cần kế toán quản lý.\n3. thể chất sụt giảm cần kéo dài vận động dưỡng sinh duy trì\nthể năng.\nCUNG TẬT ÁCH TỰ HÓA"
+ },
+ {
+  "kind": "tu",
+  "from": "疾厄",
+  "hua": "禄",
+  "to": "疾厄",
+  "zh_text": "1.「安乐」、「慵懒」、「享受生活」，小心「发胖」。\n2.「漫不经心」、「意志不坚」，容易被「牵着鼻子」走。\n3.「欠积极」、「温敦缓散」，「机会」容易从「手边溜过」。",
+  "vi_pdf": "1.An vui lười biếng hưởng thụ cuộc sống cẩn thận mập ra.\n2.thờ ơ.không lý trí,dễ dàng bị dắt mũi.\n3.thiếu tích cực,ôn đồn chậm chạp,cơ hội dễ tuột khỏi tay."
+ },
+ {
+  "kind": "tu",
+  "from": "疾厄",
+  "hua": "权",
+  "to": "疾厄",
+  "zh_text": "1.体型「结实」、「过动少静」。\n2.个性「粗线条」\n、「不矫饰」。\n3.最容易撞、跌「瘀、内伤」，「运动伤害」。\n4.积极有余，但防少了方向的「莽撞」。",
+  "vi_pdf": "1.dáng người bền chắc,động nhiều ít tĩnh\n2.cá tính qua loa đại khái,không kiểu cách\n3.dễ va chạm ngã bị thương,ứ huyết\n4.tích cực có thừa nhưng phòng ít đi phương hướng,lỗ mãng."
+ },
+ {
+  "kind": "tu",
+  "from": "疾厄",
+  "hua": "科",
+  "to": "疾厄",
+  "zh_text": "1.斯文有余，但防「优柔」、「矫饰」。",
+  "vi_pdf": "1.Lịch sự có thừa nhưng phòng ưu nhu,kiểu cách."
+ },
+ {
+  "kind": "tu",
+  "from": "疾厄",
+  "hua": "忌",
+  "to": "疾厄",
+  "zh_text": "1.容易「过劳」或少意志的「空忙劳」。\n2.「耐性不足」、「阵脚慌乱」、「莽撞」。\n3.格局差，容易发病则药石罔效或「很快死亡」、「容易残伤」〈缺\n陷或器官摘除〉\n〈疾厄忌出〉。\n〈注：田宅三方多得「禄、权」者，格局高则「兴家旺宅」；格局差也可\n以自家「开店营利」、「安家活口」。田宅三方而多得「忌」者，只\n宜「保守而为」或「上班安稳」。〉",
+  "vi_pdf": "1.dễ quá mệt hoặc thiếu ý chí ( quá vội vàng)\n2.sức chịu đựng chưa đủ,vấp chân thì hốt hoảng,lỗ mãng.\n3.cách cục kém,dễ phát bệnh thì thuốc hết công hiệu hoặc\nchết rất nhanh,dễ thành tàn tật(cắt hoặc bỏ\nmột bộ phận)(tật ách kỵ xuất).\n(chú:điền trạch tam phương có nhiều lộc quyền,cách cục tốt\nhưng gia vượng trạch.cách cục kém cũng có\nthể ở nhà tự kinh doanh.Điền trạch tam phương\nmà nhiều kỵ thì chỉ có thể làm dè dặt hoặc đi\nlàm hưởng lương).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGIAO HỮU TAM PHƯƠNG HỖ HÓA CÙNG TỰ HÓA\nTƯỢNG NGHĨA\n\nCUNG GIAO HỮU-CUNG PHỤ MẪU"
+ }
+]

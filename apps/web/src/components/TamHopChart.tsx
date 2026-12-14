@@ -36,9 +36,11 @@ const MUT_KIND: Record<string, MutagenKind> = { 'Lộc': 'lu', 'Quyền': 'quan'
  * (Kiểm chứng trên hình mẫu: Tử Phù, Phục Binh, Tướng Quân, Thái Tuế, Quan Phù,
  * Thiên Diêu, Thiên Sứ, Quả Tú, Cô Thần, Địa Võng… đều nằm cột phải.)
  */
-// Tuần Không / Triệt Lộ / Không Vong đã có ký hiệu Tuần–Triệt overlay trên biên ô
-// nên không đặt tên trong ô nữa — lọc khỏi hàng sao phụ
-const VOID_OVERLAY_STARS = new Set(['Tuần Không', 'Triệt Lộ', 'Không Vong']);
+// Tuần Không / Triệt Lộ / Không Vong / Triệt Không đã có ký hiệu Tuần–Triệt overlay
+// trên biên ô nên không đặt tên trong ô nữa — lọc khỏi hàng sao phụ.
+// (Triệt Không đơn tinh của Trung Châu là cung chính không trong cặp — overlay đã
+// nối đủ 2 cung chính/bàng theo đúng bản chất 截空 chiếm hai cung của khẩu quyết #16)
+const VOID_OVERLAY_STARS = new Set(['Tuần Không', 'Triệt Lộ', 'Không Vong', 'Triệt Không']);
 
 const SAT_TINH = new Set([
   // lục sát + hóa kỵ

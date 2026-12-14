@@ -159,6 +159,13 @@ ngũ hành — mực đen) · tên dân gian vòng thái tuế (Thiếu Dương/
 - Lưu diệu ZZ (流昌起巳位顺行/流曲起酉位逆行 — #42 "坊本无年解及流曲此为中州学派传授") —
   lưu Xương/Khúc của ZZ khác thông hành, chỉ dùng khi luận vận, chưa implement.
 
+### Sao lưu Nam phái VN — bổ sung lưu Thiên Khốc / lưu Thiên Hư
+
+Nam phái an thêm **lưu Thiên Khốc/Hư** theo chi lưu niên (ZZ không — danh sách #43
+khép kín). Quy tắc giống bản mệnh áp cho chi năm xem: Khốc khởi Ngọ kể Tý đếm nghịch,
+Hư khởi Ngọ kể Tý đếm thuận — đối xứng nhau qua trục Tý-Ngọ, năm Tý/Ngọ đồng cung.
+Probe natal 12/12 chi khớp engine; verify năm 2026 (Ngọ) cả hai đồng cung tại Tý.
+
 ### Sao lưu Trung Châu (2026-12-14 — nghiên cứu《安星法》#42-45 + kiểm chứng)
 
 **Danh sách lưu diệu ZZ là KHÉP KÍN** (#43): 流魁 流钺 流禄 流羊 流陀 **流昌 流曲** + 流四化

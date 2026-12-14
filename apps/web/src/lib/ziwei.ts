@@ -442,6 +442,22 @@ export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = 
         arr.push({ name: dst, tough });
       }
     }
+    // Lưu Thiên Khốc / Lưu Thiên Hư — Nam phái VN có an theo chi lưu niên (ZZ không:
+    // danh sách lưu diệu #43 khép kín). Cùng quy tắc bản mệnh áp cho chi năm xem:
+    // Khốc khởi Ngọ kể Tý đếm NGHỊCH, Hư khởi Ngọ kể Tý đếm THUẬN (đối xứng qua Ngọ,
+    // năm Tý/Ngọ cả hai đồng cung tại Ngọ/Tý) — probe natal 12/12 khớp engine.
+    if (!zzCanon) {
+      const ybi = CHI_ORDER.indexOf(yearly.branch);
+      if (ybi >= 0) {
+        for (const [off, nm] of [[(6 - ybi + 12) % 12, 'Thiên Khốc'], [(6 + ybi) % 12, 'Thiên Hư']] as const) {
+          const pi = chart.palaces.findIndex((pp) => pp.earthlyBranch === CHI_ORDER[off]);
+          if (pi >= 0) {
+            const arr = yearly.stars[pi] ?? (yearly.stars[pi] = []);
+            arr.push({ name: nm, tough: true });
+          }
+        }
+      }
+    }
   }
   const tieuhan = h.age && chart.palaces[h.age.index]
     ? { palaceIndex: h.age.index, branch: chart.palaces[h.age.index]!.earthlyBranch, age: h.age.nominalAge }

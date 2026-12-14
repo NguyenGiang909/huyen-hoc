@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { toPng } from 'html-to-image';
 
 /** useState có nhớ localStorage — toggle xem vận không mất sau mỗi lần reload */
 function usePersistedState<T>(key: string, init: T): [T, (v: T) => void] {
@@ -36,6 +37,35 @@ export interface SharedBirthProps {
 
 export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua }: SharedBirthProps) {
   const [showPanel, setShowPanel] = useState(true);
+  const chartWrapRef = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
+
+  /** Xuất lá số thành ảnh PNG — capture đúng node .tamhop-chart (nó là container
+   *  của cqi units nên clone trong foreignObject vẫn giữ nguyên tỷ lệ chữ/layout) */
+  const exportPng = async () => {
+    const root = chartWrapRef.current?.querySelector('.tamhop-chart') as HTMLElement | null;
+    if (!root || exporting) return;
+    setExporting(true);
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || '#14121a';
+      const dataUrl = await toPng(root, {
+        pixelRatio: 2,
+        backgroundColor: bg,
+        cacheBust: true,
+      });
+      const a = document.createElement('a');
+      const d = birth?.dateStr || 'la-so';
+      a.download = `la-so-tu-vi-${d}${lnOn ? `-han-${luuYear}` : ''}.png`;
+      a.href = dataUrl;
+      a.click();
+    } catch (err) {
+      console.error('export png failed', err);
+      alert('Không xuất được ảnh — xem console để biết lỗi.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const [showLookup, setShowLookup] = useState(false);
   const [lingMethod, setLingMethod] = useState<'thuan' | 'amduong'>('thuan');
   const [luuOn, setLuuOn] = usePersistedState('zw-luuOn', false);
@@ -188,6 +218,11 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
         <span className="wx-legend">
           <i className="wx-dot wx-moc" />Mộc <i className="wx-dot wx-hoa" />Hỏa <i className="wx-dot wx-tho" />Thổ <i className="wx-dot wx-kim" />Kim <i className="wx-dot wx-thuy" />Thủy
         </span>
+        {viChart && (
+          <button type="button" className="btn-export-png" onClick={exportPng} disabled={exporting}>
+            {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
+          </button>
+        )}
       </div>
 
       {showLookup && (
@@ -197,7 +232,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
       )}
 
       <div className="ziwei-layout">
-        <div className="iztrolabe-wrap tamhop-wrap">
+        <div className="iztrolabe-wrap tamhop-wrap" ref={chartWrapRef}>
           {viChart && <TamHopChart chart={viChart} luu={luu} nguyetHan={nguyetHan} showTuongTinh={profile.id === 'trung-chau'} />}
         </div>
         {showPanel && analysis && (

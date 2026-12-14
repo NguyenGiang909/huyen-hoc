@@ -523,3 +523,6 @@ details.lp-section { padding: 8px 12px; }
 .th-nienhan { color: #9a92b8; font-size: 1.3cqi; font-family: system-ui, sans-serif; }
 .th-nienhan.sel { color: #14121a; background: #e8a86f; border-radius: 2px; padding: 0 3px; font-weight: 700; }
 .th-namhan { margin-top: 4px; color: #c9a86a; font-size: 2cqi; font-weight: 600; }
+.btn-export-png { font-size: 12.5px; padding: 4px 12px; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 4px; cursor: pointer; font-family: system-ui, sans-serif; }
+.btn-export-png:hover { background: rgba(201, 168, 106, 0.12); }
+.btn-export-png:disabled { opacity: 0.5; cursor: wait; }

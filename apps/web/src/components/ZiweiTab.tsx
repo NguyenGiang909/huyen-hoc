@@ -182,7 +182,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
 
       <div className="ziwei-layout">
         <div className="iztrolabe-wrap tamhop-wrap">
-          {viChart && <TamHopChart chart={viChart} luu={luu} nguyetHan={nguyetHan} />}
+          {viChart && <TamHopChart chart={viChart} luu={luu} nguyetHan={nguyetHan} showTuongTinh={profile.id === 'trung-chau'} />}
         </div>
         {showPanel && analysis && (
           <div className="lp-wrap">

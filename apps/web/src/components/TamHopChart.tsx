@@ -74,7 +74,7 @@ function MutBadge({ mutagen }: { mutagen?: string }) {
   return <span className={`th-mut k-${kind ?? 'lu'}`}>{MUT_LETTER[mutagen] ?? mutagen}</span>;
 }
 
-export function TamHopChart({ chart, luu, nguyetHan }: { chart: ViChartLike; luu?: LuuForYear | null; nguyetHan?: NguyetHan | null }) {
+export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { chart: ViChartLike; luu?: LuuForYear | null; nguyetHan?: NguyetHan | null; showTuongTinh?: boolean }) {
   const byBranch = new Map(chart.palaces.map((p) => [p.earthlyBranch, p]));
 
   // tuần không theo trụ năm + triệt không theo can năm
@@ -164,9 +164,12 @@ export function TamHopChart({ chart, luu, nguyetHan }: { chart: ViChartLike; luu
     // hóa lộc/quyền/khoa/kỵ là sao giả riêng (hóa kỵ xếp cột sát)
     type SmallStar = { name: string; brightness?: string; mutagen?: string; luu?: boolean; host?: string };
     const minors: SmallStar[] = (p.minorStars ?? []).filter((m) => !VOID_OVERLAY_STARS.has(m.name));
-    // vòng tướng tinh (jiangqian12) không an trong Nam phái VN truyền thống
-    // (đối chiếu mẫu luangiaituvi) — ngoại trừ Kiếp Sát là sát độc lập 劫煞
-    const extras = [p.boshi12, p.jiangqian12 === 'Kiếp Sát' ? p.jiangqian12 : '', p.suiqian12].filter(Boolean) as string[];
+    // vòng tướng tinh (jiangqian12): Nam phái VN truyền thống không an (đối chiếu
+    // mẫu luangiaituvi) — ngoại trừ Kiếp Sát là sát độc lập 劫煞. Trung Châu AN đủ
+    // vòng tướng tinh (《安星法》#40 将前诸星); Hoa Cái/Kiếp Sát/Hàm Trì trùng tạp diệu
+    // cùng vị trí nên dedupe gộp — trên lá số chỉ viết một lần đúng lệ sách.
+    const jq = showTuongTinh ? p.jiangqian12 : (p.jiangqian12 === 'Kiếp Sát' ? p.jiangqian12 : '');
+    const extras = [p.boshi12, jq, p.suiqian12].filter(Boolean) as string[];
     const seen = new Set<string>();
     const allSmall: SmallStar[] = [];
     for (const st of [...minors, ...(p.adjectiveStars ?? []), ...extras.map((n) => ({ name: n }))]) {

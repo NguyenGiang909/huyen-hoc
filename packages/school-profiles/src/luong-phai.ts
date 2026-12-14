@@ -42,7 +42,7 @@
  * Input: astrolabe iztro sinh ở language 'zh-CN' (tên cung/sao Hán — canonical).
  */
 
-import { SIHUA_TABLE, STEM_HAN, type StemKey } from './sihua-tables.ts';
+import { SIHUA_TABLE, SIHUA_TABLE_ZZ, STEM_HAN, type StemKey, type SihuaRow } from './sihua-tables.ts';
 
 // ─── Bản đồ nhãn ────────────────────────────────────────────────────────
 
@@ -277,6 +277,8 @@ export interface LuongPhaiOptions {
   woGong?: WoGongVariant;
   /** chủ đề đánh giá 得其所 cho kỵ nhập — mặc định 'tai' (tài lợi) */
   topic?: 'tai' | 'nhan-tinh';
+  /** true = bảng tứ hóa Trung Châu (khoa Mậu→Thái Dương, Canh/Nhâm→Thiên Phủ) */
+  zzSihua?: boolean;
 }
 
 export interface LuongPhaiAnalysis {
@@ -335,8 +337,9 @@ function flightsFrom(
   stem: StemKey,
   loc: Map<string, PalaceLike>,
   refOf: (p: PalaceLike) => PalaceRef,
+  table: Record<StemKey, SihuaRow> = SIHUA_TABLE,
 ): Flight[] {
-  const row = SIHUA_TABLE[stem];
+  const row = table[stem];
   return MUTAGEN_ORDER.map((mutagen, i) => {
     const starKey = row[i];
     const star = STAR_ZH[starKey];
@@ -437,10 +440,12 @@ function buildChain(
  * @param astrolabe lá số iztro (zh-CN); nên sinh kèm config mutagens của profile.
  */
 export function analyzeLuongPhai(astrolabe: AstrolabeLike, opts: LuongPhaiOptions = {}): LuongPhaiAnalysis {
+  const table = opts.zzSihua ? SIHUA_TABLE_ZZ : SIHUA_TABLE;
   const options: Required<LuongPhaiOptions> = {
     maxHops: opts.maxHops ?? 2,
     woGong: opts.woGong ?? 'tam-phuong',
     topic: opts.topic ?? 'tai',
+    zzSihua: opts.zzSihua ?? false,
   };
   const woGongSet = new Set<string>(WO_GONG_VARIANTS[options.woGong]);
 
@@ -459,11 +464,11 @@ export function analyzeLuongPhai(astrolabe: AstrolabeLike, opts: LuongPhaiOption
   const palaceFlights = new Map<number, Flight[]>();
   const flights: Flight[] = [];
   for (const p of palaces) {
-    const fs = flightsFrom({ kind: 'palace', palace: p }, p.stem, loc, refOf);
+    const fs = flightsFrom({ kind: 'palace', palace: p }, p.stem, loc, refOf, table);
     palaceFlights.set(p.index, fs);
     flights.push(...fs);
   }
-  const shengFlights = flightsFrom({ kind: 'sheng-nian', stem: shengNianStem }, shengNianStem, loc, refOf);
+  const shengFlights = flightsFrom({ kind: 'sheng-nian', stem: shengNianStem }, shengNianStem, loc, refOf, table);
   flights.push(...shengFlights);
 
   // 2. Chuỗi: mỗi nguồn 2 chuỗi (lộc→kỵ, kỵ→kỵ)

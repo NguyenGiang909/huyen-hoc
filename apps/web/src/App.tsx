@@ -24,7 +24,9 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('hh-theme', theme);
   }, [theme]);
-  const shared = { birth, setBirth, profileId, setProfileId, cal, setCal };
+  // bảng tứ hóa: phổ thông (mặc định) hay Trung Châu (khoa Mậu→Thái Dương, Canh/Nhâm→Thiên Phủ)
+  const [zzSihua, setZzSihua] = useState(false);
+  const shared = { birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua };
   const calOnly = { cal, setCal };
 
   // mọi tab render một lần và giữ nguyên mount — tab ẩn bằng display:none,

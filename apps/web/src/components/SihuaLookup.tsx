@@ -6,7 +6,7 @@
  */
 import { useMemo, useState } from 'react';
 import {
-  SIHUA_TABLE, STEM_HAN, sihuaOfStem, sihuaOfStar, HOA_GENERAL,
+  SIHUA_TABLE, SIHUA_TABLE_ZZ, STEM_HAN, sihuaOfStem, sihuaOfStar, HOA_GENERAL,
   VI_NAME_BY_KEY, starWuXingOf, MUTAGEN_ORDER, MUTAGEN_VI,
   type StemKey, type MutagenKind,
 } from '@school/index.ts';
@@ -37,13 +37,14 @@ function StarName({ starKey }: { starKey: string }) {
   );
 }
 
-export function SihuaLookup({ birthStem }: { birthStem?: StemKey }) {
+export function SihuaLookup({ birthStem, zz }: { birthStem?: StemKey; zz?: boolean }) {
+  const TABLE = zz ? SIHUA_TABLE_ZZ : SIHUA_TABLE;
   const [mode, setMode] = useState<'stem' | 'star'>('stem');
   const [stem, setStem] = useState<StemKey>(birthStem ?? 'gengHeavenly');
   const [starKey, setStarKey] = useState<string>('tanlangMaj');
 
-  const stemEntries = useMemo(() => sihuaOfStem(stem), [stem]);
-  const starEntries = useMemo(() => sihuaOfStar(starKey), [starKey]);
+  const stemEntries = useMemo(() => sihuaOfStem(stem, TABLE), [stem, TABLE]);
+  const starEntries = useMemo(() => sihuaOfStar(starKey, TABLE), [starKey, TABLE]);
 
   const pickCell = (s: StemKey, sk: string) => {
     setStem(s);
@@ -136,7 +137,7 @@ export function SihuaLookup({ birthStem }: { birthStem?: StemKey }) {
               <tr key={s} className={s === birthStem ? 'sl-birth-stem' : ''}>
                 <th>{STEM_VI_SHORT[s]} <span className="sl-han">{STEM_HAN[s]}</span></th>
                 {MUTAGEN_ORDER.map((h, i) => {
-                  const sk = SIHUA_TABLE[s][i];
+                  const sk = TABLE[s][i];
                   return (
                     <td key={h}>
                       <button

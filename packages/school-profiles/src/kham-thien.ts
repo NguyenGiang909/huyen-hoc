@@ -228,8 +228,8 @@ function roleOf(p: PalaceRef): number {
   return p.role;
 }
 
-export function analyzeKhamThien(astrolabe: Parameters<typeof analyzeLuongPhai>[0]): KhamThienAnalysis {
-  const luong = analyzeLuongPhai(astrolabe);
+export function analyzeKhamThien(astrolabe: Parameters<typeof analyzeLuongPhai>[0], opts: Parameters<typeof analyzeLuongPhai>[1] = {}): KhamThienAnalysis {
+  const luong = analyzeLuongPhai(astrolabe, opts);
   const { palaces, flights, shengNianStem } = luong;
   const byRole = (r: number): PalaceRef => palaces.find((p) => p.role === r)!;
   const oppPalace = (p: PalaceRef): PalaceRef => byRole(opp(roleOf(p)));

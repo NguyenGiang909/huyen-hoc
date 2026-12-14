@@ -105,9 +105,9 @@ export interface SihuaEntry {
   meaning: string | null;
 }
 
-/** Tra theo can: 4 hóa của can đó, kèm nghĩa. */
-export function sihuaOfStem(stem: StemKey): SihuaEntry[] {
-  const row = SIHUA_TABLE[stem];
+/** Tra theo can: 4 hóa của can đó, kèm nghĩa. table mặc định phổ thông — truyền SIHUA_TABLE_ZZ cho Trung Châu. */
+export function sihuaOfStem(stem: StemKey, table: Record<StemKey, import('./sihua-tables.ts').SihuaRow> = SIHUA_TABLE): SihuaEntry[] {
+  const row = table[stem];
   return MUTAGEN_ORDER.map((hoa, i) => {
     const starKey = row[i];
     return { starKey, hoa, meaning: SIHUA_MEANINGS[starKey]?.[hoa] ?? null };
@@ -115,9 +115,9 @@ export function sihuaOfStem(stem: StemKey): SihuaEntry[] {
 }
 
 /** Tra theo sao: hóa nào/can nào tác động sao đó, kèm nghĩa. */
-export function sihuaOfStar(starKey: string): SihuaEntry[] {
+export function sihuaOfStar(starKey: string, table: Record<StemKey, import('./sihua-tables.ts').SihuaRow> = SIHUA_TABLE): SihuaEntry[] {
   const out: SihuaEntry[] = [];
-  for (const [stem, row] of Object.entries(SIHUA_TABLE) as [StemKey, (typeof SIHUA_TABLE)[StemKey]][]) {
+  for (const [stem, row] of Object.entries(table) as [StemKey, (typeof SIHUA_TABLE)[StemKey]][]) {
     for (let i = 0; i < 4; i++) {
       if (row[i] === starKey) {
         const hoa = MUTAGEN_ORDER[i];

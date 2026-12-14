@@ -14,7 +14,7 @@ function MutTag({ m }: { m: MutagenKind }) {
 }
 
 /** Panel phân tích Khâm Thiên tứ hóa — thể/dụng, lai nhân, tự hóa, song tượng, hóa kỵ. */
-export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, setCal }: SharedBirthProps) {
+export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua }: SharedBirthProps) {
   const chartRef = useRef<HTMLDivElement>(null);
   const [savingImg, setSavingImg] = useState(false);
 
@@ -43,12 +43,12 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
   const result = useMemo(() => {
     if (!birth.dateStr) return null;
     try {
-      return computeKhamThienFull(birth, profile, cal);
+      return computeKhamThienFull(birth, profile, cal, zzSihua);
     } catch (e) {
       console.error(e);
       return null;
     }
-  }, [birth, profile, cal]);
+  }, [birth, profile, cal, zzSihua]);
   const kt: KhamThienAnalysis | null = result?.kt ?? null;
   const viChart = result?.viChart ?? null;
 
@@ -68,6 +68,13 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
             </select>
           </label>
         </BirthForm>
+        <label className="ling-method">
+          Tứ hóa
+          <select value={zzSihua ? 'zz' : 'pt'} onChange={(e) => setZzSihua(e.target.value === 'zz')}>
+            <option value="pt">phổ thông (Toàn Thư)</option>
+            <option value="zz">Trung Châu</option>
+          </select>
+        </label>
       </div>
 
       {!kt || !ln ? (

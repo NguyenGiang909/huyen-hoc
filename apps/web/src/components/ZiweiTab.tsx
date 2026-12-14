@@ -15,9 +15,11 @@ export interface SharedBirthProps {
   setProfileId: (id: string) => void;
   cal: CalSystem;
   setCal: (c: CalSystem) => void;
+  zzSihua: boolean;
+  setZzSihua: (v: boolean) => void;
 }
 
-export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal }: SharedBirthProps) {
+export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua }: SharedBirthProps) {
   const [showPanel, setShowPanel] = useState(true);
   const [showLookup, setShowLookup] = useState(false);
   const [lingMethod, setLingMethod] = useState<'thuan' | 'amduong'>('thuan');
@@ -33,17 +35,17 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
   const analysis = useMemo(() => {
     if (!birth.dateStr) return null;
     try {
-      return computeLuongPhai(birth, profile, cal);
+      return computeLuongPhai(birth, profile, cal, zzSihua);
     } catch (e) {
       console.error(e);
       return null;
     }
-  }, [birth, profile, cal]);
+  }, [birth, profile, cal, zzSihua]);
 
   const viChart = useMemo(() => {
     if (!birth.dateStr) return null;
     try {
-      const chart = relocateHoaLinh(computeViChart(birth, profile, cal), lingMethod, birth.timeIndex, birth.gender);
+      const chart = relocateHoaLinh(computeViChart(birth, profile, cal, zzSihua), lingMethod, birth.timeIndex, birth.gender);
       // relocateHoaLinh dời Hỏa/Linh sau khi computeViChart đã patch brightness —
       // re-apply ZZ để sao vừa dời mang độ sáng đúng cung đích (bảng Trung Châu)
       if (profile.id === 'trung-chau') applyZhongzhou(chart);
@@ -52,7 +54,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
       console.error(e);
       return null;
     }
-  }, [birth, profile, lingMethod, cal]);
+  }, [birth, profile, lingMethod, cal, zzSihua]);
 
   // sao lưu theo năm xem — đại hạn tự xác định từ tuổi mụ, lưu niên theo can chi năm
   const luu = useMemo(() => {
@@ -152,6 +154,13 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
             <option value="amduong">theo âm dương (Nam phái)</option>
           </select>
         </label>
+        <label className="ling-method">
+          Tứ hóa
+          <select value={zzSihua ? 'zz' : 'pt'} onChange={(e) => setZzSihua(e.target.value === 'zz')}>
+            <option value="pt">phổ thông (Toàn Thư)</option>
+            <option value="zz">Trung Châu</option>
+          </select>
+        </label>
         <label className="toggle">
           <input type="checkbox" checked={showPanel} onChange={(e) => setShowPanel(e.target.checked)} />
           Panel Lương phái phi tinh
@@ -167,7 +176,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
 
       {showLookup && (
         <div className="sl-wrap">
-          <SihuaLookup birthStem={analysis?.shengNianStem} />
+          <SihuaLookup birthStem={analysis?.shengNianStem} zz={zzSihua} />
         </div>
       )}
 

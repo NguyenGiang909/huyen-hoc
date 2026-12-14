@@ -40,6 +40,19 @@ export const SIHUA_TABLE: Record<StemKey, SihuaRow> = {
   guiHeavenly: ['pojunMaj', 'jumenMaj', 'taiyinMaj', 'tanlangMaj'],
 };
 
+/**
+ * Bảng tứ hóa TRUNG CHÂU (王亭之) — chỉ khác phổ thông ở HÓA KHOA của 3 can:
+ *   戊: 右弼→太陽 hóa khoa · 庚: 太陰→天府 hóa khoa · 壬: 左輔→天府 hóa khoa
+ * Lộc/Quyền/Kỵ 30 mục giữ nguyên. Nguồn: đối chiếu 2000 lá số shunshi.ai
+ * + xingge.tw (王亭之中州派 戊干太陽、庚干天府化科).
+ */
+export const SIHUA_TABLE_ZZ: Record<StemKey, SihuaRow> = {
+  ...SIHUA_TABLE,
+  wuHeavenly: ['tanlangMaj', 'taiyinMaj', 'taiyangMaj', 'tianjiMaj'],
+  gengHeavenly: ['taiyangMaj', 'wuquMaj', 'tianfuMaj', 'tiantongMaj'],
+  renHeavenly: ['tianliangMaj', 'ziweiMaj', 'tianfuMaj', 'wuquMaj'],
+};
+
 export const STEM_HAN: Record<StemKey, string> = {
   jiaHeavenly: '甲', yiHeavenly: '乙', bingHeavenly: '丙', dingHeavenly: '丁', wuHeavenly: '戊',
   jiHeavenly: '己', gengHeavenly: '庚', xinHeavenly: '辛', renHeavenly: '壬', guiHeavenly: '癸',

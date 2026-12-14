@@ -17,7 +17,7 @@
  *   algorithm      <- 'default' | 'zhongzhou'
  */
 
-import { SIHUA_TABLE, STEM_HAN, type StemKey, type SihuaRow } from './sihua-tables.ts';
+import { SIHUA_TABLE, SIHUA_TABLE_ZZ, STEM_HAN, type StemKey, type SihuaRow } from './sihua-tables.ts';
 
 // ─── Các chiều khẩu quyết — mỗi chiều 2 option phổ biến nhất ──────────
 
@@ -151,15 +151,15 @@ export const TUHOA_BRANCHES: Record<string, TuHoaBranch> = {
 // ─── Adapter → iztro ───────────────────────────────────────────────────
 
 /** Map options → bảng mutagens đầy đủ (10 can, thống nhất — không biến thể). */
-export function mutagenTable(_opts: AnSaoOptions): Record<StemKey, SihuaRow> {
-  return { ...SIHUA_TABLE };
+export function mutagenTable(_opts: AnSaoOptions, zzSihua = false): Record<StemKey, SihuaRow> {
+  return { ...(zzSihua ? SIHUA_TABLE_ZZ : SIHUA_TABLE) };
 }
 
 /** Map AnSaoOptions → iztro `config` (dùng trong astro.withOptions). */
-export function toIztroConfig(o: AnSaoOptions) {
+export function toIztroConfig(o: AnSaoOptions, zzSihua = false) {
   return {
     mutagens: Object.fromEntries(
-      Object.entries(mutagenTable(o)).map(([stem, row]) => [STEM_HAN[stem as StemKey], row]),
+      Object.entries(mutagenTable(o, zzSihua)).map(([stem, row]) => [STEM_HAN[stem as StemKey], row]),
     ),
     dayDivide: o.lateZishi === 'next-day' ? 'forward' : 'current',
     yearDivide: o.yearBoundary === 'lichun' ? 'exact' : 'normal',

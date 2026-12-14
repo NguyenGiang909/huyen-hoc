@@ -61,12 +61,12 @@ function iztroDateOption(birth: BirthInput, cal: CalSystem): { type: 'solar' | '
 }
 
 /** withOptions theo lịch VN; nếu âm VN không tồn tại trong lịch TQ (tháng nhuận lệch) thì về 'solar'. */
-function buildAstro(birth: BirthInput, profile: AnSaoProfile, language: 'zh-CN' | 'vi-VN', cal: CalSystem) {
+function buildAstro(birth: BirthInput, profile: AnSaoProfile, language: 'zh-CN' | 'vi-VN', cal: CalSystem, zzSihua = false) {
   const base = {
     timeIndex: birth.timeIndex,
     gender: birth.gender,
     language,
-    config: toIztroConfig(profile.options) as never,
+    config: toIztroConfig(profile.options, zzSihua) as never,
   };
   const opt = iztroDateOption(birth, cal);
   try {
@@ -83,22 +83,22 @@ function buildAstro(birth: BirthInput, profile: AnSaoProfile, language: 'zh-CN' 
 }
 
 /** Chart zh-CN để phân tích (tên cung/sao Hán canonical) + analyzeLuongPhai. */
-export function computeLuongPhai(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn'): LuongPhaiAnalysis {
-  const chart = buildAstro(birth, profile, 'zh-CN', cal);
-  return analyzeLuongPhai(chart as never);
+export function computeLuongPhai(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn', zzSihua = false): LuongPhaiAnalysis {
+  const chart = buildAstro(birth, profile, 'zh-CN', cal, zzSihua);
+  return analyzeLuongPhai(chart as never, { zzSihua });
 }
 
 
 /** Chart zh-CN + phân tích Khâm Thiên tứ hóa. */
-export function computeKhamThien(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn'): KhamThienAnalysis {
-  return computeKhamThienFull(birth, profile, cal).kt;
+export function computeKhamThien(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn', zzSihua = false): KhamThienAnalysis {
+  return computeKhamThienFull(birth, profile, cal, zzSihua).kt;
 }
 
 /** Phân tích Khâm Thiên + chart vi-VN (tên cung/sao/can chi tiếng Việt) để vẽ lá số. */
-export function computeKhamThienFull(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn') {
-  const zhChart = buildAstro(birth, profile, 'zh-CN', cal);
-  const viChart = buildAstro(birth, profile, 'vi-VN', cal);
-  return { kt: analyzeKhamThien(zhChart as never), viChart: viChart as never as ViChartLike };
+export function computeKhamThienFull(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn', zzSihua = false) {
+  const zhChart = buildAstro(birth, profile, 'zh-CN', cal, zzSihua);
+  const viChart = buildAstro(birth, profile, 'vi-VN', cal, zzSihua);
+  return { kt: analyzeKhamThien(zhChart as never, { zzSihua }), viChart: viChart as never as ViChartLike };
 }
 
 /** Shape tối thiểu của chart vi-VN dùng để vẽ lá số tứ hóa. */
@@ -135,8 +135,8 @@ export interface ViChartLike {
 }
 
 /** Chart vi-VN thuần để vẽ lá số. */
-export function computeViChart(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn'): ViChartLike {
-  const chart = buildAstro(birth, profile, 'vi-VN', cal) as never as ViChartLike;
+export function computeViChart(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn', zzSihua = false): ViChartLike {
+  const chart = buildAstro(birth, profile, 'vi-VN', cal, zzSihua) as never as ViChartLike;
   // Hàm Trì (咸池) trong truyền thống VN gọi là Đào Hoa — iztro vi-VN không có
   // sao nào tên Đào Hoa riêng nên đổi tên không lo trùng.
   for (const p of chart.palaces) {

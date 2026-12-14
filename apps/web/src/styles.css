@@ -389,7 +389,7 @@ details.lp-section { padding: 8px 12px; }
 .th-adj { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: auto; padding-top: 3px; }
 .th-adjstar { font-size: 9.5px; line-height: 1.5; color: #5a6474; white-space: nowrap; }
 .th-adjstar.sat { color: #a85050; }
-.th-foot { display: flex; justify-content: space-between; font-size: 1.5cqi; color: #9a92b8; padding-top: 2px; margin: auto 0 1.2cqi; flex: none; font-family: system-ui, sans-serif; }
+.th-foot { display: flex; justify-content: space-between; font-size: 1.5cqi; color: #9a92b8; padding-top: 2px; margin: auto 0 0.35cqi; flex: none; font-family: system-ui, sans-serif; }
 .th-changsheng { color: #d4a94e; font-weight: 600; white-space: nowrap; flex: 1; text-align: center; }
 .th-center { position: relative; background: #242030; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 10px; font-size: 1.9cqi; color: #e8e4f0; overflow: hidden; }
 .th-center-title { font-size: 2.7cqi; font-weight: 700; letter-spacing: 4px; color: #c9a86a; }
@@ -510,9 +510,9 @@ details.lp-section { padding: 8px 12px; }
   gap: 0.45em;
   white-space: nowrap;
   overflow: hidden;
-  padding: 2px 0 2px;
+  padding: 3px 0 1px;
   border-top: 1px dashed rgba(138, 127, 104, 0.25);
-  margin: 0 0 0.7cqi;
+  margin: 0;
   user-select: none;
 }
 .th-tieuhan .sel { color: #14121a; background: #e8a86f; border-radius: 2px; padding: 0 2px; font-weight: 700; opacity: 1; line-height: 1; }

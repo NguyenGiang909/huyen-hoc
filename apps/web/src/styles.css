@@ -504,13 +504,19 @@ details.lp-section { padding: 8px 12px; }
   color: #8a7f68;
   opacity: 0.9;
   line-height: 1.35;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 0.45em;
   white-space: nowrap;
   overflow: hidden;
-  padding-top: 1px;
+  padding: 1px 0;
   border-top: 1px dashed rgba(138, 127, 104, 0.25);
   margin: 0 0 1.2cqi;
   user-select: none;
 }
 .th-tieuhan .sel { color: #14121a; background: #e8a86f; border-radius: 2px; padding: 0 2px; font-weight: 700; opacity: 1; }
 .luu-info.th { color: #e8a86f; margin-left: 6px; }
+
+/* chi của năm có tiểu hạn rơi vào cung — góc trái chân cung, lệ lá số giấy */
+.th-nienhan { color: #9a92b8; font-size: 1.3cqi; font-family: system-ui, sans-serif; }
+.th-nienhan.sel { color: #14121a; background: #e8a86f; border-radius: 2px; padding: 0 3px; font-weight: 700; }

@@ -1,4 +1,19 @@
 import { useMemo, useState } from 'react';
+
+/** useState có nhớ localStorage — toggle xem vận không mất sau mỗi lần reload */
+function usePersistedState<T>(key: string, init: T): [T, (v: T) => void] {
+  const [val, setVal] = useState<T>(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw != null ? (JSON.parse(raw) as T) : init;
+    } catch { return init; }
+  });
+  const set = (v: T) => {
+    setVal(v);
+    try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* ignore */ }
+  };
+  return [val, set];
+}
 import { ANSAO_PROFILES } from '@school/index.ts';
 import { BirthForm, CalPicker } from './BirthForm';
 import { LuongPhaiPanel } from './LuongPhaiPanel';
@@ -23,10 +38,10 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
   const [showPanel, setShowPanel] = useState(true);
   const [showLookup, setShowLookup] = useState(false);
   const [lingMethod, setLingMethod] = useState<'thuan' | 'amduong'>('thuan');
-  const [luuOn, setLuuOn] = useState(false);
-  const [lnOn, setLnOn] = useState(false);
+  const [luuOn, setLuuOn] = usePersistedState('zw-luuOn', false);
+  const [lnOn, setLnOn] = usePersistedState('zw-lnOn', false);
   const [luuYear, setLuuYear] = useState<string>(String(new Date().getFullYear()));
-  const [nhOn, setNhOn] = useState(false);
+  const [nhOn, setNhOn] = usePersistedState('zw-nhOn', false);
   const [nhMonth, setNhMonth] = useState<string>(String(new Date().getMonth() + 1));
   const [nhMethod, setNhMethod] = useState<'tieuhan' | 'dauquan'>('tieuhan');
 

@@ -226,8 +226,17 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
           <div className="th-col sat">{satRows.map((s) => renderStarLine(s, 'th-minor'))}</div>
         </div>
         <div className="th-foot">
-          {/* chi cung không lặp lại ở đây nữa — đầu cung đã ghi "C.Thìn";
-              chỗ góc trái chân cung dành cho hàng tiểu hạn bên dưới */}
+          {/* góc trái chân cung ghi chi của năm có tiểu hạn rơi vào cung này — lệ lá
+              số giấy (vd tiểu hạn năm Ngọ ở cung Thìn thì cung Thìn ghi "Ngọ"). Suy từ
+              tuổi đầu dãy: năm tuổi a có chi = chi năm sinh + (a−1); các tuổi trong một
+              cung đồng dư mod 12 nên chi năm cố định cho từng cung */}
+          {(() => {
+            const firstAge = (p.ages ?? []).filter((a) => a <= 120)[0];
+            if (firstAge == null || bi < 0) return <span />;
+            const chiNien = CHI_VI[(bi + firstAge - 1) % 12];
+            const sel = luu?.tieuhan?.palaceIndex === p.index;
+            return <span className={`th-nienhan${sel ? ' sel' : ''}`}>{chiNien}</span>;
+          })()}
           <span className="th-changsheng">{p.changsheng12}</span>
           {nguyetHan ? (
             <span className={`th-nh${nguyetHan.branchesByMonth[nguyetHan.month - 1] === branch ? ' sel' : ''}`}>
@@ -242,7 +251,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
         {(p.ages?.length ?? 0) > 0 && (
           <div className="th-tieuhan">
             {(p.ages ?? []).filter((a) => a <= 120).map((a) => (
-              <span key={a} className={luu?.tieuhan && luu.tieuhan.age === a && luu.tieuhan.palaceIndex === p.index ? ' sel' : ''}>{a} </span>
+              <span key={a} className={luu?.tieuhan && luu.tieuhan.age === a && luu.tieuhan.palaceIndex === p.index ? ' sel' : ''}>{a}</span>
             ))}
           </div>
         )}

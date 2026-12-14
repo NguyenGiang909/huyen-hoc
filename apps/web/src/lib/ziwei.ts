@@ -196,9 +196,12 @@ const CHI_ORD = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mù
 const CHI_IDX = Object.fromEntries(CHI_ORD.map((c, i) => [c, i]));
 const mod12 = (n: number) => ((n % 12) + 12) % 12;
 
-/** Sao iztro an nhưng mẫu Nam phái (luangiaituvi) không đặt — gỡ khỏi lá số. */
+/** Sao iztro an nhưng mẫu Nam phái (luangiaituvi) không đặt — gỡ khỏi lá số.
+ *  'Giải Thần' của iztro là 解神 theo THÁNG (月解 TQ) — tử vi VN không dùng nên gỡ;
+ *  còn sao Giải Thần của VN là sao chi năm = 'Niên Giải' của iztro (年解 — Tuất khởi
+ *  Tý đếm nghịch, trùng quy tắc Phượng Các nên luôn đồng cung) — giữ và đổi tên. */
 const NAMPHAI_DROP = new Set([
-  'Thiên Vu', 'Thiên Nguyệt', 'Niên Giải', 'Thiên Phúc', 'Thiên Thọ',
+  'Thiên Vu', 'Thiên Nguyệt', 'Thiên Phúc', 'Thiên Thọ',
   'Giải Thần', 'Âm Sát', 'Thiên Tài', 'Thiên Quan', 'Thiên Không',
 ]);
 
@@ -206,6 +209,7 @@ const NAMPHAI_DROP = new Set([
 const NAMPHAI_RENAME: Record<string, string> = {
   'Hỷ Thần': 'Hỉ Thần', 'Bác Sỹ': 'Bác Sĩ', 'Lực Sỹ': 'Lực Sĩ',
   'Đài Phụ': 'Thai Phụ',
+  'Niên Giải': 'Giải Thần', // 年解 chi năm chính là Giải Thần VN — gỡ 月解 trước nên không trùng tên
 };
 
 /**
@@ -317,6 +321,19 @@ function applyNamPhai(chart: ViChartLike, birth: BirthInput) {
   pushStar(VAN_TINH_BY_STEM[stemIdx], { name: 'LN.Văn Tinh' });
   pushStar('Thìn', { name: 'Thiên La' });
   pushStar('Tuất', { name: 'Địa Võng' });
+
+  // 6) Thiên Giải + Địa Giải — sao riêng của tử vi VN, an theo tháng âm:
+  // Thiên Giải từ Thân kể tháng Giêng đếm THUẬN; Địa Giải từ Mùi kể tháng Giêng đếm thuận.
+  // Tháng nhuận: nửa đầu theo tháng đó, sau ngày 15 tính tháng kế (lệ phổ thông VN).
+  const rawLunar = (chart as unknown as { rawDates?: { lunarDate?: { lunarMonth?: number; lunarDay?: number; isLeap?: boolean } } })
+    .rawDates?.lunarDate;
+  const bm = rawLunar?.lunarMonth ?? 0;
+  if (bm >= 1) {
+    const bmEff0 = bm + (rawLunar?.isLeap && (rawLunar?.lunarDay ?? 1) > 15 ? 1 : 0);
+    const bmEff = bmEff0 > 12 ? bmEff0 - 12 : bmEff0;
+    pushStar(CHI_ORD[mod12(8 + bmEff - 1)], { name: 'Thiên Giải' }); // Thân=8
+    pushStar(CHI_ORD[mod12(7 + bmEff - 1)], { name: 'Địa Giải' });   // Mùi=7
+  }
 }
 
 /** Tên vòng thái tuế theo truyền thống VN — key là tên iztro vi-VN. */

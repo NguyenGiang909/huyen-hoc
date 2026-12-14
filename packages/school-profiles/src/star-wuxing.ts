@@ -137,6 +137,8 @@ const BY_VI_NAME: Record<string, StarWuXing> = {
   // ── tạp tinh còn thiếu ──
   'Giải Thần':   { primary: 'hoa', altNote: 'có nguồn quy mộc' },
   'Niên Giải':   { primary: 'hoa' },
+  'Thiên Giải':  { primary: 'hoa', altNote: 'sao riêng VN — quy hỏa theo họ Giải; thiếu nguồn chuẩn' },
+  'Địa Giải':    { primary: 'tho', altNote: 'sao riêng VN — quy thổ theo nghĩa địa; thiếu nguồn chuẩn' },
   'Thiên Trù':   { primary: 'tho' },
   'Không Vong':  { primary: 'hoa', altNote: 'cùng hệ không vong quy hỏa' },
   'Triệt Lộ':    { primary: 'hoa', altNote: 'triệt lộ không vong quy hỏa' },

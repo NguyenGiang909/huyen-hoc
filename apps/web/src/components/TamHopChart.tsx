@@ -214,7 +214,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
             {p.name.toUpperCase()}
             {p.isBodyPalace && <span className="th-than">THÂN</span>}
           </span>
-          <span className="th-age">{p.decadal?.range?.[0] ?? ''}</span>
+          <span className="th-age">{p.decadal?.range ? `${p.decadal.range[0]}–${p.decadal.range[1]}` : ''}</span>
         </div>
         <div className="th-majors">
           {(p.majorStars ?? []).map((s) => renderStarLine(s, 'th-major'))}
@@ -232,6 +232,11 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
             </span>
           ) : <span />}
         </div>
+        {/* tiểu hạn — dãy tuổi mụ đi qua cung (khởi 1 tuổi theo tam hợp chi năm,
+            nam thuận nữ nghịch), lá số truyền thống luôn ghi ở chân cung */}
+        {(p.ages?.length ?? 0) > 0 && (
+          <div className="th-tieuhan">{p.ages!.filter((a) => a <= 120).join(' ')}</div>
+        )}
 
       </div>
     );

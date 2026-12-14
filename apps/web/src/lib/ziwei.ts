@@ -155,14 +155,17 @@ export function computeViChart(birth: BirthInput, profile: AnSaoProfile, cal: Ca
         if (p[k] === 'Hàm Trì') p[k] = 'Đào Hoa';
       }
     }
+    // Sao đầu vòng thái tuế: iztro đặt tên 岁建 (Tuế Kiện) nhưng khẩu quyết
+    // Vương Đình Chi #39 viết "太岁晦气丧门起" — sao đầu vòng chính là Thái Tuế
+    // (cùng một sao, cùng vị trí cung chi năm) — cả hai hệ đều hiển thị Thái Tuế.
+    if (p.suiqian12 === 'Tuế Kiện') p.suiqian12 = 'Thái Tuế';
     // vòng thái tuế: đổi tên gốc Hán/Đài của iztro sang tên VN truyền thống
-    // (Thái Tuế, Thiếu Dương, Tang Môn, Thiếu Âm, Quan Phù, Tử Phù, Tuế Phá,
-    // Long Đức, Bạch Hổ, Phúc Đức, Điếu Khách, Trực Phù) — kiểm chứng theo vị
+    // (Thiếu Dương, Thiếu Âm, Tử Phù, Phúc Đức, Trực Phù…) — kiểm chứng theo vị
     // trí trên lá số mẫu luangiaituvi.net. CHỈ áp cho suiqian12 — boshi12 có
     // Tiểu Hao/Đại Hao/Bệnh Phù là sao khác, không được đổi nhầm.
-    // CHỈ Nam phái: Trung Châu giữ tên chuẩn Vương Đình Chi (Tuế Kiện, Hối Khí,
-    // Tang Môn, Quán Tác, Quan Phù, Tiểu Hao, Tuế Phá, Long Đức, Bạch Hổ,
-    // Thiên Đức, Điếu Khách, Bệnh Phù — 歲建十二神《安星法》#39).
+    // CHỈ Nam phái: Trung Châu giữ tên chuẩn Vương Đình Chi (Hối Khí, Tang Môn,
+    // Quán Tác, Quan Phù, Tiểu Hao, Tuế Phá, Long Đức, Bạch Hổ, Thiên Đức,
+    // Điếu Khách, Bệnh Phù — 歲建十二神《安星法》#39).
     if (profile.id === 'nam-phai-vn' && p.suiqian12 && SUIQIAN_VN[p.suiqian12]) p.suiqian12 = SUIQIAN_VN[p.suiqian12];
   }
   if (profile.id === 'nam-phai-vn') applyNamPhai(chart, birth);

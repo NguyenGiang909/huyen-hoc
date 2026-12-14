@@ -158,3 +158,36 @@ ngũ hành — mực đen) · tên dân gian vòng thái tuế (Thiếu Dương/
   dùng khi luận biến hóa, chưa expose UI.
 - Lưu diệu ZZ (流昌起巳位顺行/流曲起酉位逆行 — #42 "坊本无年解及流曲此为中州学派传授") —
   lưu Xương/Khúc của ZZ khác thông hành, chỉ dùng khi luận vận, chưa implement.
+
+### Sao lưu Trung Châu (2026-12-14 — nghiên cứu《安星法》#42-45 + kiểm chứng)
+
+**Danh sách lưu diệu ZZ là KHÉP KÍN** (#43): 流魁 流钺 流禄 流羊 流陀 **流昌 流曲** + 流四化
+— dùng cho cả đại hạn (vận), lưu niên, lưu nguyệt, lưu nhật, lưu thời.
+**KHÔNG có**: 流马 (Lưu Mã), 流鸾/流喜 (Lưu Loan/Hỷ), 流年解 — iztro render thừa 3 sao này,
+app đã lọc bỏ cho profile trung-chau (ZZ_LUU_DROP trong ziwei.ts). Nam phái giữ nguyên.
+
+**流昌/流曲 — đặc truyền Trung Châu** (#42 "坊本无年解及流曲此为中州学派传授"):
+- 流昌 khởi Tỵ thuận hành, 流曲 khởi Dậu nghịch hành, đều **không nhập tứ mộ** (Thìn Tuất Sửu Mùi)
+- Bảng chuẩn theo can (kiểm chứng hình 31 trong sách + repo ziwei-doushu):
+
+| can | Giáp | Ất | Bính | Đinh | Mậu | Kỷ | Canh | Tân | Nhâm | Quý |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 流昌 | Tỵ | Ngọ | Thân | Dậu | Thân | Dậu | Hợi | Tý | Dần | Mão |
+| 流曲 | Dậu | Thân | Ngọ | Tỵ | Ngọ | Tỵ | Mão | Dần | Tý | Hợi |
+
+(Mậu trùng Bính, Kỷ trùng Đinh — 戊己同丙丁; dùng cho mọi tầng vận theo can của tầng đó:
+đại hạn theo can cung đại hạn, lưu niên theo can năm…)
+- **iztro đã an đúng sẵn bảng này cả ở default lẫn zhongzhou** — kiểm chứng 20/20 × 10 can,
+không cần patch.
+
+**流魁钺禄羊陀**: cùng quy tắc bản mệnh theo can của tầng vận — kiểm chứng 50/50 × 10 can PASS.
+**流四化**: theo bảng tứ hóa đang chọn (ZZ/pr thường) — engine thừa hưởng config, kiểm chứng
+năm Canh: Khoa = Thiên Phủ khi bật ZZ ✓.
+
+**Vòng lưu**: chuẩn có bảng 流年岁前诸星 + 流年将前诸星 (bảng 18/19) — hai vòng tuế/tướng tinh
+tái an theo chi lưu niên. App hiện trích 3 tuế quân (Thái Tuế/Tang Môn/Bạch Hổ) + lưu Hàm Trì
+— đều là thành viên vòng chuẩn. Mở rộng hiển thị đủ 24 sao vòng lưu: chưa implement
+(lệ sách ZZ vốn không viết sao lưu lên bàn — 注二, chỉ ghi nhớ khi luận).
+
+**Tiểu hạn ZZ** (#44): 寅午戌人 khởi Thìn, 申子辰 khởi Tuất, 巳酉丑 khởi Mùi, 亥卯未 khởi Sửu
+(mộ khố xung), nam thuận nữ nghịch **không phân âm dương** — trùng engine.

@@ -363,7 +363,12 @@ export interface LuuForYear {
  * Sao lưu đại vận + lưu niên theo năm xem vận. Đại hạn là hạn chứa tuổi mụ
  * của năm đó (engine iztro tự xử lý); lưu niên theo can chi của chính năm xem.
  */
-export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = true): LuuForYear | null {
+/** Sao lưu ngoài chuẩn Trung Châu — danh sách lưu diệu ZZ là khép kín
+ *  (《安星法》#43: 流魁流钺流禄流羊流陀流昌流曲 + 流四化 — KHÔNG có 流马/流鸾/流喜/流年解).
+ *  Tên sau khi đã qua VAN_FULL — lọc ở cả tầng vận lẫn lưu. */
+const ZZ_LUU_DROP = new Set(['Thiên Mã', 'Hồng Loan', 'Thiên Hỷ', 'Niên Giải']);
+
+export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = true, zzCanon = false): LuuForYear | null {
   type HLayer = {
     index: number; heavenlyStem: string; earthlyBranch: string;
     mutagen?: string[];
@@ -383,10 +388,12 @@ export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = 
       stem: layer.heavenlyStem,
       branch: layer.earthlyBranch,
       mutagen: layer.mutagen ?? [],
-      stars: (layer.stars ?? []).map((arr) => arr.map((st) => ({
-        name: VAN_FULL[st.name] ?? st.name,
-        tough: st.type === 'tough',
-      }))),
+      stars: (layer.stars ?? []).map((arr) => arr
+        .map((st) => ({
+          name: VAN_FULL[st.name] ?? st.name,
+          tough: st.type === 'tough',
+        }))
+        .filter((st) => !zzCanon || !ZZ_LUU_DROP.has(st.name))),
     };
   };
   const yearly = conv(h.yearly);

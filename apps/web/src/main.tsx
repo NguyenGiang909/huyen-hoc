@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client';
 import { setLanguage } from 'iztro/lib/i18n';
 import App from './App';
 import './styles.css';
+import './light-theme.css';
 
 // react-iztro dùng chung i18n instance của iztro core (default zh-CN) —
 // phải set toàn cục vi-VN thì nhãn center panel mới việt hóa.

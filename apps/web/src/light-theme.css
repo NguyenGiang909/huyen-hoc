@@ -1,0 +1,128 @@
+/* ═══════════ GIAO DIỆN SÁNG (data-theme="light") ═══════════ */
+.theme-toggle {
+  margin-left: auto; background: var(--bg-cell); border: 1px solid var(--border);
+  color: var(--accent); width: 34px; height: 34px; border-radius: 50%;
+  font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+[data-theme='light'] {
+  --bg: #f4f0e4;
+  --bg-panel: #faf7ec;
+  --bg-cell: #fffdf4;
+  --border: #d5cbab;
+  --text: #2c2620;
+  --text-dim: #7d7462;
+  --accent: #8a6420;
+  --loc: #2e7d32;
+  --quyen: #1565c0;
+  --khoa: #00796b;
+  --ky: #c62828;
+  --warn: #9a6a00;
+}
+
+/* ngũ hành trên nền sáng — kim trắng đổi xám, các hành đậm hơn cho đủ tương phản */
+[data-theme='light'] .wx-on .iztro-star-major.star-wx-moc, [data-theme='light'] .wx-on [class*="iztro-star"].star-wx-moc,
+[data-theme='light'] .sl-star.star-wx-moc, [data-theme='light'] .wx-c-moc { color: #2e7d32 !important; }
+[data-theme='light'] .wx-on [class*="iztro-star"].star-wx-hoa,
+[data-theme='light'] .sl-star.star-wx-hoa, [data-theme='light'] .wx-c-hoa { color: #c62828 !important; }
+[data-theme='light'] .wx-on [class*="iztro-star"].star-wx-tho,
+[data-theme='light'] .sl-star.star-wx-tho, [data-theme='light'] .wx-c-tho { color: #9a7418 !important; }
+[data-theme='light'] .wx-on [class*="iztro-star"].star-wx-kim,
+[data-theme='light'] .sl-star.star-wx-kim, [data-theme='light'] .wx-c-kim { color: #6b7280 !important; }
+[data-theme='light'] .wx-on [class*="iztro-star"].star-wx-thuy,
+[data-theme='light'] .sl-star.star-wx-thuy, [data-theme='light'] .wx-c-thuy { color: #1565c0 !important; }
+[data-theme='light'] .wx-on [class*="iztro-star"][data-wx2="thuy"] { border-bottom-color: #1565c0; }
+[data-theme='light'] .wx-on [class*="iztro-star"][data-wx2="hoa"] { border-bottom-color: #c62828; }
+[data-theme='light'] .wx-on [class*="iztro-star"][data-wx2="moc"] { border-bottom-color: #2e7d32; }
+[data-theme='light'] .wx-on [class*="iztro-star"][data-wx2="kim"] { border-bottom-color: #6b7280; }
+[data-theme='light'] .wx-on [class*="iztro-star"][data-wx2="tho"] { border-bottom-color: #9a7418; }
+[data-theme='light'] .wx-dot.wx-moc { background: #2e7d32; } [data-theme='light'] .wx-dot.wx-hoa { background: #c62828; }
+[data-theme='light'] .wx-dot.wx-tho { background: #9a7418; } [data-theme='light'] .wx-dot.wx-kim { background: #6b7280; }
+[data-theme='light'] .wx-dot.wx-thuy { background: #1565c0; }
+
+/* lá số tam hợp — dạng giấy in */
+[data-theme='light'] .th-grid { background: #c9bfa0; border-color: #b5a97f; }
+[data-theme='light'] .th-cell { background: #fffdf4; color: #2c2620; }
+[data-theme='light'] .th-cell.luu-here { box-shadow: inset 0 0 0 2px #8a6420; }
+[data-theme='light'] .th-name { color: #8a6420; }
+[data-theme='light'] .th-than { color: #6a3fa0; border-color: #9a7fc0; }
+[data-theme='light'] .th-tt { color: #fffdf4; background: #8a6420; }
+[data-theme='light'] .th-age { color: #8d8371; }
+[data-theme='light'] .th-bright, [data-theme='light'] .th-minor .th-bright { color: #7d7462; }
+[data-theme='light'] .th-minor { color: #1d6fa5; }
+[data-theme='light'] .th-col.sat .th-minor, [data-theme='light'] .th-col.sat { color: #b03050; }
+[data-theme='light'] .th-adjstar { color: #9a917e; }
+[data-theme='light'] .th-adjstar.sat { color: #b04040; }
+[data-theme='light'] .th-foot { color: #7d7462; }
+[data-theme='light'] .th-changsheng { color: #9a7418; }
+[data-theme='light'] .th-center { background: #f3eedd; color: #2c2620; }
+[data-theme='light'] .th-center-title { color: #8a6420; }
+[data-theme='light'] .th-center-rows .dim, [data-theme='light'] .th-pillar .dim { color: #7d7462; }
+[data-theme='light'] .th-pillar b { color: #9a7418; }
+[data-theme='light'] .th-cuc { color: #2e7d32; }
+[data-theme='light'] .th-nh { color: #4a7a5c; }
+[data-theme='light'] .th-nh.sel { color: #fffdf4; background: #2e7d52; }
+[data-theme='light'] .luu-info.ln { color: #1565c0; }
+
+/* lá số tứ hóa khâm thiên */
+[data-theme='light'] .thc-grid { background: #c9bfa0; border-color: #c9bfa0; }
+[data-theme='light'] .thc-cell { background: #fffdf4; }
+[data-theme='light'] .thc-cell:hover { background: #f5efdc; }
+[data-theme='light'] .thc-cell.selected { background: #ece4c8; box-shadow: inset 0 0 0 2px #5a6fc0; }
+[data-theme='light'] .thc-cell.lainhan { box-shadow: inset 0 0 0 2px #c0473a; }
+[data-theme='light'] .thc-center { background: #f3eedd; }
+[data-theme='light'] .thc-center-inner { background: rgba(250, 247, 236, .88); }
+[data-theme='light'] .thc-foot { border-top-color: #ddd3b4; }
+[data-theme='light'] .thc-mcol.sat .thc-star { color: #b04545; }
+[data-theme='light'] .thc-tag.body { color: #6a3fa0; border-color: #9a7fc0; }
+[data-theme='light'] .thc-flybar { background: #faf7ec; border-color: #d5cbab; }
+[data-theme='light'] .thc-close { border-color: #b5a97f; }
+[data-theme='light'] .thc-legend-sep { background: #c9bfa0; }
+[data-theme='light'] .thc-save { background: #e8e0c8; color: #4a4232; border-color: #b5a97f; }
+[data-theme='light'] .thc-save:hover:not(:disabled) { background: #ddd3b4; }
+[data-theme='light'] .thc-frame, [data-theme='light'] .tamhop-wrap { scrollbar-color: #c9bfa0 transparent; }
+
+/* tra cứu tứ hóa */
+[data-theme='light'] .sihua-lookup { background: var(--bg-panel); }
+[data-theme='light'] .sl-modes button, [data-theme='light'] .sl-stem-grid button, [data-theme='light'] .sl-star-grid button {
+  background: var(--bg-cell); color: var(--text); border-color: var(--border);
+}
+[data-theme='light'] .sl-modes button.active, [data-theme='light'] .sl-stem-grid button.active, [data-theme='light'] .sl-star-grid button.active {
+  background: #e8dcb8; border-color: #8a6420; color: #4a3a10;
+}
+[data-theme='light'] .sl-jump { border-color: #a08030 !important; color: #7a5a10 !important; }
+[data-theme='light'] .hoa-lu { background: #f3e3b3; color: #7a5a10; }
+[data-theme='light'] .hoa-quan { background: #f5d3b8; color: #8a4a10; }
+[data-theme='light'] .hoa-ke { background: #c8e3f5; color: #0a5a8a; }
+[data-theme='light'] .hoa-ji { background: #f5c8c8; color: #8a2020; }
+[data-theme='light'] .sl-table th, [data-theme='light'] .sl-table td { border-color: var(--border); }
+[data-theme='light'] .sl-cell { color: var(--text); }
+[data-theme='light'] .sl-cell:hover, [data-theme='light'] .sl-cell.active { background: #e8dcb8; color: #4a3a10; }
+[data-theme='light'] .sl-stem-link { border-color: #7a90c8; color: #2a5ab0; }
+[data-theme='light'] .sl-table tr.sl-birth-stem { background: rgba(138, 100, 32, 0.10); }
+
+/* khâm thiên badges / cards */
+[data-theme='light'] .kt-badge { background: #eee7d0; color: #6d6452; }
+[data-theme='light'] .kt-badge.badge-lainhan { background: #f3e3b3; color: #7a5a10; }
+[data-theme='light'] .kt-badge.badge-the, [data-theme='light'] .kt-badge.badge-thu-tang { background: #cdebdc; color: #1c6a3a; }
+[data-theme='light'] .kt-badge.badge-tu { background: #e8d8f5; color: #6a3fa0; }
+[data-theme='light'] .kt-badge.badge-thidong, [data-theme='light'] .kt-badge.badge-khuy-khiem { background: #cfe0f5; color: #1c4a8a; }
+[data-theme='light'] .kt-badge.badge-collision, [data-theme='light'] .kt-badge.badge-pha-tai { background: #f5d0c8; color: #8a3020; }
+[data-theme='light'] .kt-badge.badge-quan-thuc { background: #ecefc0; color: #6a6a1c; }
+[data-theme='light'] .kt-badge.badge-duyen-bac { background: #e5e0d5; color: #6d6452; }
+[data-theme='light'] .kt-badge.badge-xung-menh { background: #f5b8b8; color: #8a1010; }
+[data-theme='light'] .kt-warning { border-color: #d89080; background: #fbeae4; color: #8a3020; }
+[data-theme='light'] .mut-tag.hua-lu { background: #e5e0d5; color: #4a4232; }
+[data-theme='light'] .mut-tag.hua-quan { background: #f5d0c8; color: #8a3020; }
+[data-theme='light'] .mut-tag.hua-ke { background: #cdebdc; color: #1c6a3a; }
+[data-theme='light'] .mut-tag.hua-ji { background: #cfe0f5; color: #1c4a8a; }
+
+/* lục hào / misc */
+[data-theme='light'] .ly-title { color: #7a3fa8; }
+[data-theme='light'] .ly-de { color: #8a6420; }
+[data-theme='light'] .ly-bar i { background: #4a6fc4; }
+[data-theme='light'] .ly-moving td { background: rgba(229, 57, 53, .05); }
+[data-theme='light'] .ly-vs-tu { color: #4a6fc4; }
+[data-theme='light'] .ly-head { background: var(--bg-panel); }
+[data-theme='light'] ::-webkit-scrollbar-thumb { background: #c9bfa0; }

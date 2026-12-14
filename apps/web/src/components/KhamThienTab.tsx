@@ -23,7 +23,8 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
     if (!node || savingImg) return;
     setSavingImg(true);
     try {
-      const blob = await toBlob(node, { backgroundColor: '#171a26', pixelRatio: 2 });
+      const isLight = document.documentElement.dataset.theme === 'light';
+      const blob = await toBlob(node, { backgroundColor: isLight ? '#f4f0e4' : '#171a26', pixelRatio: 2 });
       if (!blob) throw new Error('blob null');
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

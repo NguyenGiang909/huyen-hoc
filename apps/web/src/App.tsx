@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ZiweiTab } from './components/ZiweiTab';
 import { BaziTab } from './components/BaziTab';
 import { KhamThienTab } from './components/KhamThienTab';
@@ -17,6 +17,13 @@ export default function App() {
   const [profileId, setProfileId] = useState<string>('nam-phai-vn');
   // hệ lịch âm dùng chung mọi bộ môn: VN (điểm sóc UTC+7) hay TQ (engine gốc)
   const [cal, setCal] = useState<CalSystem>('vn');
+  // giao diện sáng/tối — mặc định tối, nhớ lựa chọn
+  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
+    (localStorage.getItem('hh-theme') as 'dark' | 'light') || 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('hh-theme', theme);
+  }, [theme]);
   const shared = { birth, setBirth, profileId, setProfileId, cal, setCal };
   const calOnly = { cal, setCal };
 
@@ -54,6 +61,13 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <button
+          className="theme-toggle"
+          title={theme === 'dark' ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        >
+          {theme === 'dark' ? '☀' : '☾'}
+        </button>
       </header>
       <main>
         {panes.map(([id, node]) => (

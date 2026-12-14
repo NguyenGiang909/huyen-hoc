@@ -366,12 +366,12 @@ details.lp-section { padding: 8px 12px; }
 .th-cell.than.luu-here { box-shadow: inset 0 0 0 2px #c9a86a; }
 .th-minor.th-luu { font-style: italic; }
 .th-head { display: flex; align-items: baseline; gap: 4px; margin: 1.2cqi 0 1px; flex: none; flex-wrap: nowrap; }
-.th-cc { font-size: 1.7cqi; font-weight: 700; white-space: nowrap; font-family: system-ui, sans-serif; }
-.th-name { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 1.6cqi; font-weight: 700; letter-spacing: .3px; color: #c9a86a; white-space: nowrap; }
+.th-cc { font-size: 1.5cqi; font-weight: 700; white-space: nowrap; font-family: system-ui, sans-serif; }
+.th-name { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 1.75cqi; font-weight: 700; letter-spacing: .3px; color: #c9a86a; white-space: nowrap; }
 .th-than { font-size: 1.1cqi; color: #b89ee0; border: 1px solid #8a6fc0; border-radius: 2px; padding: 0 2px; margin-left: 4px; vertical-align: 1px; font-family: system-ui, sans-serif; }
 .th-tt { position: absolute; z-index: 2; font-size: 1.4cqi; font-weight: 700; color: #14121a; background: #c9a86a; border-radius: 1px; padding: 1px 4px; font-family: system-ui, sans-serif; letter-spacing: .5px; }
 .th-tt-overlay { z-index: 3; transform: translate(-50%, -50%); }
-.th-age { font-size: 1.55cqi; font-weight: 700; color: #b8b0d0; white-space: nowrap; flex: none; }
+.th-age { font-size: 1.5cqi; font-weight: 700; color: #b8b0d0; white-space: nowrap; flex: none; }
 .th-majors { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 0 0 0.7cqi; flex: none; }
 .th-majors:empty { min-height: 2.8cqi; }
 .th-major { font-size: 2.2cqi; font-weight: 600; line-height: 1.25; display: flex; align-items: baseline; gap: 3px; white-space: nowrap; }

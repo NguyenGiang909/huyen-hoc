@@ -520,3 +520,4 @@ details.lp-section { padding: 8px 12px; }
 /* chi của năm có tiểu hạn rơi vào cung — góc trái chân cung, lệ lá số giấy */
 .th-nienhan { color: #9a92b8; font-size: 1.3cqi; font-family: system-ui, sans-serif; }
 .th-nienhan.sel { color: #14121a; background: #e8a86f; border-radius: 2px; padding: 0 3px; font-weight: 700; }
+.th-namhan { margin-top: 4px; color: #c9a86a; font-size: 2cqi; font-weight: 600; }

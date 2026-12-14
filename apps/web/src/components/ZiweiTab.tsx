@@ -79,7 +79,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
     try {
       const both = computeLuuForYear(viChart, year, profile.id !== 'trung-chau', profile.id === 'trung-chau');
       if (!both) return null;
-      return { decadal: luuOn ? both.decadal : null, yearly: lnOn ? both.yearly : null, tieuhan: lnOn ? both.tieuhan : null };
+      return { year: both.year, decadal: luuOn ? both.decadal : null, yearly: lnOn ? both.yearly : null, tieuhan: lnOn ? both.tieuhan : null };
     } catch (e) {
       console.error(e);
       return null;

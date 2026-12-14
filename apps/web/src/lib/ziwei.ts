@@ -372,6 +372,7 @@ export interface DecadalLuu {
  * vận của hạn đó (đại hạn tính theo tuổi mụ, engine iztro tự xử lý).
  */
 export interface LuuForYear {
+  year: number;
   decadal: DecadalLuu | null;
   yearly: DecadalLuu | null;
   /** tiểu hạn của năm xem — cung tuổi mụ đi qua, KHÁC với cung lưu Thái Tuế
@@ -462,7 +463,7 @@ export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = 
   const tieuhan = h.age && chart.palaces[h.age.index]
     ? { palaceIndex: h.age.index, branch: chart.palaces[h.age.index]!.earthlyBranch, age: h.age.nominalAge }
     : null;
-  return { decadal: conv(h.decadal), yearly, tieuhan };
+  return { year, decadal: conv(h.decadal), yearly, tieuhan };
 }
 
 export type NguyetHan = {

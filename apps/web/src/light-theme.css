@@ -126,3 +126,4 @@
 [data-theme='light'] .ly-vs-tu { color: #4a6fc4; }
 [data-theme='light'] .ly-head { background: var(--bg-panel); }
 [data-theme='light'] ::-webkit-scrollbar-thumb { background: #c9bfa0; }
+[data-theme='light'] .th-namhan { color: #8a6420; }

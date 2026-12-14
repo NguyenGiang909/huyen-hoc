@@ -105,3 +105,56 @@ Web: `apps/web/src/lib/star-color.ts` — MutationObserver post-process DOM Iztr
 **Nguồn & phương pháp**: full text 《十二宮六七二象》梁若瑜 bản giản thể lưu hành mạng (Scribd) được parse thành 624 entry có cấu trúc (lab/xiang672/) — sách thực chất trình bày 624 mục vì 48 tượng "mệnh hóa" trùng với cặp Mệnh×cung trong 528 hỗ hóa. Nội dung **diễn giải nén tiếng Việt** (2-4 ý chính/tượng, thuật ngữ Hán-Việt chuẩn), không nguyên văn sách bản quyền. 48 tượng menh copy từ cặp Mệnh tương ứng. Pipeline: parse → 12 batch × 52 → assemble.py map đúng id XIANG_672 (quy đổi 交友→仆役, 事业→官禄).
 
 UI: LuongPhaiPanel mục "Tượng 672 hiện diện" render hit kèm nghĩa đầy đủ.
+
+## An sao Trung Châu — nghiên cứu chuẩn Vương Đình Chi (2026-12-14)
+
+Nguồn chuẩn: **王亭之《安星法及推断实例》** (PDF full text — `lab/research/wang-anxing.txt`,
+41 khẩu quyết an sao + bảng tra). Đây là giáo trình gốc của Trung Châu phái,
+tác giả là đệ tử chính thống — khẩu quyết do chính ông hiệu đính.
+
+### Kết quả kiểm chứng iztro `algorithm:'zhongzhou'` vs chuẩn (probe tự động)
+
+| Nhóm | Kết quả |
+|---|---|
+| Sao chi năm: Đại Hao, Long Đức, Nguyệt Đức, Niên Giải, Thiên Đức, Kiếp Sát, Hoa Cái, Hàm Trì, Phá Toái, Thiên Không, Phi Liêm — × 12 chi | **132/132 PASS** |
+| Sao tháng âm: Thiên Nguyệt, Âm Sát, Thiên Vu, Giải Thần (月解), Thiên Hình, Thiên Diêu — × 12 tháng | **72/72 PASS** |
+| Sao can năm: Triệt Không (chính không đơn tinh), Thiên Trù — × 10 can | **20/20 PASS** |
+| Thương/Sứ: dương nam âm nữ Thương@Nô Sứ@Tật; âm nam dương nữ hoán đổi — 4 ca | **4/4 PASS** |
+| Mệnh chủ theo chi năm (子午安身铃火宿…) | PASS (vd Ngọ→Phá Quân) |
+| Vòng thái tuế: vị trí 7 = **Tuế Phá** 岁破 (không phải Đại Hao) | PASS — iztro zz tự đổi |
+| Vòng bác sĩ/tướng tiền/trường sinh | khớp khẩu quyết #38-41 |
+| Hỏa/Linh: ZZ **luôn đếm thuận** (#13, không có chiều âm-dương như Nam phái) | = iztro mặc định |
+| Khôi/Việt: 甲戊庚牛羊… — **trùng thông hành**, không hoán đổi can Canh | = iztro mặc định |
+| Ân Quang/Thiên Quý: cả hai **đếm thuận** từ Xương/Khúc (#35) | = iztro mặc định (khác Nam phái VN đếm nghịch) |
+
+→ **iztro zhongzhou là hiện thực trung thành chuẩn Vương Đình Chi** — không cần patch vị trí.
+Phần app đã làm riêng: độ sáng 5 thang ZZ (Miếu/Vượng/Bình/Nhàn/Hãm, 58 sao SB_ZZ),
+tứ hóa ZZ (Mậu/Canh/Nhâm hóa Khoa khác), Hàm Trì không đổi tên, mực đen.
+
+### Bảng diff sao — Nam phái VN (mẫu luangiaituvi) ↔ Trung Châu
+
+**Sao Trung Châu CÓ mà lá số Nam phái VN (hiện tại trong app) không an:**
+Đại Hao (tạp diệu chi năm) · Long Đức · Nguyệt Đức · Kiếp Sát · Niên Giải (年解 — ZZ
+tách Giải Thần thành 2 sao: 年解 theo chi năm + 月解=Giải Thần theo tháng) · Giải Thần ·
+Thiên Nguyệt · Thiên Vu · Âm Sát · Thiên Tài · Thiên Thọ · Thiên Quan · Thiên Phúc ·
+Thiên Không (天空 theo chi năm — Nam phái VN bỏ, thay bằng cách gọi Địa Không là "Thiên Không") ·
+Tuế Kiện/Hối Khí/Quán Tác/Thiên Đức/Bệnh Phù… (vòng thái tuế giữ tên Hán gốc thay vì tên dân gian VN)
+
+**Sao Nam phái VN có mà Trung Châu KHÔNG an:**
+Triệt Lộ + Không Vong (ZZ thay bằng **Triệt Không đơn tinh** — chính không theo âm/dương can năm,
+không nhập Tuất Hợi) · Quốc Ấn · Đường Phù · Thiên Y · Lưu Hà · LN.Văn Tinh · Thiên La ·
+Địa Võng (7 sao đặc trưng trường phái VN) · cách gọi "Đào Hoa" (ZZ gọi **Hàm Trì**, không nhuộm
+ngũ hành — mực đen) · tên dân gian vòng thái tuế (Thiếu Dương/Thiếu Âm/Tử Phù/Phúc Đức/Trực Phù)
+
+**Khác biệt vận hành khác (không phải tên sao):**
+- Mệnh chủ: ZZ theo **chi năm** · Nam phái theo chi cung Mệnh
+- Thiên Sứ/Thương: ZZ hoán đổi vị trí cho âm nam/dương nữ
+- Độ sáng: ZZ 5 thang không có Đắc/Lợi/Bất; 留白 (ô trống) thì ẩn
+- Hóa Khoa: Mậu→Thái Dương, Canh→Thiên Phủ, Nhâm→Thiên Phủ (thay Hữu Bật/Thái Âm/Tả Phù)
+- Tiểu hạn ZZ #44: nam thuận nữ nghịch **không phân âm dương** (trùng thông hành)
+
+### Còn mở (nâng cao — chưa thuộc phạm vi an sao bản mệnh)
+- **Tam bàn thiên/địa/nhân** (astroType heaven/earth/human của iztro) — đặc trưng Trung Châu
+  dùng khi luận biến hóa, chưa expose UI.
+- Lưu diệu ZZ (流昌起巳位顺行/流曲起酉位逆行 — #42 "坊本无年解及流曲此为中州学派传授") —
+  lưu Xương/Khúc của ZZ khác thông hành, chỉ dùng khi luận vận, chưa implement.

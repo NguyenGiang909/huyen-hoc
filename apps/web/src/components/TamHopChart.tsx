@@ -150,7 +150,7 @@ export function TamHopChart({ chart, luu, nguyetHan }: { chart: ViChartLike; luu
     const wx = starWuXingOf(s.name.replace(/^(?:DV|L)\./, ''));
     return (
       <div key={s.name} className={cls + (s.luu ? ' th-luu' : '')}>
-        <span className={wx ? `wx-c-${wx.primary}` : ''}>{s.name}</span>
+        <span className={wx ? `wx-c-${wx.primary}` : s.name === 'Hàm Trì' ? 'th-plain' : ''}>{s.name}</span>
         {brightOf(s) && <span className="th-bright">{brightOf(s)}</span>}
       </div>
     );

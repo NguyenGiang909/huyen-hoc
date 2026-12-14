@@ -493,3 +493,6 @@ details.lp-section { padding: 8px 12px; }
 .ly-de { font-weight: 700; letter-spacing: 1px; margin: 4px 0 6px; color: var(--gold, #d7a24a); }
 .ly-vs-weak { color: #e05b5b; font-weight: 600; }
 .ly-vs-tu { color: #7da7e0; }
+
+/* Hàm Trì Trung Châu — mực thường, không nhuộm ngũ hành */
+.th-minor .th-plain, .th-plain { color: var(--text); }

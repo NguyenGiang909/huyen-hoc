@@ -137,27 +137,33 @@ export interface ViChartLike {
 /** Chart vi-VN thuần để vẽ lá số. */
 export function computeViChart(birth: BirthInput, profile: AnSaoProfile, cal: CalSystem = 'vn', zzSihua = false): ViChartLike {
   const chart = buildAstro(birth, profile, 'vi-VN', cal, zzSihua) as never as ViChartLike;
-  // Hàm Trì (咸池) trong truyền thống VN gọi là Đào Hoa — iztro vi-VN không có
-  // sao nào tên Đào Hoa riêng nên đổi tên không lo trùng.
+  // Hàm Trì (咸池): Nam phái VN gọi Đào Hoa (mộc xanh) — đổi tên; Trung Châu
+  // giữ nguyên Hàm Trì, không nhuộm ngũ hành (mực đen — không có trong bảng wx).
+  const renameDaoHoa = profile.id !== 'trung-chau';
   for (const p of chart.palaces) {
     for (const arr of [p.majorStars, p.minorStars, p.adjectiveStars]) {
       for (const st of arr ?? []) {
-        if (st.name === 'Hàm Trì') st.name = 'Đào Hoa';
+        if (renameDaoHoa && st.name === 'Hàm Trì') st.name = 'Đào Hoa';
         // iztro vi-VN viết sai chính tả — đúng là Phượng Các (鳳閣)
         if (st.name === 'Phụng Các') st.name = 'Phượng Các';
       }
     }
     // hệ tướng tinh (jiangqian12) cũng có 咸池 dạng string — đổi luôn,
     // dedupe trong TamHopChart sẽ gộp thành 1 sao duy nhất
-    for (const k of ['boshi12', 'jiangqian12', 'suiqian12'] as const) {
-      if (p[k] === 'Hàm Trì') p[k] = 'Đào Hoa';
+    if (renameDaoHoa) {
+      for (const k of ['boshi12', 'jiangqian12', 'suiqian12'] as const) {
+        if (p[k] === 'Hàm Trì') p[k] = 'Đào Hoa';
+      }
     }
     // vòng thái tuế: đổi tên gốc Hán/Đài của iztro sang tên VN truyền thống
     // (Thái Tuế, Thiếu Dương, Tang Môn, Thiếu Âm, Quan Phù, Tử Phù, Tuế Phá,
     // Long Đức, Bạch Hổ, Phúc Đức, Điếu Khách, Trực Phù) — kiểm chứng theo vị
     // trí trên lá số mẫu luangiaituvi.net. CHỈ áp cho suiqian12 — boshi12 có
     // Tiểu Hao/Đại Hao/Bệnh Phù là sao khác, không được đổi nhầm.
-    if (p.suiqian12 && SUIQIAN_VN[p.suiqian12]) p.suiqian12 = SUIQIAN_VN[p.suiqian12];
+    // CHỈ Nam phái: Trung Châu giữ tên chuẩn Vương Đình Chi (Tuế Kiện, Hối Khí,
+    // Tang Môn, Quán Tác, Quan Phù, Tiểu Hao, Tuế Phá, Long Đức, Bạch Hổ,
+    // Thiên Đức, Điếu Khách, Bệnh Phù — 歲建十二神《安星法》#39).
+    if (profile.id === 'nam-phai-vn' && p.suiqian12 && SUIQIAN_VN[p.suiqian12]) p.suiqian12 = SUIQIAN_VN[p.suiqian12];
   }
   if (profile.id === 'nam-phai-vn') applyNamPhai(chart, birth);
   if (profile.id === 'trung-chau') applyZhongzhou(chart);
@@ -354,7 +360,7 @@ export interface LuuForYear {
  * Sao lưu đại vận + lưu niên theo năm xem vận. Đại hạn là hạn chứa tuổi mụ
  * của năm đó (engine iztro tự xử lý); lưu niên theo can chi của chính năm xem.
  */
-export function computeLuuForYear(chart: ViChartLike, year: number): LuuForYear | null {
+export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = true): LuuForYear | null {
   type HLayer = {
     index: number; heavenlyStem: string; earthlyBranch: string;
     mutagen?: string[];
@@ -388,7 +394,7 @@ export function computeLuuForYear(chart: ViChartLike, year: number): LuuForYear 
     const daoIdx = jq.findIndex((n) => n === 'Hàm Trì');
     if (daoIdx >= 0) {
       const arr = yearly.stars[daoIdx] ?? (yearly.stars[daoIdx] = []);
-      arr.push({ name: 'Đào Hoa', tough: false });
+      arr.push({ name: useDaoHoa ? 'Đào Hoa' : 'Hàm Trì', tough: false });
     }
     // Tuế quân lưu: moi từ hệ tuế tinh lưu (suiqian12) — Thái Tuế xếp cột cát
     // (trung/quý), Tang Môn/Bạch Hổ cột sát. iztro đặt tên "Tuế Kiện" = Thái Tuế.

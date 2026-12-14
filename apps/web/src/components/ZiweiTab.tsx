@@ -64,7 +64,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
     try {
       const both = computeLuuForYear(viChart, year, profile.id !== 'trung-chau', profile.id === 'trung-chau');
       if (!both) return null;
-      return { decadal: luuOn ? both.decadal : null, yearly: lnOn ? both.yearly : null };
+      return { decadal: luuOn ? both.decadal : null, yearly: lnOn ? both.yearly : null, tieuhan: lnOn ? both.tieuhan : null };
     } catch (e) {
       console.error(e);
       return null;
@@ -109,6 +109,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
               />
               {luu?.decadal && <span className="luu-info">Hạn {luu.decadal.stem} {luu.decadal.branch}</span>}
               {luu?.yearly && <span className="luu-info ln">Năm {luu.yearly.stem} {luu.yearly.branch}</span>}
+              {luu?.tieuhan && <span className="luu-info th">Tiểu hạn cung {luu.tieuhan.branch} ({luu.tieuhan.age} tuổi)</span>}
             </span>
           </label>
           <div className="bf-group">

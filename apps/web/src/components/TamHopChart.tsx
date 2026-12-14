@@ -226,7 +226,16 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
           <div className="th-col sat">{satRows.map((s) => renderStarLine(s, 'th-minor'))}</div>
         </div>
         <div className="th-foot">
-          <span className="dim">{branch}</span>
+          {/* tiểu hạn — dãy tuổi mụ đi qua cung (khởi 1 tuổi theo tam hợp chi năm,
+              nam thuận nữ nghịch) ghi ở góc trái chân cung đúng lệ lá số giấy;
+              chi cung không cần lặp lại vì đầu cung đã ghi "C.Thìn".
+              Khi xem vận: tô nổi đúng số tuổi của năm — cung tiểu hạn KHÁC cung
+              lưu Thái Tuế (vd sinh năm Ngọ xem năm Ngọ: tiểu hạn ở Thìn, Thái Tuế ở Ngọ) */}
+          <span className="th-tieuhan">
+            {(p.ages ?? []).filter((a) => a <= 120).map((a) => (
+              <span key={a} className={luu?.tieuhan && luu.tieuhan.age === a && luu.tieuhan.palaceIndex === p.index ? ' sel' : ''}>{a} </span>
+            ))}
+          </span>
           <span className="th-changsheng">{p.changsheng12}</span>
           {nguyetHan ? (
             <span className={`th-nh${nguyetHan.branchesByMonth[nguyetHan.month - 1] === branch ? ' sel' : ''}`}>
@@ -234,11 +243,6 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
             </span>
           ) : <span />}
         </div>
-        {/* tiểu hạn — dãy tuổi mụ đi qua cung (khởi 1 tuổi theo tam hợp chi năm,
-            nam thuận nữ nghịch), lá số truyền thống luôn ghi ở chân cung */}
-        {(p.ages?.length ?? 0) > 0 && (
-          <div className="th-tieuhan">{p.ages!.filter((a) => a <= 120).join(' ')}</div>
-        )}
 
       </div>
     );

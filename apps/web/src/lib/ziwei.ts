@@ -374,6 +374,9 @@ export interface DecadalLuu {
 export interface LuuForYear {
   decadal: DecadalLuu | null;
   yearly: DecadalLuu | null;
+  /** tiểu hạn của năm xem — cung tuổi mụ đi qua, KHÁC với cung lưu Thái Tuế
+   *  (vd người sinh năm Ngọ: tiểu hạn năm Ngọ ở cung Thìn, lưu Thái Tuế ở cung Ngọ) */
+  tieuhan: { palaceIndex: number; branch: string; age: number } | null;
 }
 
 /**
@@ -394,6 +397,7 @@ export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = 
   const astroObj = chart as unknown as { horoscope?: (d: string) => {
     decadal?: HLayer;
     yearly?: HLayer & { yearlyDecStar?: { jiangqian12?: string[]; suiqian12?: string[] } };
+    age?: { index: number; nominalAge: number };
   } };
   if (typeof astroObj.horoscope !== 'function' || !year) return null;
   const h = astroObj.horoscope(`${year}-06-01`);
@@ -439,7 +443,10 @@ export function computeLuuForYear(chart: ViChartLike, year: number, useDaoHoa = 
       }
     }
   }
-  return { decadal: conv(h.decadal), yearly };
+  const tieuhan = h.age && chart.palaces[h.age.index]
+    ? { palaceIndex: h.age.index, branch: chart.palaces[h.age.index]!.earthlyBranch, age: h.age.nominalAge }
+    : null;
+  return { decadal: conv(h.decadal), yearly, tieuhan };
 }
 
 export type NguyetHan = {

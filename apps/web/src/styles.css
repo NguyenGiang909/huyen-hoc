@@ -499,14 +499,13 @@ details.lp-section { padding: 8px 12px; }
 
 /* tiểu hạn — dãy tuổi mụ ở chân cung lá số tam hợp */
 .th-tieuhan {
-  font-size: 8.5px;
-  letter-spacing: 0.5px;
+  font-size: 1.15cqi;
+  letter-spacing: 0.4px;
   color: #8a7f68;
-  opacity: 0.85;
-  text-align: center;
+  opacity: 0.9;
   line-height: 1.3;
-  padding-top: 1px;
-  border-top: 1px dashed rgba(138, 127, 104, 0.25);
-  margin-top: 1px;
+  white-space: nowrap;
   user-select: none;
 }
+.th-tieuhan .sel { color: #14121a; background: #e8a86f; border-radius: 2px; padding: 0 2px; font-weight: 700; opacity: 1; }
+.luu-info.th { color: #e8a86f; margin-left: 6px; }

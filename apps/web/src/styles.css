@@ -390,7 +390,7 @@ details.lp-section { padding: 8px 12px; }
 .th-adjstar { font-size: 9.5px; line-height: 1.5; color: #5a6474; white-space: nowrap; }
 .th-adjstar.sat { color: #a85050; }
 .th-foot { display: flex; justify-content: space-between; font-size: 1.5cqi; color: #9a92b8; padding-top: 2px; margin: auto 0 1.2cqi; flex: none; font-family: system-ui, sans-serif; }
-.th-changsheng { color: #d4a94e; font-weight: 600; white-space: nowrap; }
+.th-changsheng { color: #d4a94e; font-weight: 600; white-space: nowrap; flex: 1; text-align: center; }
 .th-center { position: relative; background: #242030; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 10px; font-size: 1.9cqi; color: #e8e4f0; overflow: hidden; }
 .th-center-title { font-size: 2.7cqi; font-weight: 700; letter-spacing: 4px; color: #c9a86a; }
 .th-center-rows { display: flex; flex-direction: column; gap: 2px; text-align: center; line-height: 1.55; }
@@ -504,7 +504,7 @@ details.lp-section { padding: 8px 12px; }
   color: #8a7f68;
   opacity: 0.9;
   line-height: 1.35;
-  text-align: left;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   padding-top: 1px;

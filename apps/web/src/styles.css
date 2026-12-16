@@ -489,14 +489,60 @@ details.lp-section { padding: 8px 12px; }
 .ly-guaci { font-size: 12px; white-space: pre-wrap; color: var(--dim, #9aa); }
 
 /* ── Mai hoa ── */
-.mh-meta { margin: 8px 0; }
+.mh-meta { margin: 8px 0 2px; }
 .mh-nums { display: inline-flex; gap: 6px; }
 .mh-nums input { width: 90px; }
-.mh-grid { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 14px; }
-.mh-card { border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; text-align: center; min-width: 130px; }
-.mh-card-title { font-size: 11px; }
-.mh-card-name { font-weight: 700; margin: 2px 0; }
-.mh-glyph { font-family: monospace; font-size: 13px; line-height: 1.3; margin: 4px 0; }
+.mh-derive { font-size: 12px; margin-bottom: 6px; }
+
+/* tiến trình Bản → Hỗ → Biến */
+.mh-flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; margin: 8px 0 14px; }
+.mh-arrow { align-self: center; font-size: 20px; color: var(--dim, #9aa); }
+.mh-fig { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px 10px; background: rgba(127,127,127,.04); }
+.mh-fig.main { border-color: rgba(215,162,74,.55); background: rgba(215,162,74,.06); box-shadow: 0 1px 6px rgba(215,162,74,.12); }
+.mh-fig-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 11.5px; }
+.mh-fig-title { font-weight: 700; letter-spacing: .5px; color: var(--gold, #d7a24a); }
+.mh-fig-hex { display: flex; flex-direction: column; gap: 7px; }
+.mh-grp { display: flex; align-items: center; gap: 9px; }
+.mh-bu { width: 30px; font-size: 10.5px; font-weight: 700; text-align: center; border-radius: 4px; padding: 2px 0; flex: none; }
+.mh-bu.the { background: rgba(215,162,74,.18); color: var(--gold, #d7a24a); border: 1px solid rgba(215,162,74,.45); }
+.mh-bu.dung { background: rgba(83,177,240,.13); color: #53b1f0; border: 1px solid rgba(83,177,240,.4); }
+.mh-bu.none { border: none; background: none; }
+.mh-lines { display: flex; flex-direction: column; gap: 3.5px; }
+.mh-yao { display: flex; align-items: center; gap: 5px; }
+.mh-yao-bar { display: inline-flex; gap: 7px; height: 8px; width: 58px; }
+.mh-fig:not(.small) .mh-yao-bar { width: 66px; height: 9px; }
+.mh-yao-bar i { flex: 1; display: block; background: #4a6fc4; border-radius: 1px; }
+.mh-yao-bar.yang i:last-child { display: none; }
+.mh-yao.mv .mh-yao-bar i { background: #e53935; }
+.mh-yao-mk { width: 12px; font-size: 8px; color: #e53935; line-height: 1; }
+.mh-tri { display: flex; flex-direction: column; line-height: 1.25; font-size: 12px; }
+.mh-tri-el { font-size: 10px; }
+.mh-fig-name { margin-top: 7px; font-weight: 700; font-size: 13.5px; text-align: center; }
+.mh-fig.small { opacity: .88; }
+.mh-fig.small .mh-fig-name { font-size: 12px; }
+
+/* sơ đồ Thể — Dụng */
+.mh-td { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 6px 0 10px; }
+.mh-td-chip { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 14px; min-width: 108px; }
+.mh-td-role { font-size: 10.5px; color: var(--dim, #9aa); }
+.mh-td-rel { display: flex; flex-direction: column; align-items: center; font-size: 11.5px; gap: 1px; }
+.mh-td-arrow { font-size: 16px; font-weight: 700; }
+.mh-td-rel.good { color: #66bb6a; }
+.mh-td-rel.bad { color: #e57373; }
+.mh-ss { font-size: 10px; padding: 1px 6px; border-radius: 8px; align-self: flex-start; border: 1px solid var(--border); color: var(--dim, #9aa); }
+.mh-ss.ss-旺 { color: #66bb6a; border-color: rgba(102,187,106,.5); }
+.mh-ss.ss-相 { color: #9ccc65; border-color: rgba(156,204,101,.5); }
+.mh-ss.ss-囚 { color: #e57373; border-color: rgba(229,115,115,.5); }
+.mh-ss.ss-死 { color: #e53935; border-color: rgba(229,57,53,.55); }
+
+/* tiến trình sinh khắc + ứng kỳ */
+.mh-stages { display: flex; flex-direction: column; gap: 7px; margin: 4px 0 8px; }
+.mh-stage { display: flex; gap: 8px; font-size: 12.5px; align-items: flex-start; }
+.mh-stage-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 4px; flex: none; }
+.mh-stage.good .mh-stage-dot { background: #66bb6a; }
+.mh-stage.bad .mh-stage-dot { background: #e57373; }
+.mh-timing { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 6px; }
+.mh-time-chip { font-size: 11px; padding: 2px 9px; border-radius: 10px; border: 1px solid rgba(215,162,74,.45); color: var(--gold, #d7a24a); cursor: default; }
 
 /* ── Lục hào trang dịch quái: 2 quẻ cạnh nhau ── */
 .ly-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 8px 0 14px; }

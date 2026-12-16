@@ -15,29 +15,112 @@ const REL_VI: Record<string, string> = {
 };
 const OUTCOME_VI: Record<string, string> = { 吉: 'Cát', 平: 'Bình', 凶: 'Hung' };
 const SEASON_VI: Record<string, string> = { 旺: 'Vượng', 相: 'Tướng', 休: 'Hưu', 囚: 'Tù', 死: 'Tử' };
-const TRIGRAM_LINE = ['━━', '━ ━'];
+// ký hiệu bát quái theo tên Hán (giản thể như engine trả)
+const TRIGRAM_GLYPH: Record<string, string> = { 乾: '☰', 兑: '☱', 离: '☲', 震: '☳', 巽: '☴', 坎: '☵', 艮: '☶', 坤: '☷' };
 
 type Method = 'time' | 'number_pair' | 'number_triplet';
 
-function trigramGlyph(t: MeihuaTrigramInfo): string {
-  // code 3 bit dưới→trên, 1=dương; hiển thị từ trên xuống
-  return t.code.split('').reverse().map((b: string) => TRIGRAM_LINE[b === '1' ? 0 : 1]).join('\n');
+function wxCls(el: string): string {
+  return `wx-c-${WX_VI[el] ?? 'tho'}`;
 }
 
-function HexCard({ title, h, note }: { title: string; h?: MeihuaHexagramInfo; note?: string }) {
-  if (!h) return null;
+/** Mũi tên quan hệ sinh khắc — chiều đi từ bên tác động sang bên chịu. */
+function relArrow(rel: string): string {
+  switch (rel) {
+    case '用生体': return '⟵ sinh';
+    case '体生用': return 'sinh ⟶';
+    case '体克用': return 'khắc ⟶';
+    case '用克体': return '⟵ khắc';
+    default: return '≈';
+  }
+}
+
+/** Dòng suy diễn số → quái kiểm chứng được, kiểu các bài gieo trên diễn đàn:
+ *  "20∶8 dư 4 → thượng Chấn · 26∶8 dư 2 → hạ Đoài · 26∶6 dư 2 → hào 2".
+ *  Theo đúng semantics engine: triplet [a,b,c] = tổng thượng/hạ/động;
+ *  pair [a,b]: động = (a+b)∶6; time: total − hour = tổng thượng. */
+function castDerivation(
+  out: MeihuaOutput,
+  method: Method,
+  nums: [number, number, number],
+  vnNumbers: number[] | null,
+): string | null {
+  const rem = (sum: number, base: number) => {
+    const r = sum % base;
+    return r === 0 ? `dư 0 lấy ${base}` : `dư ${r}`;
+  };
+  const up = vi(out.mainHexagram.upperTrigram.name);
+  const lo = vi(out.mainHexagram.lowerTrigram.name);
+  const mv = out.movingLine;
+  let upperSum: number, lowerSum: number, movingSum: number;
+  if (vnNumbers) {
+    [upperSum, lowerSum, movingSum] = [vnNumbers[0], vnNumbers[1], vnNumbers[2]];
+  } else if (method === 'number_triplet') {
+    [upperSum, lowerSum, movingSum] = nums;
+  } else if (method === 'number_pair') {
+    [upperSum, lowerSum, movingSum] = [nums[0], nums[1], nums[0] + nums[1]];
+  } else {
+    const rn = out.castMeta.resolvedNumbers;
+    if (!rn || rn.total == null || rn.hour == null) return null;
+    upperSum = rn.total - rn.hour;
+    lowerSum = rn.total;
+    movingSum = rn.total;
+  }
+  return `Suy diễn: ${upperSum}∶8 ${rem(upperSum, 8)} → thượng ${up} · ${lowerSum}∶8 ${rem(lowerSum, 8)} → hạ ${lo} · ${movingSum}∶6 ${rem(movingSum, 6)} → hào ${mv} động`;
+}
+
+/** Một hào: nét liền (dương) hoặc đứt (âm); hào động tô đỏ kèm dấu chấm. */
+function MhYao({ yang, moving }: { yang: boolean; moving?: boolean }) {
   return (
-    <div className="mh-card">
-      <div className="mh-card-title dim">{title}</div>
-      <div className="mh-card-name">{hexName(h.code, h.name)}</div>
-      <pre className="mh-glyph">
-        {trigramGlyph(h.upperTrigram)}
-        {'\n'}{trigramGlyph(h.lowerTrigram)}
-      </pre>
-      <div className="dim">
-        {vi(h.upperTrigram.name)}({vi(h.upperTrigram.element)}) / {vi(h.lowerTrigram.name)}({vi(h.lowerTrigram.element)})
-        {note ? ` · ${note}` : ''}
+    <div className={`mh-yao${moving ? ' mv' : ''}`}>
+      <span className={`mh-yao-bar ${yang ? 'yang' : 'yin'}`}><i /><i /></span>
+      <span className="mh-yao-mk">{moving ? '●' : ''}</span>
+    </div>
+  );
+}
+
+/** Hình quẻ sáu hào kiểu mệnh bàn diễn đàn VN: hai nhóm quái trên/dưới tách rõ,
+ *  nhãn Thể/Dụng gác bên trái nhóm tương ứng (chỉ bản quái),
+ *  tên + ngũ hành từng quái đơn bên phải, hào động đỏ. */
+function MhHexFigure({
+  h, movingLine, bodyUpper, title, stage, small, main,
+}: {
+  h: MeihuaHexagramInfo;
+  movingLine?: number;      // hào cần tô đỏ (bản + biến)
+  bodyUpper?: boolean;      // bản quái: Thể nằm ở quái trên?
+  title: string;
+  stage: string;
+  small?: boolean;
+  main?: boolean;
+}) {
+  // code bit i = hào i+1 dưới→trên; vẽ hào 6 trên cùng xuống hào 1
+  const grp = (posList: number[], tri: MeihuaTrigramInfo, isUpper: boolean) => (
+    <div className="mh-grp">
+      <span className={`mh-bu${bodyUpper === undefined ? ' none' : ''} ${(bodyUpper === isUpper) ? 'the' : 'dung'}`}>
+        {bodyUpper === undefined ? '' : (bodyUpper === isUpper ? 'Thể' : 'Dụng')}
+      </span>
+      <span className="mh-lines">
+        {posList.map((pos) => (
+          <MhYao key={pos} yang={h.code[pos - 1] === '1'} moving={movingLine === pos} />
+        ))}
+      </span>
+      <span className="mh-tri">
+        <b className={wxCls(tri.element)}>{TRIGRAM_GLYPH[tri.name] ?? ''} {vi(tri.name)}</b>
+        <span className={`dim mh-tri-el ${wxCls(tri.element)}`}>{vi(tri.element)}</span>
+      </span>
+    </div>
+  );
+  return (
+    <div className={`mh-fig${small ? ' small' : ''}${main ? ' main' : ''}`}>
+      <div className="mh-fig-head">
+        <span className="mh-fig-title">{title}</span>
+        <span className="dim">{stage}</span>
       </div>
+      <div className="mh-fig-hex">
+        {grp([6, 5, 4], h.upperTrigram, true)}
+        {grp([3, 2, 1], h.lowerTrigram, false)}
+      </div>
+      <div className="mh-fig-name">{hexName(h.code, h.name)}</div>
     </div>
   );
 }
@@ -137,15 +220,38 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
       {out && (
         <>
           <div className="row dim mh-meta">
-            {vi(out.castMeta.methodLabel)} · {out.castMeta.inputSummary.map(vi).join(' · ')}
-            {' · '}{vi(out.ganZhiTime.year.gan + out.ganZhiTime.year.zhi)} {vi(out.ganZhiTime.month.gan + out.ganZhiTime.month.zhi)}{' '}
-            {vi(out.ganZhiTime.day.gan + out.ganZhiTime.day.zhi)} {vi(out.ganZhiTime.hour.gan + out.ganZhiTime.hour.zhi)}
-            {' · '}Động hào {out.movingLine}
+            {{ time: 'Gieo theo năm tháng ngày giờ', number_pair: 'Gieo theo hai số', number_triplet: 'Gieo theo ba số' }[method]}
+            {' · '}năm {vi(out.ganZhiTime.year.gan + out.ganZhiTime.year.zhi)} · tháng {vi(out.ganZhiTime.month.gan + out.ganZhiTime.month.zhi)}
+            {' · '}ngày {vi(out.ganZhiTime.day.gan + out.ganZhiTime.day.zhi)} · giờ {vi(out.ganZhiTime.hour.gan + out.ganZhiTime.hour.zhi)}
+            {' · '}động hào {out.movingLine}
           </div>
-          <div className="mh-grid">
-            <HexCard title="Bản quái" h={out.mainHexagram} />
-            <HexCard title="Hỗ quái" h={out.nuclearHexagram} />
-            <HexCard title="Biến quái" h={out.changedHexagram} />
+          {castDerivation(out, method, nums, vnNumbers) && (
+            <div className="row dim mh-derive">{castDerivation(out, method, nums, vnNumbers)}</div>
+          )}
+
+          {/* tiến trình quẻ kiểu mệnh bàn diễn đàn: hiện tại → diễn biến → kết quả */}
+          <div className="mh-flow">
+            <MhHexFigure
+              h={out.mainHexagram}
+              movingLine={out.movingLine}
+              bodyUpper={out.movingLine <= 3}
+              title="Bản quái"
+              stage="hiện tại"
+              main
+            />
+            <div className="mh-arrow">→</div>
+            {out.nuclearHexagram && (
+              <MhHexFigure h={out.nuclearHexagram} title="Hỗ quái" stage="diễn biến giữa" small />
+            )}
+            <div className="mh-arrow">→</div>
+            {out.changedHexagram && (
+              <MhHexFigure
+                h={out.changedHexagram}
+                movingLine={out.movingLine}
+                title="Biến quái"
+                stage="kết quả"
+              />
+            )}
           </div>
 
           <div className="lp-section">
@@ -157,23 +263,59 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
                 </span>
               )}
             </h3>
-            <div className="row">
-              Thể: <b className={`wx-c-${WX_VI[out.bodyTrigram.element] ?? 'tho'}`}>{vi(out.bodyTrigram.name)} ({vi(out.bodyTrigram.element)})</b>
-              {' — '}Dụng: <b className={`wx-c-${WX_VI[out.useTrigram.element] ?? 'tho'}`}>{vi(out.useTrigram.name)} ({vi(out.useTrigram.element)})</b>
-            </div>
-            {rel && <div className="row">{REL_VI[rel.relation] ?? vi(rel.relation)} — {vi(rel.summary)}</div>}
+
+            {/* sơ đồ sinh khắc: hai quái + mũi tên quan hệ, màu ngũ hành */}
+            {rel && (
+              <div className="mh-td">
+                <div className="mh-td-chip">
+                  <span className="mh-td-role">Thể — người hỏi</span>
+                  <b className={wxCls(out.bodyTrigram.element)}>
+                    {TRIGRAM_GLYPH[out.bodyTrigram.name] ?? ''} {vi(out.bodyTrigram.name)} · {vi(out.bodyTrigram.element)}
+                  </b>
+                  <span className={`mh-ss ss-${out.seasonalState.body}`}>{SEASON_VI[out.seasonalState.body]}</span>
+                </div>
+                <div className={`mh-td-rel ${rel.favorable ? 'good' : 'bad'}`}>
+                  <span className="mh-td-arrow">{relArrow(rel.relation)}</span>
+                  <span>{REL_VI[rel.relation] ?? vi(rel.relation)}</span>
+                </div>
+                <div className="mh-td-chip">
+                  <span className="mh-td-role">Dụng — sự việc</span>
+                  <b className={wxCls(out.useTrigram.element)}>
+                    {TRIGRAM_GLYPH[out.useTrigram.name] ?? ''} {vi(out.useTrigram.name)} · {vi(out.useTrigram.element)}
+                  </b>
+                  <span className={`mh-ss ss-${out.seasonalState.use}`}>{SEASON_VI[out.seasonalState.use]}</span>
+                </div>
+              </div>
+            )}
+            {rel && <div className="row">{vi(rel.summary)}</div>}
             <div className="row dim">
-              Vượng suy theo tháng {vi(out.seasonalState.monthBranch)}: Thể {SEASON_VI[out.seasonalState.body]} · Dụng {SEASON_VI[out.seasonalState.use]}
-              {out.seasonalState.changed ? ` · Biến ${SEASON_VI[out.seasonalState.changed]}` : ''}
+              Vượng suy theo tháng {vi(out.seasonalState.monthBranch)}
+              {out.seasonalState.changed ? ` · quái biến: ${SEASON_VI[out.seasonalState.changed]}` : ''}
             </div>
-            {out.interactionReadings.map((r, i) => (
-              <div key={i} className="row">{vi(r.stageLabel)}: {REL_VI[r.relation] ?? vi(r.relation)} — {vi(r.summary)}</div>
-            ))}
+
+            <h4 className="dim">Sinh khắc theo tiến trình</h4>
+            <div className="mh-stages">
+              {out.interactionReadings.map((r, i) => (
+                <div key={i} className={`mh-stage ${r.favorable ? 'good' : 'bad'}`}>
+                  <span className="mh-stage-dot" />
+                  <div>
+                    <b>{vi(r.stageLabel)}</b> — {REL_VI[r.relation] ?? vi(r.relation)}
+                    <div className="dim">{vi(r.summary)}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             {out.timingHints.length > 0 && (
               <>
                 <h4 className="dim">Ứng kỳ</h4>
+                <div className="mh-timing">
+                  {out.timingHints.map((t, i) => (
+                    <span key={i} className="mh-time-chip" title={vi(t.summary)}>{vi(t.trigger)}</span>
+                  ))}
+                </div>
                 {out.timingHints.map((t, i) => (
-                  <div key={i} className="row">{vi(t.summary)} ({vi(t.trigger)})</div>
+                  <div key={i} className="row dim">· {vi(t.summary)}</div>
                 ))}
               </>
             )}

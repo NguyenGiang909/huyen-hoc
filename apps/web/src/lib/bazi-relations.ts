@@ -140,9 +140,11 @@ export function analyzeBaziRelations(pillars: RelationPillar[]): RelationItem[] 
         pos: posOf(involved),
       });
     } else {
-      // từng cặp hai chi — một trụ có thể lặp chi, liệt theo cặp vị trí thực
+      // từng cặp hai chi KHÁC NHAU — cùng một chi không tự thành hình vô ân/thiệt thế;
+      // chi lặp ở hai trụ vẫn liệt theo cặp vị trí thực với chi khác trong bộ
       for (let i = 0; i < involved.length; i++) {
         for (let j = i + 1; j < involved.length; j++) {
+          if (involved[i].branch === involved[j].branch) continue;
           items.push({
             nature: 'khac', type: 'Tương hình',
             text: `${involved[i].branch}${involved[j].branch}${xing.name}`,

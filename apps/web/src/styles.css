@@ -413,7 +413,13 @@ details.lp-section { padding: 8px 12px; }
 .luu-info.ln { color: #6fb3e8; margin-left: 6px; }
 
 /* ── Bát tự ── */
+.bz-sheet { padding: 4px 2px; }
+.bz-birth { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; padding: 6px 4px 8px; border-bottom: 2px solid var(--accent, #c9a227); margin-bottom: 4px; }
+.bz-birth-title { font-weight: 700; font-size: 15px; letter-spacing: 1px; color: var(--accent, #c9a227); }
 .bz-info { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 8px; }
+.bz-export { margin-left: auto; padding: 5px 14px; border: 1px solid var(--accent, #c9a227); border-radius: 5px; background: transparent; color: var(--accent, #c9a227); cursor: pointer; font-size: 13px; }
+.bz-export:hover { background: color-mix(in srgb, var(--accent, #c9a227) 12%, transparent); }
+.bz-export:disabled { opacity: .5; cursor: default; }
 .bz-table { border-collapse: collapse; margin: 6px 0 14px; }
 .bz-table th, .bz-table td { border: 1px solid var(--border); padding: 5px 10px; text-align: center; vertical-align: middle; }
 .bz-table thead th { font-weight: 600; white-space: nowrap; }

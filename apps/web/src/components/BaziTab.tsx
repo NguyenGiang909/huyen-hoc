@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { toPng } from 'html-to-image';
+import { Solar } from 'lunar-typescript';
 import { calculateBazi, type BaziOutput } from 'taibu-core/bazi';
 import { calculateBaziDayun, type DayunOutput } from 'taibu-core/bazi-dayun';
 import { BirthForm, CalPicker } from './BirthForm';
 import { vi } from '../lib/glossary';
 import { analyzeBaziRelations, type RelationPillar } from '../lib/bazi-relations';
-import type { BirthInput, CalSystem } from '../lib/ziwei';
+import { GIO_SINH, type BirthInput, type CalSystem } from '../lib/ziwei';
 
 // can/chi (ký tự Hán trong output taibu-core) → hành, dùng class .wx-c-* chung
 const CAN_WX: Record<string, string> = {
@@ -69,6 +71,46 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
       return null;
     }
   }, [input]);
+
+  // thông tin sinh hiển thị đầu lá số — để ảnh lưu tự mang đủ dữ kiện;
+  // âm lịch quy theo lịch VN (lunar-typescript tính điểm sóc theo giờ VN)
+  const birthInfo = useMemo(() => {
+    if (!input) return null;
+    try {
+      const solar = Solar.fromYmdHms(input.birthYear, input.birthMonth, input.birthDay, input.birthHour ?? 12, 0, 0);
+      const lunar = solar.getLunar();
+      const leap = lunar.getMonth() < 0 ? ' nhuận' : '';
+      return {
+        gender: birth.gender === 'female' ? 'Nữ' : 'Nam',
+        solarText: `${input.birthDay}/${input.birthMonth}/${input.birthYear}`,
+        hourText: GIO_SINH.find((g) => g.index === birth.timeIndex)?.label ?? '',
+        lunarText: `ngày ${lunar.getDay()} tháng ${Math.abs(lunar.getMonth())}${leap} năm ${vi(lunar.getYearInGanZhi())}`,
+      };
+    } catch {
+      return null;
+    }
+  }, [input, birth]);
+
+  // xuất lá số thành ảnh PNG — capture cả khối .bz-sheet (thông tin sinh + mệnh bàn + vận)
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
+  const exportPng = async () => {
+    const root = sheetRef.current;
+    if (!root || exporting) return;
+    setExporting(true);
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || '#14121a';
+      const dataUrl = await toPng(root, { pixelRatio: 2, backgroundColor: bg, cacheBust: true });
+      const a = document.createElement('a');
+      a.download = `la-so-bat-tu-${birth.dateStr || 'la-so'}.png`;
+      a.href = dataUrl;
+      a.click();
+    } catch (err) {
+      console.error('export png failed', err);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   // đại vận đang chọn để xem lưu niên — mặc định vận chứa năm hiện tại (lệ mệnh bàn VN);
   // nếu startYear đã chọn không còn trong danh sách (đổi ngày sinh) thì rơi về mặc định
@@ -168,10 +210,22 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
         <BirthForm value={birth} onChange={setBirth}>
           <CalPicker value={cal} onChange={setCal} />
         </BirthForm>
+        {out && (
+          <button type="button" className="bz-export" onClick={exportPng} disabled={exporting}>
+            {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
+          </button>
+        )}
       </div>
       {!out && <p className="dim">Nhập ngày sinh hợp lệ để lập lá số.</p>}
       {out && pillars && (
-        <>
+        <div className="bz-sheet" ref={sheetRef}>
+          {birthInfo && (
+            <div className="bz-birth">
+              <span className="bz-birth-title">Lá số Bát Tự</span>
+              <span><b>{birthInfo.gender}</b> · Dương lịch {birthInfo.solarText} · giờ {birthInfo.hourText}</span>
+              <span className="dim">Âm lịch {birthInfo.lunarText}</span>
+            </div>
+          )}
           <div className="bz-info">
             <span>Nhật chủ: <b>{vi(out.bazi.dayMaster)}</b> ({vi(out.bazi.fourPillars.day.stem + out.bazi.fourPillars.day.branch)})</span>
             {out.bazi.mingGong && <span>Mệnh cung: <b>{vi(out.bazi.mingGong)}</b></span>}
@@ -261,7 +315,7 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             </div>
           )}
 
-        </>
+        </div>
       )}
     </div>
   );

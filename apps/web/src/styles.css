@@ -526,3 +526,12 @@ details.lp-section { padding: 8px 12px; }
 .btn-export-png { font-size: 12.5px; padding: 4px 12px; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 4px; cursor: pointer; font-family: system-ui, sans-serif; }
 .btn-export-png:hover { background: rgba(201, 168, 106, 0.12); }
 .btn-export-png:disabled { opacity: 0.5; cursor: wait; }
+.ly-dong-wrap { display: flex; flex-direction: column; gap: 6px; }
+.ly-dong-label { font-size: 12.5px; color: var(--dim, #9a92b8); font-family: system-ui, sans-serif; }
+.ly-dong-picker { display: flex; gap: 6px; align-items: center; }
+.ly-dong-line { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 7px; border: 1px solid rgba(154,146,184,.25); border-radius: 5px; background: transparent; cursor: pointer; }
+.ly-dong-line:hover { border-color: var(--accent, #c9a86a); }
+.ly-dong-line.on { border-color: #e53935; background: rgba(229,57,53,.08); }
+.ly-dong-pos { font-size: 10.5px; color: var(--dim, #9a92b8); font-family: system-ui, sans-serif; white-space: nowrap; }
+.ly-dong-line.on .ly-dong-pos { color: #e53935; font-weight: 700; }
+.ly-bien-result { font-size: 13px; font-family: system-ui, sans-serif; }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { calculateLiuyao, findHexagram, getHexagramContext, TRIGRAM_NA_JIA, type LiuyaoOutput } from 'taibu-core/liuyao';
+import { HEXAGRAMS } from 'taibu-core/data/hexagrams';
 import { Lunar } from 'lunar-typescript';
 import { solar2vnLunar, parseYmd } from '@school/index.ts';
 import { CalPicker } from './BirthForm';
@@ -130,32 +131,28 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
   const [method, setMethod] = useState<Method>('coins');
   // gieo đồng xu: tổng 3 đồng xu mỗi lần, hào 1 (dưới) → hào 6 (trên)
   const [yaos, setYaos] = useState<number[]>([7, 7, 7, 7, 7, 7]);
-  const [hexSel, setHexSel] = useState('乾為天');
-  const [hexSelChanged, setHexSelChanged] = useState('');
+  const [hexSel, setHexSel] = useState('乾为天');
+  // hào động chọn tay trong chế độ chọn quẻ — index 0 = hào 1 (dưới).
+  // Người gieo xuống tiền biết hào nào động, không tự tính biến quái —
+  // biến quái được suy ra tự động bằng cách lật các hào động.
+  const [movingSel, setMovingSel] = useState<boolean[]>([false, false, false, false, false, false]);
   const [targets, setTargets] = useState<string[]>(['妻财', '官鬼', '父母', '兄弟', '子孙']);
   const [out, setOut] = useState<LiuyaoOutput | null>(null);
   const [err, setErr] = useState('');
 
   const hexOptions = useMemo(() => {
-    const m = new Map<string, string>();
-    try {
-      // duyệt 64 tên quẻ phổ biến qua findHexagram
-      for (const n of [
-        '乾為天', '坤為地', '水雷屯', '山水蒙', '水天需', '天水訟', '地水師', '水地比',
-        '風天小畜', '天澤履', '地天泰', '天地否', '天火同人', '火天大有', '地山謙', '雷地豫',
-        '澤雷隨', '山風蠱', '地澤臨', '風地觀', '火雷噬嗑', '山火賁', '山地剝', '地雷復',
-        '天雷无妄', '山天大畜', '山雷頤', '澤風大過', '坎為水', '離為火', '澤山咸', '雷風恒',
-        '天山遯', '雷天大壯', '火地晉', '地火明夷', '風火家人', '火澤睽', '水山蹇', '雷水解',
-        '山澤損', '風雷益', '澤天夬', '天風姤', '澤地萃', '地風升', '澤水困', '水風井',
-        '澤火革', '火風鼎', '震為雷', '艮為山', '風山漸', '雷澤歸妹', '雷火豐', '火山旅',
-        '巽為風', '兌為澤', '風水渙', '水澤節', '風澤中孚', '雷山小過', '水火既濟', '火水未濟',
-      ]) {
-        const h = findHexagram(n);
-        if (h) m.set(n, hexName(h.code, n));
-      }
-    } catch { /* ignore */ }
-    return [...m.entries()];
+    // nguồn chuẩn từ engine: đủ 64 quẻ tên giản thể (findHexagram chỉ nhận giản thể —
+    // bảng cũ dùng tên phồn thể nên rớt mất 47/64 quẻ), thứ tự chuẩn Kinh Dịch
+    return HEXAGRAMS.map((h) => [h.name, hexName(h.code, h.name)] as [string, string]);
   }, []);
+
+  const selBase = useMemo(() => HEXAGRAMS.find((h) => h.name === hexSel) ?? null, [hexSel]);
+  // biến quái suy ra bằng lật bit tại các hào động (code bit i = hào i+1, dưới→trên)
+  const selChangedHex = useMemo(() => {
+    if (!selBase || !movingSel.some(Boolean)) return null;
+    const flipped = selBase.code.split('').map((c, i) => (movingSel[i] ? (c === '1' ? '0' : '1') : c)).join('');
+    return HEXAGRAMS.find((h) => h.code === flipped) ?? null;
+  }, [selBase, movingSel]);
 
   useEffect(() => {
     let alive = true;
@@ -172,14 +169,14 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
       ...(method === 'coins'
         ? { method: 'coins' as const, yaoValues: yaos }
         : method === 'select'
-          ? { method: 'select' as const, hexagramName: hexSel, changedHexagramName: hexSelChanged || undefined }
+          ? { method: 'select' as const, hexagramName: hexSel, changedHexagramName: selChangedHex?.name || undefined }
           : { method: 'time' as const }),
     };
     calculateLiuyao(input)
       .then((r) => { if (alive) { setOut(r); setErr(''); } })
       .catch((e) => { if (alive) { setErr(String(e?.message ?? e)); } });
     return () => { alive = false; };
-  }, [question, date, hour, minute, method, yaos, hexSel, hexSelChanged, targets]);
+  }, [question, date, hour, minute, method, yaos, hexSel, selChangedHex, targets]);
 
   // code quẻ gốc từ 6 hào (hào 1→6, dưới→trên)
   const code = out ? out.fullYaos.slice().sort((a, b) => a.position - b.position).map((y) => (y.type === 1 ? '1' : '0')).join('') : '';
@@ -278,12 +275,30 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
               {hexOptions.map(([zh, name]) => <option key={zh} value={zh}>{name}</option>)}
             </select>
           </label>
-          <label>Biến quái (bỏ trống nếu không)
-            <select value={hexSelChanged} onChange={(e) => setHexSelChanged(e.target.value)}>
-              <option value="">—</option>
-              {hexOptions.map(([zh, name]) => <option key={zh} value={zh}>{name}</option>)}
-            </select>
-          </label>
+          <div className="ly-dong-wrap">
+            <span className="ly-dong-label">Hào động — bấm vào nét hào để chọn (trên xuống dưới):</span>
+            <div className="ly-dong-picker">
+              {[6, 5, 4, 3, 2, 1].map((pos) => {
+                const idx = pos - 1;
+                const yang = selBase ? selBase.code[idx] === '1' : true;
+                return (
+                  <button
+                    key={pos}
+                    type="button"
+                    className={`ly-dong-line${movingSel[idx] ? ' on' : ''}`}
+                    onClick={() => setMovingSel(movingSel.map((v, j) => (j === idx ? !v : v)))}
+                    title={`Hào ${pos}${movingSel[idx] ? ' động' : ''}`}
+                  >
+                    <YaoBar yang={yang} mv={movingSel[idx]} big />
+                    <span className="ly-dong-pos">hào {pos}{movingSel[idx] ? ' động' : ''}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="ly-bien-result">
+              Biến quái: {selChangedHex ? <b>{hexName(selChangedHex.code, selChangedHex.name)}</b> : <span className="dim">— quẻ tĩnh, không hào động</span>}
+            </span>
+          </div>
         </div>
       )}
 

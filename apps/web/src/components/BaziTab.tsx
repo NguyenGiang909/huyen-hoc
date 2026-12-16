@@ -3,6 +3,7 @@ import { calculateBazi, type BaziOutput } from 'taibu-core/bazi';
 import { calculateBaziDayun, type DayunOutput } from 'taibu-core/bazi-dayun';
 import { BirthForm, CalPicker } from './BirthForm';
 import { vi } from '../lib/glossary';
+import { analyzeBaziRelations, type RelationPillar } from '../lib/bazi-relations';
 import type { BirthInput, CalSystem } from '../lib/ziwei';
 
 // can/chi (ký tự Hán trong output taibu-core) → hành, dùng class .wx-c-* chung
@@ -28,14 +29,6 @@ export function timeIndexToHour(timeIndex: number): number {
   if (timeIndex === 12) return 23;
   return timeIndex * 2;
 }
-
-// vị trí trụ trong quan hệ: 年干/月支… → nhãn trụ gọn bằng tiếng Việt
-const POS_VI: Record<string, string> = {
-  年干: 'năm', 月干: 'tháng', 日干: 'ngày', 时干: 'giờ',
-  年支: 'năm', 月支: 'tháng', 日支: 'ngày', 时支: 'giờ',
-  年: 'năm', 月: 'tháng', 日: 'ngày', 时: 'giờ',
-};
-const posVi = (p: string) => POS_VI[p] ?? vi(p);
 
 /** "7年2月0天起运" → "7 năm 2 tháng" — chuỗi khởi vận engine là số động nên dịch theo đơn vị, bỏ đơn vị 0 */
 export function viKhoiVan(s: string): string {
@@ -92,6 +85,16 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
   }, [out, selDyYear, nowYear]);
 
   const pillars = out?.bazi.fourPillars;
+  // quan hệ trụ phân tích đầy đủ trong app — engine bỏ qua ám hợp/tự hợp/cung hợp
+  const relationItems = useMemo(() => {
+    if (!pillars) return [];
+    const ps: RelationPillar[] = [];
+    for (const c of PILLAR_COLS) {
+      const p = pillars[c.key];
+      if (p) ps.push({ key: c.key, stem: p.stem, branch: p.branch, hiddenStems: p.hiddenStems });
+    }
+    return analyzeBaziRelations(ps);
+  }, [pillars]);
   // thập thần gộp thẳng vào ô can/chi (kiểu mệnh bàn in): nhãn nhỏ trên can, dưới chi;
   // thập thần của chi lấy theo bản khí — tàng can engine xếp bản khí đầu tiên
   const rows: { label: string; cell: (k: PillarKey) => React.ReactNode }[] = pillars
@@ -242,23 +245,18 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             <p className="dim bz-dy-note">Bấm vào một đại vận để xem lưu niên 10 năm; trỏ chuột vào từng ô xem nạp âm, trường sinh, thần sát.</p>
           </div>
 
-          {(out.bazi.relations.length > 0 || out.bazi.tianGanWuHe.length > 0 || out.bazi.tianGanChongKe.length > 0) && (
+          {relationItems.length > 0 && (
             <div className="lp-section">
               <h3>Quan hệ trụ</h3>
-              {out.bazi.tianGanWuHe.map((x, i) => (
-                <div key={'wh' + i} className="row">
-                  Ngũ hợp: {vi(x.stemA)} + {vi(x.stemB)} → hóa {vi(x.resultElement)}
-                  <span className="dim"> ({x.positions.map(posVi).join('–')})</span>
+              {relationItems.map((r, i) => (
+                <div key={i} className="row bz-rel">
+                  <span className={`bz-rel-type ${r.nature}`}>{r.type}</span>
+                  <span>
+                    {vi(r.text)}
+                    {r.hua && <span className="dim"> hóa {vi(r.hua)}</span>}
+                    <span className="dim"> ({r.pos.join('–')})</span>
+                  </span>
                 </div>
-              ))}
-              {out.bazi.tianGanChongKe.map((x, i) => (
-                <div key={'ck' + i} className="row">
-                  Thiên can tương khắc: {vi(x.stemA)} khắc {vi(x.stemB)}
-                  <span className="dim"> ({x.positions.map(posVi).join('–')})</span>
-                </div>
-              ))}
-              {out.bazi.relations.map((r, i) => (
-                <div key={'r' + i} className="row">{vi(r.description)} <span className="dim">({r.pillars.map(posVi).join('–')})</span></div>
               ))}
             </div>
           )}

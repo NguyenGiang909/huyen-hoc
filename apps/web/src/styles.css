@@ -443,6 +443,11 @@ details.lp-section { padding: 8px 12px; }
 .bz-dy-ten { font-size: 10.5px; color: var(--dim, #9aa); min-height: 13px; }
 .bz-dy-age { font-size: 10px; color: var(--dim, #9aa); margin-top: 2px; }
 .bz-dy-note { font-size: 11px; margin: 6px 0 0; }
+/* quan hệ trụ — nhãn loại phân màu hợp/xung */
+.bz-rel { display: flex; align-items: baseline; gap: 8px; }
+.bz-rel-type { flex: 0 0 auto; min-width: 64px; text-align: center; font-size: 10.5px; font-weight: 600; border-radius: 3px; padding: 0 5px; border: 1px solid; }
+.bz-rel-type.hop { color: #7fb069; border-color: color-mix(in srgb, #7fb069 55%, transparent); background: color-mix(in srgb, #7fb069 10%, transparent); }
+.bz-rel-type.khac { color: #e57373; border-color: color-mix(in srgb, #e57373 55%, transparent); background: color-mix(in srgb, #e57373 9%, transparent); }
 /* lưu niên 10 năm trong đại vận đang chọn — lệ mệnh bàn VN */
 .bz-liunian { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
 .bz-ln-card { border: 1px solid var(--border); border-radius: 5px; padding: 3px 7px; text-align: center; min-width: 46px; }

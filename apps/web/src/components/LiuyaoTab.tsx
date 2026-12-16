@@ -286,7 +286,7 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
                     key={pos}
                     type="button"
                     className={`ly-dong-line${movingSel[idx] ? ' on' : ''}`}
-                    onClick={() => setMovingSel(movingSel.map((v, j) => (j === idx ? !v : v)))}
+                    onClick={() => setMovingSel((prev) => prev.map((v, j) => (j === idx ? !v : v)))}
                     title={`Hào ${pos}${movingSel[idx] ? ' động' : ''}`}
                   >
                     <YaoBar yang={yang} mv={movingSel[idx]} big />

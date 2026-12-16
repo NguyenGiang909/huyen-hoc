@@ -122,6 +122,8 @@
 [data-theme='light'] .ly-title { color: #7a3fa8; }
 [data-theme='light'] .ly-de { color: #8a6420; }
 [data-theme='light'] .ly-bar i { background: #4a6fc4; }
+/* hào động phải đỏ kể cả light theme — rule này cần specificity cao hơn rule xanh ở trên */
+[data-theme='light'] .ly-bar.mv i { background: #e53935; }
 [data-theme='light'] .ly-moving td { background: rgba(229, 57, 53, .05); }
 [data-theme='light'] .ly-vs-tu { color: #4a6fc4; }
 [data-theme='light'] .ly-head { background: var(--bg-panel); }

@@ -90,7 +90,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
   const viChart = useMemo(() => {
     if (!birth.dateStr) return null;
     try {
-      const chart = relocateHoaLinh(computeViChart(birth, profile, cal, zzSihua), lingMethod, birth.timeIndex, birth.gender);
+      const chart = relocateHoaLinh(computeViChart(birth, profile, cal, zzSihua), lingMethod, birth.timeIndex, birth.gender, profile.id);
       // relocateHoaLinh dời Hỏa/Linh sau khi computeViChart đã patch brightness —
       // re-apply ZZ để sao vừa dời mang độ sáng đúng cung đích (bảng Trung Châu)
       if (profile.id === 'trung-chau') applyZhongzhou(chart);

@@ -8,3 +8,4 @@ export * from './sihua-meanings.ts';
 export * from './kham-thien.ts';
 export * from './vn-lunar.ts';
 export * from './zz-brightness.ts';
+export * from './vn-brightness.ts';

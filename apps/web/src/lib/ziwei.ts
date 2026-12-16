@@ -3,7 +3,7 @@
  */
 import { astro } from 'iztro';
 import { Solar } from 'lunar-typescript';
-import { analyzeKhamThien, analyzeLuongPhai, toIztroConfig, solar2vnLunar, parseYmd, zzBrightness, zzHuaBrightness, type AnSaoProfile, type KhamThienAnalysis, type LuongPhaiAnalysis } from '@school/index.ts';
+import { analyzeKhamThien, analyzeLuongPhai, toIztroConfig, solar2vnLunar, parseYmd, zzBrightness, zzHuaBrightness, vnBrightness, vnHuaBrightness, type AnSaoProfile, type KhamThienAnalysis, type LuongPhaiAnalysis } from '@school/index.ts';
 
 /** timeIndex iztro: 0 = Tý sớm (0–1h) … 11 = Hợi (21–23h), 12 = Tý muộn (23–24h). */
 export const GIO_SINH: { index: number; label: string }[] = [
@@ -259,6 +259,21 @@ function applyNamPhai(chart: ViChartLike, birth: BirthInput) {
     const pal = chart.palaces.find((p) => p.earthlyBranch === branch);
     (pal!.minorStars ??= []).push(st);
   };
+
+  // 0) độ sáng Nam phái — bảng 5 thang Thái Thứ Lang (vn-brightness.ts), chạy TRƯỚC
+  //    khi đổi tên vì bảng tra theo tên gốc iztro. Sao không có trong bảng thì xóa
+  //    hẳn độ sáng QS của iztro (hệ 7 thang có Lợi/Bất — Nam phái không dùng).
+  //    Hóa Kỵ có độ sáng riêng (đắc địa tại tứ khố), Lộc/Quyền/Khoa không xếp.
+  for (const p of chart.palaces) {
+    for (const a of starArrs(p)) for (const s of a) {
+      const v = vnBrightness(s.name, p.earthlyBranch);
+      s.brightness = v === null ? '' : v;
+      if (s.mutagen) {
+        const kind = s.mutagen.replace(/^Hóa /, '');
+        (s as { mutagenBrightness?: string }).mutagenBrightness = vnHuaBrightness(kind, p.earthlyBranch);
+      }
+    }
+  }
 
   // 1) gỡ + đổi tên (gỡ 'Thiên Không' = 天空 theo chi năm TRƯỚC khi đổi Địa Không→Thiên Không)
   for (const n of NAMPHAI_DROP) removeStar(n);
@@ -554,7 +569,7 @@ const HOA_LINH_BRIGHT: Record<string, string> = {
   'Thìn': 'Hãm', 'Thân': 'Hãm', 'Tý': 'Hãm',
 };
 
-export function relocateHoaLinh(chart: ViChartLike, method: 'thuan' | 'amduong', timeIndex: number, gender: string): ViChartLike {
+export function relocateHoaLinh(chart: ViChartLike, method: 'thuan' | 'amduong', timeIndex: number, gender: string, schoolId?: string): ViChartLike {
   if (method === 'thuan') return chart;
   // trụ năm từ chineseDate dạng "Canh Ngọ - ..."
   const yearPillar = (chart.chineseDate ?? '').split(/[-–—|]/)[0]?.trim() ?? '';
@@ -583,7 +598,11 @@ export function relocateHoaLinh(chart: ViChartLike, method: 'thuan' | 'amduong',
     if (!star) continue;
     const target = chart.palaces.find((p) => p.earthlyBranch === targetBranch);
     if (target) {
-      star.brightness = HOA_LINH_BRIGHT[targetBranch];
+      // độ sáng cung đích theo bảng của hệ đang dùng — bảng HOA_LINH_BRIGHT cũ
+      // là hệ QS 7 thang (có Lợi) không đúng Nam phái lẫn Trung Châu
+      const vb = schoolId === 'trung-chau' ? zzBrightness(starName, targetBranch)
+        : schoolId === 'nam-phai-vn' ? vnBrightness(starName, targetBranch) : null;
+      star.brightness = vb ?? HOA_LINH_BRIGHT[targetBranch];
       target.minorStars = target.minorStars ?? [];
       target.minorStars.push(star);
     } else {

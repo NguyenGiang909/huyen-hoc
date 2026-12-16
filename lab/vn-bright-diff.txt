@@ -1,0 +1,23 @@
+Thiên phủ (7): CHỈ TuViMCP — cells: ['M', 'B', 'M', 'B', 'V', 'Đ', 'M', 'Đ', 'M', 'B', 'V', 'Đ']
+Thiên lương (12): Tý: ls=V/tv=Đ
+Thất sát (13): Hợi: ls=V/tv=H
+Phá quân (14): Thìn: ls=Đ/tv=V | Tuất: ls=Đ/tv=V
+Tiểu Hao (30): Tý: ls=None/tv=H | Sửu: ls=None/tv=H | Thìn: ls=None/tv=H | Tỵ: ls=None/tv=H | Ngọ: ls=None/tv=H | Mùi: ls=None/tv=H | Tuất: ls=None/tv=H | Hợi: ls=None/tv=H
+Đại hao (36): Tý: ls=None/tv=H | Sửu: ls=None/tv=H | Thìn: ls=None/tv=H | Tỵ: ls=None/tv=H | Ngọ: ls=None/tv=H | Mùi: ls=None/tv=H | Tuất: ls=None/tv=H | Hợi: ls=None/tv=H
+Linh tinh (55): Sửu: ls=H/tv=B | Mùi: ls=H/tv=B
+Hỏa tinh (56): Sửu: ls=H/tv=B | Mùi: ls=H/tv=B
+Văn xương (57): Mão: ls=Đ/tv=H | Thìn: ls=H/tv=Đ | Tỵ: ls=Đ/tv=H | Hợi: ls=Đ/tv=H
+Văn khúc (58): Mão: ls=Đ/tv=H | Thìn: ls=H/tv=Đ | Tỵ: ls=Đ/tv=H | Hợi: ls=Đ/tv=H
+Thiên khốc (69): Sửu: ls=Đ/tv=H | Dần: ls=None/tv=H | Thìn: ls=None/tv=H | Tỵ: ls=None/tv=H | Mùi: ls=Đ/tv=H | Thân: ls=None/tv=H | Tuất: ls=None/tv=H | Hợi: ls=None/tv=H
+Thiên hư (70): Sửu: ls=Đ/tv=H | Dần: ls=None/tv=H | Thìn: ls=None/tv=H | Tỵ: ls=None/tv=H | Mùi: ls=Đ/tv=H | Thân: ls=None/tv=H | Tuất: ls=None/tv=H | Hợi: ls=None/tv=H
+Hóa khoa (92): CHỈ TuViMCP — cells: ['Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ']
+Hóa quyền (93): CHỈ TuViMCP — cells: ['H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H']
+Hóa lộc (94): CHỈ TuViMCP — cells: ['H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H']
+Hóa kỵ (95): Tý: ls=None/tv=H | Dần: ls=None/tv=H | Mão: ls=None/tv=H | Tỵ: ls=None/tv=H | Ngọ: ls=None/tv=H | Thân: ls=None/tv=H | Dậu: ls=None/tv=H | Hợi: ls=None/tv=H
+Thiên mã (98): Thân: ls=None/tv=Đ | Hợi: ls=None/tv=Đ
+
+— TuViMCP full rows for extra ids:
+7 Thiên phủ: ['M', 'B', 'M', 'B', 'V', 'Đ', 'M', 'Đ', 'M', 'B', 'V', 'Đ']
+92 Hóa khoa: ['Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ', 'Đ']
+93 Hóa quyền: ['H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H']
+94 Hóa lộc: ['H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H', 'H', 'Đ', 'H']

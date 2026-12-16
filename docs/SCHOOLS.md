@@ -128,8 +128,12 @@ tác giả là đệ tử chính thống — khẩu quyết do chính ông hiệ
 | Ân Quang/Thiên Quý: cả hai **đếm thuận** từ Xương/Khúc (#35) | = iztro mặc định (khác Nam phái VN đếm nghịch) |
 
 → **iztro zhongzhou là hiện thực trung thành chuẩn Vương Đình Chi** — không cần patch vị trí.
-Phần app đã làm riêng: độ sáng 5 thang ZZ (Miếu/Vượng/Bình/Nhàn/Hãm, 58 sao SB_ZZ),
+Phần app đã làm riêng: độ sáng ZZ **theo sách gốc tr.101-102** — chỉ 28 sao
+(14 chính diệu + Khôi Việt Phù Bật Xương Khúc Lộc Mã + tứ sát không kiếp),
+6 thang Miếu/Vượng/Bình/Nhàn/Hãm/Đắc (得地), tạp diệu không xếp độ sáng —
+kiểm chứng 336/336 ô khớp bảng 諸星廟陷總表 (lab/verify-zz-brightness2.mjs);
 tứ hóa ZZ (Mậu/Canh/Nhâm hóa Khoa khác), Hàm Trì không đổi tên, mực đen.
+Chưa implement: độ sáng của chính tứ hóa theo cung (sách tr.102).
 
 ### Bảng diff sao — Nam phái VN (mẫu luangiaituvi) ↔ Trung Châu
 

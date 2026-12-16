@@ -122,6 +122,12 @@ const TERMS: [string, string][] = [
   ['伏干格', 'Phục Can Cách'], ['上格', 'Thượng Cách'], ['得使', 'đắc sử'], ['门迫', 'môn phá'],
   ['星伏吟', 'tinh phục ngâm'], ['门伏吟', 'môn phục ngâm'], ['星反吟', 'tinh phản ngâm'],
   ['门反吟', 'môn phản ngâm'], ['全盘', 'toàn bàn'],
+  // bát tự — quan hệ can chi & thần sát ghép
+  ['无恩之刑', 'vô ân chi hình'], ['恃势之刑', 'thiệt thế chi hình'], ['无礼之刑', 'vô lễ chi hình'],
+  ['自刑', 'tự hình'], ['相刑', 'tương hình'], ['相破', 'tương phá'], ['相害', 'tương hại'], ['相冲', 'tương xung'],
+  ['三合', 'tam hợp'], ['半合', 'bán hợp'], ['三会', 'tam hội'],
+  ['福星贵人', 'Phúc Tinh Quý Nhân'], ['福星', 'Phúc Tinh'],
+  ['天德贵人', 'Thiên Đức Quý Nhân'], ['月德贵人', 'Nguyệt Đức Quý Nhân'], ['太极贵人', 'Thái Cực Quý Nhân'],
   // bát tự — thập thần
   ['正官', 'Chính Quan'], ['偏官', 'Thiên Quan'], ['七杀', 'Thất Sát'], ['七殺', 'Thất Sát'],
   ['正财', 'Chính Tài'], ['正財', 'Chính Tài'], ['偏财', 'Thiên Tài'], ['偏財', 'Thiên Tài'],
@@ -178,7 +184,7 @@ const SINGLE: [string, string][] = [
   ['去', 'khứ'], ['事', 'sự'], ['情', 'tình'], ['反', 'phản'], ['制', 'chế'],
   ['于', 'vu'], ['助', 'trợ'], ['阻', 'trở'], ['受', 'thụ'], ['应', 'ứng'],
   ['体', 'thể'], ['體', 'thể'], ['多', 'đa'], ['得', 'đắc'], ['为', 'vi'], ['為', 'vi'],
-  ['耗', 'hao'], ['先', 'tiên'], ['后', 'hậu'],
+  ['耗', 'hao'], ['先', 'tiên'], ['后', 'hậu'], ['化', 'hóa'],
   ['阳', 'dương'], ['阴', 'âm'],
   ['坎', 'Khảm'], ['坤', 'Khôn'], ['震', 'Chấn'], ['巽', 'Tốn'], ['乾', 'Càn'],
   ['兑', 'Đoài'], ['艮', 'Cấn'], ['离', 'Ly'],

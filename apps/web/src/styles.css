@@ -415,22 +415,31 @@ details.lp-section { padding: 8px 12px; }
 /* ── Bát tự ── */
 .bz-info { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 8px; }
 .bz-table { border-collapse: collapse; margin: 6px 0 14px; }
-.bz-table th, .bz-table td { border: 1px solid var(--border); padding: 6px 12px; text-align: center; vertical-align: top; }
-.bz-table thead th { font-weight: 600; }
+.bz-table th, .bz-table td { border: 1px solid var(--border); padding: 5px 10px; text-align: center; vertical-align: middle; }
+.bz-table thead th { font-weight: 600; white-space: nowrap; }
 .bz-table thead i { font-weight: 400; font-size: 11px; }
-.bz-row-label { text-align: left; font-weight: 500; color: var(--dim, #9aa); }
-.bz-can, .bz-chi { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.bz-hidden { display: flex; flex-direction: column; gap: 2px; }
-.bz-hs { display: flex; flex-direction: column; }
-.bz-hs i { font-size: 10px; font-style: normal; color: var(--dim, #9aa); }
+.bz-row-label { text-align: right; font-weight: 500; font-size: 12px; color: var(--dim, #9aa); white-space: nowrap; }
+/* nhật trụ — trụ tham chiếu của cả lá số — tô nền nhẹ phân biệt */
+.bz-table .bz-day-col { background: color-mix(in srgb, var(--accent, #c9a227) 9%, transparent); }
+.bz-table thead .bz-day-col { border-bottom: 2px solid var(--accent, #c9a227); }
+.bz-gz-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; }
+.bz-tg { font-size: 10.5px; font-style: normal; color: var(--dim, #9aa); white-space: nowrap; }
+.bz-can, .bz-chi { font-size: 27px; font-weight: 700; line-height: 1.15; }
+.bz-small { font-size: 12px; }
+.bz-hidden { display: inline-flex; flex-direction: column; gap: 1px; }
+.bz-hs { display: flex; align-items: baseline; gap: 5px; justify-content: center; }
+.bz-hs b { font-size: 13px; font-weight: 600; }
+.bz-hs i { font-size: 10.5px; font-style: normal; color: var(--dim, #9aa); }
+/* bản khí (tàng can chính) nhấn hơn trung/dư khí */
+.bz-hs:not(.bk) b { font-weight: 400; opacity: .85; }
 .bz-shensha { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; max-width: 130px; }
 .bz-ss { font-size: 11px; border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
-.bz-kong { color: #ef5350; font-weight: 700; }
+.bz-kong { color: #ef5350; font-weight: 700; font-size: 12px; }
 .bz-dayun { display: flex; gap: 8px; flex-wrap: wrap; }
-.bz-dy-card { border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; text-align: center; min-width: 58px; }
+.bz-dy-card { border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; text-align: center; min-width: 58px; }
 .bz-dy-gz { display: flex; flex-direction: column; font-size: 18px; font-weight: 700; line-height: 1.25; }
-.bz-dy-ten { font-size: 11px; }
-.bz-dy-age { font-size: 10px; color: var(--dim, #9aa); }
+.bz-dy-ten { font-size: 10.5px; color: var(--dim, #9aa); min-height: 13px; }
+.bz-dy-age { font-size: 10px; color: var(--dim, #9aa); margin-top: 2px; }
 .bz-dy-note { font-size: 11px; margin: 6px 0 0; }
 
 /* ── Lục hào ── */

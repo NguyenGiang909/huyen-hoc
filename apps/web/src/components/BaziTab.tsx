@@ -14,12 +14,39 @@ const CHI_WX: Record<string, string> = {
   子: 'thuy', 丑: 'tho', 寅: 'moc', 卯: 'moc', 辰: 'tho', 巳: 'hoa',
   午: 'hoa', 未: 'tho', 申: 'kim', 酉: 'kim', 戌: 'tho', 亥: 'thuy',
 };
-const QI_VI: Record<string, string> = { 本气: '', 中气: '·tr', 余气: '·d' };
+// thứ tự cột trình bày: Năm → Tháng → Ngày → Giờ theo lệ đọc mệnh bàn Việt Nam
+const PILLAR_COLS = [
+  { key: 'year', label: 'Năm', sub: 'niên trụ' },
+  { key: 'month', label: 'Tháng', sub: 'nguyệt trụ' },
+  { key: 'day', label: 'Ngày', sub: 'nhật trụ' },
+  { key: 'hour', label: 'Giờ', sub: 'thìn trụ' },
+] as const;
+type PillarKey = (typeof PILLAR_COLS)[number]['key'];
 
 /** timeIndex của GIO_SINH → giờ lẻ giữa canh (Tý sớm=0 … Hợi=22, Tý muộn=23) */
 export function timeIndexToHour(timeIndex: number): number {
   if (timeIndex === 12) return 23;
   return timeIndex * 2;
+}
+
+// vị trí trụ trong quan hệ: 年干/月支… → nhãn trụ gọn bằng tiếng Việt
+const POS_VI: Record<string, string> = {
+  年干: 'năm', 月干: 'tháng', 日干: 'ngày', 时干: 'giờ',
+  年支: 'năm', 月支: 'tháng', 日支: 'ngày', 时支: 'giờ',
+  年: 'năm', 月: 'tháng', 日: 'ngày', 时: 'giờ',
+};
+const posVi = (p: string) => POS_VI[p] ?? vi(p);
+
+/** "7年2月0天起运" → "7 năm 2 tháng" — chuỗi khởi vận engine là số động nên dịch theo đơn vị, bỏ đơn vị 0 */
+export function viKhoiVan(s: string): string {
+  return s
+    .replace(/起运/g, '')
+    .replace(/(\d+)年/g, '$1 năm ')
+    .replace(/(\d+)月/g, '$1 tháng ')
+    .replace(/(\d+)天/g, '$1 ngày ')
+    .replace(/\b0 (năm|tháng|ngày) /g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 interface Props {
@@ -51,34 +78,42 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
   }, [input]);
 
   const pillars = out?.bazi.fourPillars;
-  const rows: { label: string; cell: (k: 'year' | 'month' | 'day' | 'hour') => React.ReactNode }[] = pillars
+  // thập thần gộp thẳng vào ô can/chi (kiểu mệnh bàn in): nhãn nhỏ trên can, dưới chi;
+  // thập thần của chi lấy theo bản khí — tàng can engine xếp bản khí đầu tiên
+  const rows: { label: string; cell: (k: PillarKey) => React.ReactNode }[] = pillars
     ? [
-        {
-          label: 'Thập thần',
-          cell: (k) => <span className="dim">{k === 'day' ? 'Nhật Chủ' : vi(pillars[k]?.tenGod)}</span>,
-        },
         {
           label: 'Thiên can',
           cell: (k) =>
             pillars[k] && (
-              <span className={`bz-can wx-c-${CAN_WX[pillars[k]!.stem] ?? 'tho'}`}>{vi(pillars[k]!.stem)}</span>
+              <span className="bz-gz-cell">
+                <i className="bz-tg">{k === 'day' ? 'Nhật chủ' : vi(pillars[k]!.tenGod)}</i>
+                <b className={`bz-can wx-c-${CAN_WX[pillars[k]!.stem] ?? 'tho'}`}>{vi(pillars[k]!.stem)}</b>
+              </span>
             ),
         },
         {
           label: 'Địa chi',
-          cell: (k) =>
-            pillars[k] && (
-              <span className={`bz-chi wx-c-${CHI_WX[pillars[k]!.branch] ?? 'tho'}`}>{vi(pillars[k]!.branch)}</span>
-            ),
+          cell: (k) => {
+            const p = pillars[k];
+            if (!p) return null;
+            const benKhi = p.hiddenStems.find((h) => h.qiType === '本气') ?? p.hiddenStems[0];
+            return (
+              <span className="bz-gz-cell">
+                <b className={`bz-chi wx-c-${CHI_WX[p.branch] ?? 'tho'}`}>{vi(p.branch)}</b>
+                <i className="bz-tg">{vi(benKhi?.tenGod)}</i>
+              </span>
+            );
+          },
         },
         {
           label: 'Tàng can',
           cell: (k) => (
             <span className="bz-hidden">
-              {pillars[k]?.hiddenStems.map((h) => (
-                <span key={h.stem + h.qiType} className="bz-hs">
+              {pillars[k]?.hiddenStems.map((h, idx) => (
+                <span key={h.stem + h.qiType} className={`bz-hs${idx === 0 ? ' bk' : ''}`}>
                   <b className={`wx-c-${CAN_WX[h.stem] ?? 'tho'}`}>{vi(h.stem)}</b>
-                  <i>{vi(h.tenGod)}{QI_VI[h.qiType]}</i>
+                  <i>{vi(h.tenGod)}</i>
                 </span>
               ))}
             </span>
@@ -86,17 +121,18 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
         },
         {
           label: 'Nạp âm',
-          cell: (k) => <span>{vi(pillars[k]?.naYin)}</span>,
+          cell: (k) => <span className="bz-small">{vi(pillars[k]?.naYin)}</span>,
         },
         {
           label: 'Trường sinh',
-          cell: (k) => <span>{vi(pillars[k]?.diShi)}</span>,
+          cell: (k) => <span className="bz-small">{vi(pillars[k]?.diShi)}</span>,
         },
         {
           label: 'Thần sát',
           cell: (k) => (
             <span className="bz-shensha">
-              {pillars[k]?.shenSha.map((s) => (
+              {/* lọc 空亡 — đã có hàng tuần không riêng bên dưới, tránh trùng thông tin */}
+              {pillars[k]?.shenSha.filter((s) => s !== '空亡').map((s) => (
                 <span key={s} className="bz-ss">{vi(s)}</span>
               ))}
             </span>
@@ -104,7 +140,7 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
         },
         {
           label: 'Tuần không',
-          cell: (k) => (pillars[k]?.kongWang.isKong ? <span className="bz-kong">vong</span> : <span className="dim">—</span>),
+          cell: (k) => (pillars[k]?.kongWang.isKong ? <span className="bz-kong">Không</span> : <span className="dim">—</span>),
         },
       ]
     : [];
@@ -129,20 +165,20 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             <thead>
               <tr>
                 <th></th>
-                <th>Giờ<br /><i className="dim">Thìn trụ</i></th>
-                <th>Ngày<br /><i className="dim">Nhật trụ</i></th>
-                <th>Tháng<br /><i className="dim">Nguyệt trụ</i></th>
-                <th>Năm<br /><i className="dim">Niên trụ</i></th>
+                {PILLAR_COLS.map((c) => (
+                  <th key={c.key} className={c.key === 'day' ? 'bz-day-col' : ''}>
+                    {c.label} <i className="dim">{c.sub}</i>
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.label}>
                   <th className="bz-row-label">{r.label}</th>
-                  <td>{r.cell('hour')}</td>
-                  <td>{r.cell('day')}</td>
-                  <td>{r.cell('month')}</td>
-                  <td>{r.cell('year')}</td>
+                  {PILLAR_COLS.map((c) => (
+                    <td key={c.key} className={c.key === 'day' ? 'bz-day-col' : ''}>{r.cell(c.key)}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -152,30 +188,37 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             <div className="lp-section">
               <h3>Quan hệ trụ</h3>
               {out.bazi.tianGanWuHe.map((x, i) => (
-                <div key={'wh' + i} className="row">Ngũ hợp: {vi(x.stemA)} + {vi(x.stemB)} → hóa {vi(x.resultElement)}</div>
+                <div key={'wh' + i} className="row">
+                  Ngũ hợp: {vi(x.stemA)} + {vi(x.stemB)} → hóa {vi(x.resultElement)}
+                  <span className="dim"> ({x.positions.map(posVi).join('–')})</span>
+                </div>
               ))}
               {out.bazi.tianGanChongKe.map((x, i) => (
-                <div key={'ck' + i} className="row">Thiên can tương khắc: {vi(x.stemA)} khắc {vi(x.stemB)}</div>
+                <div key={'ck' + i} className="row">
+                  Thiên can tương khắc: {vi(x.stemA)} khắc {vi(x.stemB)}
+                  <span className="dim"> ({x.positions.map(posVi).join('–')})</span>
+                </div>
               ))}
               {out.bazi.relations.map((r, i) => (
-                <div key={'r' + i} className="row">{vi(r.description)} ({r.pillars.map((p) => vi(p)).join('–')})</div>
+                <div key={'r' + i} className="row">{vi(r.description)} <span className="dim">({r.pillars.map(posVi).join('–')})</span></div>
               ))}
             </div>
           )}
 
           <div className="lp-section">
             <h3>
-              Đại vận — khởi vận {out.dayun.startAgeDetail}
+              Đại vận — khởi vận {viKhoiVan(out.dayun.startAgeDetail)}
               {out.dayun.direction && <span className="dim"> ({out.dayun.direction === 'forward' ? 'thuận hành' : 'nghịch hành'})</span>}
             </h3>
             <div className="bz-dayun">
               {out.dayun.list.map((d) => (
                 <div key={d.startYear} className="bz-dy-card" title={[d.naYin, d.diShi, ...d.shenSha].map(vi).join(' · ')}>
+                  <div className="bz-dy-ten">{vi(d.tenGod)}</div>
                   <div className="bz-dy-gz">
                     <b className={`wx-c-${CAN_WX[d.stem] ?? 'tho'}`}>{vi(d.stem)}</b>
                     <b className={`wx-c-${CHI_WX[d.branch] ?? 'tho'}`}>{vi(d.branch)}</b>
                   </div>
-                  <div className="bz-dy-ten">{vi(d.tenGod)}</div>
+                  <div className="bz-dy-ten">{vi(d.branchTenGod)}</div>
                   <div className="bz-dy-age">{d.startAge}t · {d.startYear}</div>
                 </div>
               ))}

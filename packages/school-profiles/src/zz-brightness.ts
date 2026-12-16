@@ -23,6 +23,24 @@ const ZZ_ROWS: Record<number, string> = {
   27: '355351131155', 28: '553354131332',
 };
 
+/** Độ sáng của chính tứ hóa theo cung — đặc thù Trung Châu, sách tr.102.
+ *  Hóa có thế mạnh/yếu riêng theo chi cung, độc lập với độ sáng sao chủ. */
+const ZZ_HUA_ROWS: Record<string, string> = {
+  'Lộc':   '313516311311', // Tỵ = Đắc(6)
+  'Quyền': '412233122312',
+  'Khoa':  '222114121322',
+  'Kỵ':    '215245525555',
+};
+
+/** Độ sáng ZZ của hóa (Lộc/Quyền/Khoa/Kỵ) tại cung chi. '' nếu không xếp. */
+export function zzHuaBrightness(huaKind: string, viBranch: string): string {
+  const row = ZZ_HUA_ROWS[huaKind];
+  if (!row) return '';
+  const bi = BRANCH_VI.indexOf(viBranch);
+  if (bi < 0) return '';
+  return ZZ_LABEL[Number(row[bi])] ?? '';
+}
+
 /** Tên sao vi-VN của iztro → ID sao trong bảng (theo SCHOOL_STAR_ID_TO_NAME + alias Tuần Không→78). */
 const NAME_TO_ID: Record<string, number> = {
   'Tử Vi': 1, 'Thiên Cơ': 2, 'Thái Dương': 3, 'Vũ Khúc': 4, 'Thiên Đồng': 5,

@@ -164,7 +164,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
     const [row, col] = GRID_POS[branch];
     // pool chung: phụ tinh + phụ tá + bác sĩ/tướng/tuế tinh, phân cột cát/sát;
     // hóa lộc/quyền/khoa/kỵ là sao giả riêng (hóa kỵ xếp cột sát)
-    type SmallStar = { name: string; brightness?: string; mutagen?: string; luu?: boolean; host?: string };
+    type SmallStar = { name: string; brightness?: string; mutagen?: string; mutagenBrightness?: string; luu?: boolean; host?: string };
     const minors: SmallStar[] = (p.minorStars ?? []).filter((m) => !VOID_OVERLAY_STARS.has(m.name));
     // vòng tướng tinh (jiangqian12): Nam phái VN truyền thống không an (đối chiếu
     // mẫu luangiaituvi) — ngoại trừ Kiếp Sát là sát độc lập 劫煞. Trung Châu AN đủ
@@ -182,7 +182,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
     }
     const hoaGia: SmallStar[] = [];
     for (const s of [...(p.majorStars ?? []), ...minors]) {
-      if (s.mutagen) hoaGia.push({ name: 'Hóa ' + s.mutagen, brightness: s.brightness, host: s.name });
+      if (s.mutagen) hoaGia.push({ name: 'Hóa ' + s.mutagen, brightness: (s as { mutagenBrightness?: string }).mutagenBrightness ?? s.brightness, host: s.name });
     }
     const hoaCat = hoaGia.filter((h) => h.name !== 'Hóa Kỵ');
     const hoaSat = hoaGia.filter((h) => h.name === 'Hóa Kỵ');

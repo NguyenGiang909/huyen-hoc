@@ -3,7 +3,7 @@
  */
 import { astro } from 'iztro';
 import { Solar } from 'lunar-typescript';
-import { analyzeKhamThien, analyzeLuongPhai, toIztroConfig, solar2vnLunar, parseYmd, zzBrightness, type AnSaoProfile, type KhamThienAnalysis, type LuongPhaiAnalysis } from '@school/index.ts';
+import { analyzeKhamThien, analyzeLuongPhai, toIztroConfig, solar2vnLunar, parseYmd, zzBrightness, zzHuaBrightness, type AnSaoProfile, type KhamThienAnalysis, type LuongPhaiAnalysis } from '@school/index.ts';
 
 /** timeIndex iztro: 0 = Tý sớm (0–1h) … 11 = Hợi (21–23h), 12 = Tý muộn (23–24h). */
 export const GIO_SINH: { index: number; label: string }[] = [
@@ -179,10 +179,16 @@ export function computeViChart(birth: BirthInput, profile: AnSaoProfile, cal: Ca
  *  (bỏ Triệt Lộ/Không Vong, thêm Long Đức/Triệt Không/Kiếp Sát/Đại Hao). */
 export function applyZhongzhou(chart: ViChartLike) {
   for (const p of chart.palaces) {
-    const patch = (stars?: { name: string; brightness?: string }[]) => {
+    const patch = (stars?: { name: string; brightness?: string; mutagen?: string; mutagenBrightness?: string }[]) => {
       for (const st of stars ?? []) {
         const z = zzBrightness(st.name, p.earthlyBranch);
         if (z !== null) st.brightness = z;
+        // tứ hóa sinh niên xếp độ sáng riêng theo cung (chuẩn ZZ tr.102) —
+        // trước đây hiển thị thừa kế từ sao chủ, sai về mặt lý luận
+        if (st.mutagen) {
+          const kind = st.mutagen.replace(/^Hóa /, '');
+          st.mutagenBrightness = zzHuaBrightness(kind, p.earthlyBranch);
+        }
       }
     };
     patch(p.majorStars);

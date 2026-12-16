@@ -150,6 +150,7 @@ const BY_VI_NAME: Record<string, StarWuXing> = {
   'Thiếu Âm':   { primary: 'thuy', altNote: 'vòng thái tuế VN (= 貫索 vị trí +3)' },
   'Trực Phù':   { primary: 'hoa', altNote: 'vòng thái tuế VN vị trí cuối (= 病符 gốc Hán)' },
   'Lưu Hà':     { primary: 'thuy' },
+  'Đẩu Quân':   { primary: 'hoa', altNote: 'phúc tinh hành Hỏa — lasotuvi saoDauQuan "H" + tuvi-neo hanh 4' },
   'Thiên Y':    { primary: 'thuy', altNote: 'theo luangiaituvi quy thủy' },
   'LN.Văn Tinh': { primary: 'kim', altNote: 'Lưu Niên Văn Tinh — mẫu luangiaituvi màu xám' },
   'Thiên La':   { primary: 'kim', altNote: 'la võng — mẫu luangiaituvi màu xám' },

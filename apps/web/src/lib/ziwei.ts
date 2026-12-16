@@ -168,6 +168,19 @@ export function computeViChart(birth: BirthInput, profile: AnSaoProfile, cal: Ca
     // Điếu Khách, Bệnh Phù — 歲建十二神《安星法》#39).
     if (profile.id === 'nam-phai-vn' && p.suiqian12 && SUIQIAN_VN[p.suiqian12]) p.suiqian12 = SUIQIAN_VN[p.suiqian12];
   }
+  // Đẩu Quân (斗君) — phúc tinh hành Hỏa, chung cho mọi phái: từ cung chi năm
+  // sinh kể tháng Giêng đếm NGHỊCH đến tháng sinh, rồi từ cung đó kể giờ Tý
+  // đếm THUẬN đến giờ sinh. Khớp lasotuvi (dichCung(chiNam,-tt+gioSinh)) và
+  // tuvi-neo — tháng nhuận dùng nguyên số tháng như lasotuvi.
+  const rawL = (chart as unknown as { rawDates?: { lunarDate?: { lunarYear?: number; lunarMonth?: number } } })
+    .rawDates?.lunarDate;
+  if (rawL?.lunarYear && rawL.lunarMonth) {
+    const yb = mod12(rawL.lunarYear - 4); // chi năm sinh, Tý=0
+    const hIdx = birth.timeIndex === 12 ? 0 : birth.timeIndex; // giờ Tý khuya vẫn là Tý
+    const dqBranch = CHI_ORD[mod12(yb - (rawL.lunarMonth - 1) + hIdx)];
+    const pal = chart.palaces.find((p) => p.earthlyBranch === dqBranch);
+    if (pal) (pal.minorStars ??= []).push({ name: 'Đẩu Quân' });
+  }
   if (profile.id === 'nam-phai-vn') applyNamPhai(chart, birth);
   if (profile.id === 'trung-chau') applyZhongzhou(chart);
   return chart;

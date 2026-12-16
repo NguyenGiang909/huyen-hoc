@@ -436,11 +436,21 @@ details.lp-section { padding: 8px 12px; }
 .bz-ss { font-size: 11px; border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
 .bz-kong { color: #ef5350; font-weight: 700; font-size: 12px; }
 .bz-dayun { display: flex; gap: 8px; flex-wrap: wrap; }
-.bz-dy-card { border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; text-align: center; min-width: 58px; }
+.bz-dy-card { border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; text-align: center; min-width: 58px; cursor: pointer; }
+.bz-dy-card:hover { border-color: var(--accent, #c9a227); }
+.bz-dy-card.sel { border-color: var(--accent, #c9a227); border-width: 2px; padding: 4px 9px; background: color-mix(in srgb, var(--accent, #c9a227) 8%, transparent); }
 .bz-dy-gz { display: flex; flex-direction: column; font-size: 18px; font-weight: 700; line-height: 1.25; }
 .bz-dy-ten { font-size: 10.5px; color: var(--dim, #9aa); min-height: 13px; }
 .bz-dy-age { font-size: 10px; color: var(--dim, #9aa); margin-top: 2px; }
 .bz-dy-note { font-size: 11px; margin: 6px 0 0; }
+/* lưu niên 10 năm trong đại vận đang chọn — lệ mệnh bàn VN */
+.bz-liunian { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.bz-ln-card { border: 1px solid var(--border); border-radius: 5px; padding: 3px 7px; text-align: center; min-width: 46px; }
+.bz-ln-card.now { border-color: #ef5350; }
+.bz-ln-year { font-size: 10.5px; color: var(--dim, #9aa); white-space: nowrap; }
+.bz-ln-year i { font-style: normal; opacity: .8; }
+.bz-ln-gz { display: flex; flex-direction: column; font-size: 15px; font-weight: 700; line-height: 1.2; }
+.bz-ln-ten { font-size: 10px; color: var(--dim, #9aa); }
 
 /* ── Lục hào ── */
 .ly-targets { display: inline-flex; gap: 10px; flex-wrap: wrap; }

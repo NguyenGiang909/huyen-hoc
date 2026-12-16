@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { calculateBazi, type BaziOutput } from 'taibu-core/bazi';
 import { calculateBaziDayun, type DayunOutput } from 'taibu-core/bazi-dayun';
 import { BirthForm, CalPicker } from './BirthForm';
@@ -76,6 +76,20 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
       return null;
     }
   }, [input]);
+
+  // đại vận đang chọn để xem lưu niên — mặc định vận chứa năm hiện tại (lệ mệnh bàn VN);
+  // nếu startYear đã chọn không còn trong danh sách (đổi ngày sinh) thì rơi về mặc định
+  const [selDyYear, setSelDyYear] = useState<number | null>(null);
+  const nowYear = new Date().getFullYear();
+  const selDy = useMemo(() => {
+    if (!out) return null;
+    const list = out.dayun.list;
+    return (
+      list.find((d) => d.startYear === selDyYear) ??
+      list.find((d) => nowYear >= d.startYear && nowYear < d.startYear + 10) ??
+      list[0]
+    );
+  }, [out, selDyYear, nowYear]);
 
   const pillars = out?.bazi.fourPillars;
   // thập thần gộp thẳng vào ô can/chi (kiểu mệnh bàn in): nhãn nhỏ trên can, dưới chi;
@@ -184,6 +198,50 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             </tbody>
           </table>
 
+          <div className="lp-section">
+            <h3>
+              Đại vận — khởi vận {viKhoiVan(out.dayun.startAgeDetail)}
+              {out.dayun.direction && <span className="dim"> ({out.dayun.direction === 'forward' ? 'thuận hành' : 'nghịch hành'})</span>}
+            </h3>
+            <div className="bz-dayun">
+              {out.dayun.list.map((d) => (
+                <div
+                  key={d.startYear}
+                  className={`bz-dy-card${d.startYear === selDy?.startYear ? ' sel' : ''}`}
+                  title={[d.naYin, d.diShi, ...d.shenSha].map(vi).join(' · ')}
+                  onClick={() => setSelDyYear(d.startYear)}
+                >
+                  <div className="bz-dy-ten">{vi(d.tenGod)}</div>
+                  <div className="bz-dy-gz">
+                    <b className={`wx-c-${CAN_WX[d.stem] ?? 'tho'}`}>{vi(d.stem)}</b>
+                    <b className={`wx-c-${CHI_WX[d.branch] ?? 'tho'}`}>{vi(d.branch)}</b>
+                  </div>
+                  <div className="bz-dy-ten">{vi(d.branchTenGod)}</div>
+                  <div className="bz-dy-age">{d.startAge}t · {d.startYear}</div>
+                </div>
+              ))}
+            </div>
+            {selDy && (
+              <div className="bz-liunian">
+                {selDy.liunianList.map((ln) => (
+                  <div
+                    key={ln.year}
+                    className={`bz-ln-card${ln.year === nowYear ? ' now' : ''}`}
+                    title={[vi(ln.nayin), vi(ln.diShi), ...ln.shenSha.map(vi), ln.taiSui.length ? 'Thái tuế: ' + ln.taiSui.map(vi).join(' ') : ''].filter(Boolean).join(' · ')}
+                  >
+                    <div className="bz-ln-year">{ln.year} <i>{ln.age}t</i></div>
+                    <div className="bz-ln-gz">
+                      <b className={`wx-c-${CAN_WX[ln.gan] ?? 'tho'}`}>{vi(ln.gan)}</b>
+                      <b className={`wx-c-${CHI_WX[ln.zhi] ?? 'tho'}`}>{vi(ln.zhi)}</b>
+                    </div>
+                    <div className="bz-ln-ten">{vi(ln.tenGod)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <p className="dim bz-dy-note">Bấm vào một đại vận để xem lưu niên 10 năm; trỏ chuột vào từng ô xem nạp âm, trường sinh, thần sát.</p>
+          </div>
+
           {(out.bazi.relations.length > 0 || out.bazi.tianGanWuHe.length > 0 || out.bazi.tianGanChongKe.length > 0) && (
             <div className="lp-section">
               <h3>Quan hệ trụ</h3>
@@ -205,26 +263,6 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             </div>
           )}
 
-          <div className="lp-section">
-            <h3>
-              Đại vận — khởi vận {viKhoiVan(out.dayun.startAgeDetail)}
-              {out.dayun.direction && <span className="dim"> ({out.dayun.direction === 'forward' ? 'thuận hành' : 'nghịch hành'})</span>}
-            </h3>
-            <div className="bz-dayun">
-              {out.dayun.list.map((d) => (
-                <div key={d.startYear} className="bz-dy-card" title={[d.naYin, d.diShi, ...d.shenSha].map(vi).join(' · ')}>
-                  <div className="bz-dy-ten">{vi(d.tenGod)}</div>
-                  <div className="bz-dy-gz">
-                    <b className={`wx-c-${CAN_WX[d.stem] ?? 'tho'}`}>{vi(d.stem)}</b>
-                    <b className={`wx-c-${CHI_WX[d.branch] ?? 'tho'}`}>{vi(d.branch)}</b>
-                  </div>
-                  <div className="bz-dy-ten">{vi(d.branchTenGod)}</div>
-                  <div className="bz-dy-age">{d.startAge}t · {d.startYear}</div>
-                </div>
-              ))}
-            </div>
-            <p className="dim bz-dy-note">Trỏ chuột vào từng vận để xem nạp âm, trường sinh, thần sát.</p>
-          </div>
         </>
       )}
     </div>

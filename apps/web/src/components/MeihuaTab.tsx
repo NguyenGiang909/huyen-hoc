@@ -7,6 +7,7 @@ import type { CalSystem } from '../lib/ziwei';
 type MeihuaHexagramInfo = MeihuaOutput['mainHexagram'];
 type MeihuaTrigramInfo = MeihuaHexagramInfo['upperTrigram'];
 import { vi, hexName } from '../lib/glossary';
+import { viMeihua } from '../lib/meihua-vi';
 
 const WX_VI: Record<string, string> = { 金: 'kim', 木: 'moc', 水: 'thuy', 火: 'hoa', 土: 'tho' };
 const REL_VI: Record<string, string> = {
@@ -287,7 +288,7 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
                 </div>
               </div>
             )}
-            {rel && <div className="row">{vi(rel.summary)}</div>}
+            {rel && <div className="row">{viMeihua(rel.summary)}</div>}
             <div className="row dim">
               Vượng suy theo tháng {vi(out.seasonalState.monthBranch)}
               {out.seasonalState.changed ? ` · quái biến: ${SEASON_VI[out.seasonalState.changed]}` : ''}
@@ -299,8 +300,8 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
                 <div key={i} className={`mh-stage ${r.favorable ? 'good' : 'bad'}`}>
                   <span className="mh-stage-dot" />
                   <div>
-                    <b>{vi(r.stageLabel)}</b> — {REL_VI[r.relation] ?? vi(r.relation)}
-                    <div className="dim">{vi(r.summary)}</div>
+                    <b>{viMeihua(r.stageLabel)}</b> — {REL_VI[r.relation] ?? vi(r.relation)}
+                    <div className="dim">{viMeihua(r.summary)}</div>
                   </div>
                 </div>
               ))}
@@ -311,19 +312,19 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
                 <h4 className="dim">Ứng kỳ</h4>
                 <div className="mh-timing">
                   {out.timingHints.map((t, i) => (
-                    <span key={i} className="mh-time-chip" title={vi(t.summary)}>{vi(t.trigger)}</span>
+                    <span key={i} className="mh-time-chip" title={viMeihua(t.summary)}>{viMeihua(t.trigger)}</span>
                   ))}
                 </div>
                 {out.timingHints.map((t, i) => (
-                  <div key={i} className="row dim">· {vi(t.summary)}</div>
+                  <div key={i} className="row dim">· {viMeihua(t.summary)}</div>
                 ))}
               </>
             )}
             {judge && (
               <>
                 <h4 className="dim">Đoán</h4>
-                <div className="row">{vi(judge.summary)}</div>
-                {judge.basis.map((b, i) => <div key={i} className="row dim">· {vi(b)}</div>)}
+                <div className="row">{viMeihua(judge.summary)}</div>
+                {judge.basis.map((b, i) => <div key={i} className="row dim">· {viMeihua(b)}</div>)}
               </>
             )}
             {out.mainHexagram.guaCi && (

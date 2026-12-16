@@ -69,7 +69,7 @@ export function XiaoliurenTab({ cal, setCal }: { cal: CalSystem; setCal: (c: Cal
             <div className="row dim">
               Tháng: {VIET[out.monthStatus]} → Ngày: {VIET[out.dayStatus]} → Giờ: {VIET[out.hourStatus]}
             </div>
-            <div className="row">Ngũ hành {vi(out.result.element)} · phương {vi(out.result.direction)}</div>
+            <div className="row">Ngũ hành {vi(out.result.element)} · {vi(out.result.direction)}</div>
             <p className="row">{trans?.description ?? vi(out.result.description)}</p>
             <pre className="xl-poem">{trans?.poem ?? out.result.poem}</pre>
             {trans && <details className="dim xl-original"><summary>Nguyên văn Hán</summary><pre className="xl-poem">{out.result.poem}</pre></details>}

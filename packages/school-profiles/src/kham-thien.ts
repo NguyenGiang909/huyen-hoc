@@ -328,8 +328,8 @@ export function analyzeKhamThien(astrolabe: Parameters<typeof analyzeLuongPhai>[
           .map((f) => ({
             mutagen: f.mutagen,
             source: f.source.kind === 'sheng-nian'
-              ? `sinh niên (${STEM_HAN[shengNianStem]})`
-              : `${f.source.palace.nameVi} (${STEM_HAN[f.source.palace.stem]})`,
+              ? `sinh niên (${STEM_VI[shengNianStem]})`
+              : `${f.source.palace.nameVi} (${STEM_VI[f.source.palace.stem]})`,
             the: f.source.kind === 'sheng-nian',
           }));
         songTuong.push({ palace: p, pair: key, members, nghia: SONG_TUONG_NGHIA[key], theDungCollision });

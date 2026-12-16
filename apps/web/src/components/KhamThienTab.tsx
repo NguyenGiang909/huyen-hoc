@@ -4,6 +4,7 @@ import { ANSAO_PROFILES, BRANCH_VI, KY_SITUATION_VI, MUTAGEN_VI } from '@school/
 import type { KhamThienAnalysis, MutagenKind } from '@school/index.ts';
 import { BirthForm, CalPicker } from './BirthForm';
 import { computeKhamThienFull } from '../lib/ziwei';
+import { vi } from '../lib/glossary';
 import { TuhoaChart } from './TuhoaChart';
 import type { SharedBirthProps } from './ZiweiTab';
 
@@ -102,13 +103,13 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
 
       {/* ── Lai nhân cung ─────────────────────────────────── */}
       <section className="kt-section kt-lainhan">
-        <h3>Lai nhân cung — {ln.stemHan} niên</h3>
+        <h3>Lai nhân cung — {vi(ln.stemHan)} niên</h3>
         <div className="row">
-          Can năm <b>{ln.stemHan}</b> tọa <b>{ln.palace.nameVi}</b> ({BRANCH_VI[ln.branch]}) →{' '}
-          <b>{ln.palace.nameVi}</b> là lai nhân cung (化氣宮 — gốc sinh niên tứ hóa, "vô do tự ngã quyết trạch" mà sinh).
+          Can năm <b>{vi(ln.stemHan)}</b> tọa <b>{ln.palace.nameVi}</b> ({BRANCH_VI[ln.branch]}) →{' '}
+          <b>{ln.palace.nameVi}</b> là lai nhân cung (hóa khí cung — gốc sinh niên tứ hóa, không do mình quyết định mà có).
         </div>
         <div className="row dim">
-          Lai nhân = thể · đối cung <b>{ln.opposite.nameVi}</b> = dụng · trục hà đồ {ln.axisLabel}
+          Lai nhân = thể · đối cung <b>{ln.opposite.nameVi}</b> = dụng · trục hà đồ {vi(ln.axisLabel)}
         </div>
         <div className="row">
           Sinh thái không gian (tứ độ không gian — khí mạng đời này tụ ở đây):{' '}
@@ -211,7 +212,7 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
       {/* ── Song tượng ────────────────────────────────────── */}
       <section className="kt-section">
         <h3>Song tượng ({kt.songTuong.length})</h3>
-        <div className="row dim">Hai hóa khác loại hội cùng một cung — tinh vi hơn đơn tượng. Va chạm thể-dụng (伏象逢交易象) là trọng điểm.</div>
+        <div className="row dim">Hai hóa khác loại hội cùng một cung — tinh vi hơn đơn tượng. Va chạm thể-dụng (phục tượng gặp giao dịch tượng) là trọng điểm.</div>
         <div className="kt-st-list">
           {kt.songTuong.map((s, i) => (
             <details key={i} className="kt-card">
@@ -245,7 +246,7 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
             <details key={pc.palace.index} className="kt-card">
               <summary>
                 <b>{pc.palace.nameVi}</b>
-                <span className="dim">({pc.stemHan})</span>
+                <span className="dim">({vi(pc.stemHan)})</span>
                 {pc.theHoaHere.length > 0 && (
                   <span className="kt-badge badge-the">
                     phục tượng: {pc.theHoaHere.map((m) => MUTAGEN_VI[m]).join('')}
@@ -276,7 +277,7 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
       </section>
 
       <div className="lp-footnote dim">
-        Nguồn methodology: Hứa Thuyên Nhân《欽天四化紫微斗數基礎》+《命理學正解》(references/qintian-sihua).
+        Nguồn methodology: Hứa Thuyên Nhân《Khâm Thiên Tứ Hóa Tử Vi Đấu Số Cơ Sở》+《Mệnh Lý Học Chính Giải》(references/qintian-sihua).
         Tượng nghĩa cung×hóa dùng chung kho 672 (phi tinh hệ phái cùng gốc). Tầng động bàn đại hạn/lưu niên (ứng kỳ) — phase sau.
       </div>
       </>

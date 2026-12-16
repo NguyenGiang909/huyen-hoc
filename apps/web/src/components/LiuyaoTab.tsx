@@ -5,6 +5,7 @@ import { Lunar } from 'lunar-typescript';
 import { solar2vnLunar, parseYmd } from '@school/index.ts';
 import { CalPicker } from './BirthForm';
 import { vi, hexName } from '../lib/glossary';
+import { viLiuyao } from '../lib/liuyao-vi';
 import type { CalSystem } from '../lib/ziwei';
 
 const CAN_WX: Record<string, string> = {
@@ -467,25 +468,36 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
           <div className="lp-section">
             <h3>Dụng thần</h3>
             {out.yongShen.map((g) => (
-              <div key={g.targetLiuQin} className="row">
-                <b>{vi(g.targetLiuQin)}</b>
-                {g.selected
-                  ? <>: {vi(g.selected.liuQin)} {vi(g.selected.naJia ?? '')} {vi(g.selected.element)}
-                      {g.selected.position ? ` — hào ${g.selected.position}` : ''} · {vi(g.selected.strengthLabel)}
-                      {g.selected.isShiYao ? ' (Thế)' : ''}{g.selected.isYingYao ? ' (Ứng)' : ''}</>
-                  : <span className="dim">: ẩn phục / vắng</span>}
+              <div key={g.targetLiuQin} className="row ly-ys">
+                <div>
+                  <b>{vi(g.targetLiuQin)}</b>
+                  {g.selected
+                    ? <>: {vi(g.selected.liuQin)} {vi(g.selected.naJia ?? '')} {vi(g.selected.element)}
+                        {g.selected.position ? ` — hào ${g.selected.position}` : ''} · {vi(g.selected.strengthLabel)}
+                        {g.selected.isShiYao ? ' (Thế)' : ''}{g.selected.isYingYao ? ' (Ứng)' : ''}</>
+                    : <span className="dim">: ẩn phục / vắng</span>}
+                </div>
+                {g.selectionNote && <div className="dim ly-ys-note">{viLiuyao(g.selectionNote)}</div>}
               </div>
             ))}
             {out.fuShen && out.fuShen.length > 0 && (
               <div className="row dim">
-                Phục thần: {out.fuShen.map((f) => `${vi(f.liuQin)} ${vi(f.naJia)} (phục tại hào ${f.feiShenPosition})`).join(', ')}
+                Phục thần: {out.fuShen.map((f) => `${vi(f.liuQin)} ${vi(f.naJia)} (phục tại hào ${f.feiShenPosition})${f.availabilityReason ? ` — ${viLiuyao(f.availabilityReason)}` : ''}`).join(', ')}
               </div>
             )}
             {out.globalShenSha.length > 0 && (
               <div className="row dim">Thần sát: {out.globalShenSha.map(vi).join(', ')}</div>
             )}
             {out.guaCi && <pre className="ly-guaci">{vi(out.guaCi)}{out.changedGuaCi ? '\nBiến: ' + vi(out.changedGuaCi) : ''}</pre>}
-            {out.warnings?.map((w, i) => <div key={i} className="row dim">⚠ {vi(w)}</div>)}
+            {out.warnings?.map((w, i) => <div key={i} className="row dim">⚠ {viLiuyao(w)}</div>)}
+            {out.timeRecommendations && out.timeRecommendations.length > 0 && (
+              <div className="ly-ungky">
+                <h4>Ứng kỳ</h4>
+                {out.timeRecommendations.map((t, i) => (
+                  <div key={i} className="row dim">{viLiuyao(t.description)}</div>
+                ))}
+              </div>
+            )}
           </div>
         </>
       )}

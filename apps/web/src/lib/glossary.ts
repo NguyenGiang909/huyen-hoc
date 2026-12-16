@@ -1,3 +1,5 @@
+import { HANVIET_CHARS } from './hanviet-chars';
+
 /**
  * Glossary việt hóa — thay thuật ngữ Hán trong output các engine taibu-core
  * (lục nhâm, kỳ môn) bằng âm Hán-Việt / thuật ngữ Việt tương đương.
@@ -157,6 +159,10 @@ const TERMS: [string, string][] = [
   ['原神', 'Nguyên Thần'], ['忌神', 'Kỵ Thần'], ['仇神', 'Cừu Thần'],
   ['暗动', 'Ám Động'], ['暗動', 'Ám Động'], ['日辰', 'Nhật Thần'],
   ['六神', 'Lục Thần'], ['卦身', 'Quái Thân'],
+  // từ ghép cổ văn chứa chữ trùng địa chi — phải đặt trước đơn âm chi
+  ['君子', 'quân tử'], ['女子', 'nữ tử'], ['男子', 'nam tử'], ['小子', 'tiểu tử'],
+  ['夫子', 'phu tử'], ['弟子', 'đệ tử'], ['童子', 'đồng tử'], ['赤子', 'xích tử'],
+  ['巳时', 'giờ Tỵ'], ['午时', 'giờ Ngọ'], ['子孫', 'Tử Tôn'],
   // mai hoa — thể dụng
   ['体卦', 'Thể Quái'], ['體卦', 'Thể Quái'], ['用卦', 'Dụng Quái'], ['互卦', 'Hỗ Quái'],
   ['变卦', 'Biến Quái'], ['變卦', 'Biến Quái'], ['本卦', 'Bản Quái'], ['错卦', 'Tóa Quái'],
@@ -204,6 +210,18 @@ export function vi(text: string | undefined | null): string {
   if (!text) return '';
   return text
     .replace(RE, (m) => ` ${MAP.get(m) ?? m} `)
+    // tầng cuối: chữ Hán lẻ chưa nằm trong glossary → phiên âm Hán-Việt
+    // từng chữ (đúng chuẩn đọc văn cổ điển của người Việt), chữ lạ quá
+    // thì giữ nguyên thay vì nuốt mất.
+    .replace(/[一-鿿]/g, (ch) => ` ${HANVIET_CHARS[ch] ?? ch} `)
+    // dấu câu CJK → kiểu Việt
+    .replace(/，/g, ',').replace(/。/g, '.').replace(/：/g, ':')
+    .replace(/；/g, ';').replace(/、/g, ',').replace(/（/g, '(').replace(/）/g, ')')
+    .replace(/「/g, '“').replace(/」/g, '”').replace(/！/g, '!').replace(/？/g, '?')
+    // khoảng trắng thừa quanh dấu câu: bỏ trắng trước dấu đóng/kết cụm,
+    // sau dấu mở; gom lại một trắng cuối cùng
+    .replace(/\s+([,.;:?!）)\]”'])/g, '$1')
+    .replace(/([(（\[“])\s+/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }

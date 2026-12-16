@@ -295,7 +295,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
             <div><span className="dim">Cung Mệnh:</span> {chart.earthlyBranchOfSoulPalace} · <span className="dim">Cung Thân:</span> {chart.earthlyBranchOfBodyPalace}</div>
             <div><span className="dim">{chart.sign} · {chart.zodiac}</span></div>
             {luu?.yearly && (
-              <div className="th-namhan"><span className="dim">Năm hạn:</span> <b>{luu.year}</b> — {luu.yearly.stem} {luu.yearly.branch}</div>
+              <div className="th-namhan"><span className="dim">Năm hạn:</span> <b>{luu.year}</b> — {luu.yearly.stem} {luu.yearly.branch}{luu.tieuhan ? ` (${luu.tieuhan.age} tuổi)` : ''}</div>
             )}
           </div>
         </div>

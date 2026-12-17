@@ -78,9 +78,6 @@ export default function App() {
           </div>
         ))}
       </main>
-      <footer className="app-footer dim">
-        Engine: iztro (MIT) + taibu-core (MIT) · Hệ phái: @huyen-hoc/school-profiles · Mọi tính toán client-side
-      </footer>
     </div>
   );
 }

@@ -36,7 +36,6 @@ pre { white-space: pre-wrap; }
 .tabs button:hover { color: var(--text); }
 .tabs button.active { color: var(--accent); border-color: var(--accent); background: rgba(201, 168, 106, 0.08); }
 main { padding: 16px 20px; max-width: 1600px; margin: 0 auto; }
-.app-footer { padding: 12px 20px; border-top: 1px solid var(--border); font-size: 12px; }
 
 /* ── forms ── */
 .controls-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }

@@ -36,7 +36,7 @@ export function HexFigure({
 }) {
   const rows = [6, 5, 4, 3, 2, 1];
   return (
-    <div className="lyf-figwrap">
+    <div className={`lyf-figwrap${(roles?.upper || roles?.lower) ? ' has-roles' : ''}`}>
       {(roles?.upper || roles?.lower) && (
         <div className="lyf-roles">
           <div className="lyf-rolecell">{roles?.upper && <span className="lyf-role" data-role={roles.upper}>{roles.upper}</span>}</div>

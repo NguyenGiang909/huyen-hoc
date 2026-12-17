@@ -565,6 +565,13 @@ details.lp-section { padding: 8px 12px; }
   line-height: 1.45;
 }
 .mh-tuong-table tbody tr:last-child td { border-bottom: 0; }
+.mh-xiang-title { margin: 10px 0 4px; font-size: 12px; font-weight: 700; }
+.mh-xiang-note { font-size: 11.5px; line-height: 1.45; margin-bottom: 6px; }
+.mh-xiang-table { margin-bottom: 4px; }
+.mh-xiang-name { min-width: 138px; white-space: nowrap; }
+.mh-xiang-name small { display: block; color: var(--text-dim); font-size: 10.5px; margin-top: 1px; }
+.mh-xiang-image { min-width: 230px; }
+.mh-xiang-practice { min-width: 250px; color: var(--text-dim); }
 .mh-tuong-layer { min-width: 128px; }
 .mh-tuong-layer b, .mh-tuong-layer span, .mh-tuong-layer small,
 .mh-tuong-tri b, .mh-tuong-tri small { display: block; }
@@ -731,7 +738,10 @@ details.lp-section { padding: 8px 12px; }
   text-align: center;
 }
 .lyf-figwrap { position: relative; display: inline-flex; align-items: stretch; }
-.lyf-roles { display: flex; flex-direction: column; margin-right: 8px; }
+/* cột nhãn rộng cố định + đệm bù bên phải đúng bằng cột nhãn:
+   thanh quẻ giữ trục giữa cột — tên quẻ/quẻ đề thẳng hàng như quẻ biến */
+.lyf-figwrap.has-roles { padding-right: 54px; }
+.lyf-roles { display: flex; flex-direction: column; width: 46px; margin-right: 8px; }
 .lyf-rolecell { flex: 1; display: flex; align-items: center; justify-content: center; }
 .lyf-role {
   padding: 1px 5px;

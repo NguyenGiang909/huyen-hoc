@@ -21,6 +21,7 @@ import { LuongPhaiPanel } from './LuongPhaiPanel';
 import { SihuaLookup } from './SihuaLookup';
 import { TamHopChart } from './TamHopChart';
 import { computeLuongPhai, computeViChart, computeLuuForYear, computeNguyetHan, relocateHoaLinh, applyZhongzhou, type BirthInput, type CalSystem } from '../lib/ziwei';
+import { useChartTitle } from '../lib/chart-title';
 
 /** Props ngày sinh + hệ phái chia sẻ giữa Tử Vi và Khâm Thiên — nâng lên App
  *  để chuyển tab không mất dữ liệu đã nhập. */
@@ -39,7 +40,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
   const [showPanel, setShowPanel] = useState(true);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
-  const [chartTitle, setChartTitle] = usePersistedState<string>('ziwei-chart-title', '');
+  const [chartTitle, setChartTitle] = useChartTitle();
 
   /** Xuất lá số thành ảnh PNG — capture đúng node .tamhop-chart (nó là container
    *  của cqi units nên clone trong foreignObject vẫn giữ nguyên tỷ lệ chữ/layout) */

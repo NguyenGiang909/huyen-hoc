@@ -1,7 +1,8 @@
-/** Khung quẻ nạp giáp đầy đủ kiểu "Kinh Dịch Hội" (lapquekinhdich.com):
- *  header thời gian/can chi/tiết khí/thần sát — hàng figure Bản/Hỗ/Biến có
- *  dấu ×/○ hào động — hai bảng hào song song — bảng phụ vượng suy/thần sát.
+/** Khung quẻ nạp giáp đầy đủ theo mẫu "Trang Dịch Quái":
+ *  header thời gian/can chi/tiết khí — hai figure Bản/Biến — hai bảng hào
+ *  song song — bảng phụ vượng suy/quái thân/Lộc Mã Quý Đào.
  *  Dùng chung cho tab Lục Hào và Mai Hoa. */
+import type { ReactNode } from 'react';
 import { Lunar } from 'lunar-typescript';
 import { solar2vnLunar, parseYmd } from '@school/index.ts';
 import { vi, hexName } from '../lib/glossary';
@@ -9,8 +10,8 @@ import { viLiuyao } from '../lib/liuyao-vi';
 import type { LiuyaoOutput } from 'taibu-core/liuyao';
 import { getHexagramContext } from 'taibu-core/liuyao';
 import {
-  WX_VI, LIU_SHEN_VI, BRANCH_EL, SHENG, KE, LOC_OF, QUI_OF, MA_DAO,
-  PALACE_ORDER_VI, GUA_DE, LIU_CHONG, LIU_HE, JIEQI_VI, linesOf, nuclearCodeOf,
+  LIU_SHEN_VI, BRANCH_EL, SHENG, KE, LOC_OF, QUI_OF, MA_DAO,
+  PALACE_ORDER_VI, GUA_DE, LIU_CHONG, LIU_HE, JIEQI_VI, linesOf, nuclearCodeOf, pureHexCodeOfGong,
 } from '../lib/liuyao-shared';
 import type { CalSystem } from '../lib/ziwei';
 
@@ -23,30 +24,28 @@ export function YaoBar({ yang, mv, big }: { yang: boolean; mv?: boolean; big?: b
   );
 }
 
-/** Figure quẻ lớn kiểu Kinh Dịch Hội: 6 hào trên xuống, tách nhóm quái trên/dưới,
- *  hào động tô đỏ kèm dấu × (bản quẻ) hoặc ○ (biến quái) bên trái. */
+/** Figure quẻ lớn: 6 hào xếp trên xuống dưới, hào động tô đỏ. */
 export function HexFigure({
-  code, moving, mark, big,
+  code, moving, big, roles,
 }: {
   code: string;
-  moving?: Set<number>;      // vị trí hào động (1-6)
-  mark?: 'x' | 'o';          // bản quẻ ×, biến quẻ ○
+  moving?: Set<number>;
   big?: boolean;
+  /** Mai Hoa: quái trên/dưới của bản quẻ là Thể hay Dụng */
+  roles?: { upper?: 'Thể' | 'Dụng'; lower?: 'Thể' | 'Dụng' };
 }) {
   const rows = [6, 5, 4, 3, 2, 1];
   return (
-    <div className={`lyf-fig${big ? ' big' : ''}`}>
-      {rows.map((pos) => {
-        const isMv = moving?.has(pos) ?? false;
-        return (
-          <div key={pos} className={`lyf-row${pos === 3 ? ' lyf-gap' : ''}`}>
-            <span className={`lyf-mark${isMv && mark ? ' on' : ''}`}>
-              {isMv && mark ? (mark === 'x' ? '×' : '○') : ''}
-            </span>
-            <YaoBar big={big} yang={code[pos - 1] === '1'} mv={isMv} />
+    <div className="lyf-figwrap">
+      {roles?.upper && <span className="lyf-role upper" data-role={roles.upper}>{roles.upper}</span>}
+      {roles?.lower && <span className="lyf-role lower" data-role={roles.lower}>{roles.lower}</span>}
+      <div className={`lyf-fig${big ? ' big' : ''}`}>
+        {rows.map((pos) => (
+          <div key={pos} className="lyf-row">
+            <YaoBar big={big} yang={code[pos - 1] === '1'} mv={moving?.has(pos) ?? false} />
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
@@ -61,12 +60,16 @@ export interface LiuyaoFrameProps {
   /** nhãn phương pháp — vd "Lục hào — gieo đồng xu" · "Mai Hoa (seri tiền): 14376, 124" */
   methodVi: string;
   /** dòng phụ thêm trong header (vd suy diễn số của mai hoa) */
-  headerExtra?: React.ReactNode;
-  /** hiện phần phân tích dụng thần cuối khung — mặc định true */
+  headerExtra?: ReactNode;
+  /** hiện phần phân tích dụng thần sau khung — mặc định true */
   showYongShen?: boolean;
+  /** Mai Hoa cần đủ Bản–Hỗ–Biến; Lục Hào theo mẫu chỉ Bản–Biến */
+  showNuclear?: boolean;
+  /** Mai Hoa: nhãn Thể/Dụng của quái trên và quái dưới trong bản quẻ */
+  trigramRoles?: { upper?: 'Thể' | 'Dụng'; lower?: 'Thể' | 'Dụng' };
 }
 
-export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, headerExtra, showYongShen = true }: LiuyaoFrameProps) {
+export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, headerExtra, showYongShen = true, showNuclear = false, trigramRoles }: LiuyaoFrameProps) {
   // code quẻ gốc từ 6 hào (hào 1→6, dưới→trên)
   const code = out.fullYaos.slice().sort((a, b) => a.position - b.position).map((y) => (y.type === 1 ? '1' : '0')).join('');
   const changedCode = out.fullYaos.some((y) => y.changedYao)
@@ -79,9 +82,11 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
   const mainLines = linesOf(code, palEl, changing);
   const bienCode = changedCode || code;
   const bienLines = linesOf(bienCode, palEl, changing);
+  const nucCode = nuclearCodeOf(code);
   const mainCtx = getHexagramContext(code);
   const bienCtx = getHexagramContext(bienCode);
-  const nucCode = nuclearCodeOf(code);
+  const purePalaceCode = pureHexCodeOfGong(out.hexagramGong);
+  const purePalaceLines = purePalaceCode ? linesOf(purePalaceCode, palEl, new Set()) : [];
   const hasMoving = changing.size > 0;
 
   const monthEl = BRANCH_EL[out.ganZhiTime.month.zhi];
@@ -104,12 +109,10 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
   const { y, m, d } = parseYmd(date);
   const lun = Lunar.fromDate(new Date(y, m - 1, d));
   const amText = cal === 'vn'
-    ? (() => { const v = solar2vnLunar(d, m, y, 7); return `ngày ${v.day}/${v.month}${v.isLeap ? ' nhuận' : ''} âm VN`; })()
-    : `ngày ${Math.abs(lun.getDay())}/${Math.abs(lun.getMonth())} âm TQ`;
+    ? (() => { const v = solar2vnLunar(d, m, y, 7); return `ngày ${v.day}/${v.month}/${v.year}${v.isLeap ? ' nhuận' : ''} âm lịch`; })()
+    : `ngày ${Math.abs(lun.getDay())}/${Math.abs(lun.getMonth())}/${lun.getYear()} âm lịch`;
   const jieqi = JIEQI_VI[lun.getPrevJieQi()?.getName() ?? ''] ?? lun.getPrevJieQi()?.getName();
   const gzt = out.ganZhiTime;
-  const md = MA_DAO[gzt.day.zhi];
-  const quiPair = (QUI_OF[gzt.day.gan] ?? '').split('').filter(Boolean);
 
   const hoOf = (c: string, gong: string, ctx: ReturnType<typeof getHexagramContext>) =>
     `HỌ ${vi(gong).toUpperCase()} (${LIU_CHONG.has(c) ? 'LỤC XUNG'
@@ -121,163 +124,161 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
     ctx?.palace?.order === 0 ? `BÁT THUẦN ${vi(gong).toUpperCase()}` : hexName(c, zhName).toUpperCase();
 
   return (
-    <div className="lyf-frame">
-      <div className="lyf-corner tl" /><div className="lyf-corner tr" />
-      <div className="lyf-corner bl" /><div className="lyf-corner br" />
+    <>
+      <div className="lyf-frame">
+        <div className="lyf-title">TRANG DỊCH QUÁI</div>
 
-      {/* ── header thông tin ── */}
-      <div className="ly-head lyf-head">
-        <div><b>Thời gian lập quẻ:</b> {String(hour).padStart(2, '0')}:{String(minute).padStart(2, '0')} — {date.split('-').reverse().join('/')}
-          <span className="dim"> (giờ {vi(gzt.hour.zhi)}, {amText})</span></div>
-        <div><b>Can Chi:</b> Giờ {vi(gzt.hour.gan)} {vi(gzt.hour.zhi)}, ngày {vi(gzt.day.gan)} {vi(gzt.day.zhi)},
-          tháng {vi(gzt.month.gan)} {vi(gzt.month.zhi)}, năm {vi(gzt.year.gan)} {vi(gzt.year.zhi)}</div>
-        <div className="lyf-hrow">
-          <span><b>Tiết khí:</b> {jieqi ?? '—'}</span>
-          <span><b>Nhật thần:</b> {vi(gzt.day.gan)} {vi(gzt.day.zhi)} · {vi(BRANCH_EL[gzt.day.zhi] ?? '')}</span>
-          <span><b>Nguyệt thần:</b> {vi(gzt.month.gan)} {vi(gzt.month.zhi)} · {vi(BRANCH_EL[gzt.month.zhi] ?? '')}</span>
-          <span><b>Tuần không:</b> {vi(out.kongWang.kongDizhi.join(' – '))}</span>
-        </div>
-        <div className="lyf-hrow">
-          <span><b>Phương pháp:</b> {methodVi}</span>
-          {question ? <span><b>Việc cần xem:</b> {question}</span> : null}
-        </div>
-        <div className="lyf-hrow dim">
-          {out.guaShen ? <span>Quái thân: {vi(out.guaShen.branch)}{out.guaShen.absent ? ' (vắng)' : ''}</span> : null}
-          <span>Lộc Tồn: {vi(LOC_OF[gzt.day.gan] ?? '')}</span>
-          <span>Dịch Mã: {vi(md?.ma ?? '')}</span>
-          <span>Quý Nhân: {quiPair.map(vi).join(', ')}</span>
-          <span>Đào Hoa: {vi(md?.dao ?? '')}</span>
-        </div>
-        {headerExtra}
-      </div>
-
-      {/* ── hàng figure Bản / Hỗ / Biến ── */}
-      <div className="lyf-hexrow">
-        <div className="lyf-hexcol">
-          <div className="lyf-hexname">{nameOf(code, out.hexagramName, out.hexagramGong, mainCtx)}</div>
-          <HexFigure big code={code} moving={changing} mark="x" />
-          <div className="ly-ho dim">{hoOf(code, out.hexagramGong, mainCtx)}</div>
-        </div>
-        <div className="lyf-hexcol mid">
-          <div className="lyf-hexname">{hexName(nucCode, out.nuclearHexagram?.name ?? '').toUpperCase()}</div>
-          <HexFigure big code={nucCode} />
-          <div className="ly-ho dim">HỖ QUÁI</div>
-        </div>
-        <div className="lyf-hexcol">
-          <div className="lyf-hexname">
-            {hasMoving ? nameOf(bienCode, out.changedHexagramName ?? out.hexagramName, out.changedHexagramGong ?? out.hexagramGong, bienCtx) : '—'}
+        {/* ── header thông tin ── */}
+        <div className="ly-head lyf-head">
+          <div className="lyf-hline"><b>Thời gian lập quẻ:</b> {String(hour).padStart(2, '0')}:{String(minute).padStart(2, '0')} — {date.split('-').reverse().join('/')}
+            <span className="dim"> (giờ {vi(gzt.hour.zhi)}, {amText})</span></div>
+          <div className="lyf-hline"><b>Can Chi:</b><span className="lyf-cc">Giờ {vi(gzt.hour.gan)} {vi(gzt.hour.zhi)}, ngày {vi(gzt.day.gan)} {vi(gzt.day.zhi)},
+            tháng {vi(gzt.month.gan)} {vi(gzt.month.zhi)}, năm {vi(gzt.year.gan)} {vi(gzt.year.zhi)}</span></div>
+          <div className="lyf-hrow lyf-hrow3">
+            <span><b>Tiết khí:</b> <b className="lyf-red">{jieqi ?? '—'}</b></span>
+            <span><b>Nhật thần:</b> <b>{vi(gzt.day.zhi)}-{vi(BRANCH_EL[gzt.day.zhi] ?? '')}</b></span>
+            <span><b>Nguyệt lệnh:</b> <b>{vi(gzt.month.zhi)}-{vi(BRANCH_EL[gzt.month.zhi] ?? '')}</b></span>
           </div>
-          {hasMoving
-            ? <HexFigure big code={bienCode} moving={changing} mark="o" />
-            : <div className="lyf-static dim">quẻ tĩnh<br />không biến</div>}
-          <div className="ly-ho dim">{hasMoving ? hoOf(bienCode, out.changedHexagramGong ?? out.hexagramGong, bienCtx) : ''}</div>
-        </div>
-      </div>
-
-      {/* ── hai bảng song song ── */}
-      <div className="ly-two">
-        {/* ── Bản quái ── */}
-        <div className="ly-panel">
-          {GUA_DE[code] && <div className="ly-de">{GUA_DE[code].toUpperCase()}</div>}
-          <table className="ly-table">
-            <thead>
-              <tr><th>Hào</th><th>T/Ứ</th><th>Lục thân</th><th>Can chi</th><th>Phục thần</th><th>TK</th></tr>
-            </thead>
-            <tbody>
-              {topDown.map((y) => {
-                const fu = out.fuShen?.find((f) => f.feiShenPosition === y.position);
-                const line = mainLines.find((l) => l.pos === y.position);
-                return (
-                  <tr key={y.position} className={y.isChanging ? 'ly-moving' : ''}>
-                    <td><YaoBar yang={y.type === 1} mv={y.isChanging} /></td>
-                    <td>
-                      {y.isShiYao && <span className="ly-tag ly-shi">Thế</span>}
-                      {y.isYingYao && <span className="ly-tag ly-ying">Ứng</span>}
-                    </td>
-                    <td className={y.isChanging ? 'ly-mv-t' : ''}>{vi(y.liuQin)}</td>
-                    <td className={`ly-najia wx-c-${WX_VI[line?.el ?? ''] ?? 'tho'} ${y.isChanging ? 'ly-mv-t' : ''}`}>
-                      {vi(line?.stem ?? '')} {vi(y.naJia)}-{vi(y.wuXing)}
-                    </td>
-                    <td className="dim">{fu ? `${vi(fu.liuQin)} ${vi(fu.naJia)}-${vi(fu.wuXing)}` : ''}</td>
-                    <td className="ly-kong">{y.kongWangState && y.kongWangState !== 'not_kong' ? 'K' : ''}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <table className="ly-sub">
-            <thead>
-              <tr><th>Hào</th><th>V-S</th><th>Thần sát</th><th>Q.T</th><th>Lộc</th><th>Mã</th><th>Quý</th><th>Đào</th></tr>
-            </thead>
-            <tbody>
-              {mainLines.slice().reverse().map((l) => {
-                const mk = marksOf(l.branch);
-                const vs = vsOf(l.el);
-                const yao = out.fullYaos.find((yy) => yy.position === l.pos);
-                return (
-                  <tr key={l.pos} className={l.changing ? 'ly-moving ly-mv-t' : ''}>
-                    <td>{vi(l.stem)} {vi(l.branch)}</td>
-                    <td className={vs === 'Hưu' || vs === 'Tử' ? 'ly-vs-weak' : vs === 'Tù' ? 'ly-vs-tu' : ''}>{vs}</td>
-                    <td className="dim lyf-ss">{yao?.shenSha?.length ? yao.shenSha.map((s) => vi(s)).join(', ') : '-'}</td>
-                    <td>{out.guaShen && !out.guaShen.absent && l.branch === out.guaShen.branch ? 'QT' : '-'}</td>
-                    <td>{mk.loc ? 'L' : '-'}</td>
-                    <td>{mk.ma ? 'M' : '-'}</td>
-                    <td>{mk.qui ? 'Q' : '-'}</td>
-                    <td>{mk.dao ? 'Đ' : '-'}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="lyf-hline"><b>Phương pháp lập quẻ:</b> <b className="lyf-method">{methodVi}</b></div>
+          {question ? <div className="lyf-hline lyf-question"><b>Việc cần xem:</b> {question}</div> : null}
+          {headerExtra}
         </div>
 
-        {/* ── Biến quái ── */}
-        <div className="ly-panel">
-          {hasMoving && GUA_DE[bienCode] && <div className="ly-de">{GUA_DE[bienCode].toUpperCase()}</div>}
-          <table className="ly-table">
-            <thead>
-              <tr><th>Lục thân</th><th>Can chi</th><th>TK</th><th>Lục thú</th><th>Hào</th></tr>
-            </thead>
-            <tbody>
-              {bienLines.slice().reverse().map((l) => {
-                const y = topDown.find((x) => x.position === l.pos);
-                const moving = l.changing;
-                const kong = out.kongWang.kongDizhi.includes(l.branch as never);
-                return (
-                  <tr key={l.pos}>
-                    <td className={moving ? 'ly-mv-t' : ''}>{vi(l.lq)}</td>
-                    <td className={`ly-najia wx-c-${WX_VI[l.el] ?? 'tho'} ${moving ? 'ly-mv-t' : ''}`}>
-                      {vi(l.branch)}-{vi(l.el)}
-                    </td>
-                    <td className="ly-kong">{kong ? 'K' : ''}</td>
-                    <td className="ly-god dim">{y ? (LIU_SHEN_VI[y.liuShen] ?? vi(y.liuShen)) : ''}</td>
-                    <td><YaoBar yang={l.yang} /></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <table className="ly-sub">
-            <thead>
-              <tr><th>Hào</th><th>V-S</th><th>Lộc</th><th>Mã</th><th>Quý</th><th>Đào</th></tr>
-            </thead>
-            <tbody>
-              {bienLines.slice().reverse().map((l) => {
-                const mk = marksOf(l.branch);
-                const vs = vsOf(l.el);
-                return (
-                  <tr key={l.pos} className={l.changing ? 'ly-moving ly-mv-t' : ''}>
-                    <td>{vi(l.stem)} {vi(l.branch)}</td>
-                    <td className={vs === 'Hưu' || vs === 'Tử' ? 'ly-vs-weak' : vs === 'Tù' ? 'ly-vs-tu' : ''}>{vs}</td>
-                    <td>{mk.loc ? 'L' : '-'}</td>
-                    <td>{mk.ma ? 'M' : '-'}</td>
-                    <td>{mk.qui ? 'Q' : '-'}</td>
-                    <td>{mk.dao ? 'Đ' : '-'}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        {/* ── hàng figure Bản / Biến ── */}
+        <div className={`lyf-hexrow${showNuclear ? ' three' : ''}`}>
+          <div className="lyf-hexcol">
+            <div className="lyf-hexname">{nameOf(code, out.hexagramName, out.hexagramGong, mainCtx)}</div>
+            <HexFigure big code={code} moving={changing} roles={trigramRoles} />
+            <div className="ly-ho dim">{hoOf(code, out.hexagramGong, mainCtx)}</div>
+          </div>
+          {showNuclear && (
+            <div className="lyf-hexcol">
+              <div className="lyf-hexname">{hexName(nucCode, out.nuclearHexagram?.name ?? '').toUpperCase()}</div>
+              <HexFigure big code={nucCode} />
+              <div className="ly-ho dim">HỖ QUÁI</div>
+            </div>
+          )}
+          <div className="lyf-hexcol">
+            <div className="lyf-hexname">
+              {nameOf(bienCode, out.changedHexagramName ?? out.hexagramName, out.changedHexagramGong ?? out.hexagramGong, bienCtx)}
+            </div>
+            <HexFigure big code={bienCode} />
+            <div className="ly-ho dim">{hoOf(bienCode, out.changedHexagramGong ?? out.hexagramGong, bienCtx)}{hasMoving ? '' : ' · QUẺ TĨNH'}</div>
+          </div>
+        </div>
+
+        {/* ── bảng hào chính: bản quái trái, biến quái phải ── */}
+        <div className="lyf-grid2">
+          <div className="lyf-half">
+            {GUA_DE[code] && <div className="ly-de">{GUA_DE[code].toUpperCase()}</div>}
+            <table className="lyf-table lyf-main-left">
+              <thead>
+                <tr><th>Hào</th><th>T/Ứ</th><th>Lục Thân</th><th>Can Chi</th><th>Phục thần</th><th>TK</th></tr>
+              </thead>
+              <tbody>
+                {topDown.map((y) => {
+                  const fu = out.fuShen?.find((f) => f.feiShenPosition === y.position);
+                  const fuStem = fu ? purePalaceLines.find((l) => l.branch === fu.naJia)?.stem : undefined;
+                  const fuText = fu
+                    ? `${vi(fu.liuQin)} ${fuStem ? `${vi(fuStem)} ` : ''}${vi(fu.naJia)}-${vi(fu.wuXing)}`
+                    : '';
+                  return (
+                    <tr key={y.position} className={y.isChanging ? 'ly-moving' : ''}>
+                      <td className="lyf-yao"><YaoBar yang={y.type === 1} mv={y.isChanging} /></td>
+                      <td className="lyf-shiying">
+                        {y.isShiYao && <span className="ly-tag ly-shi">Thế</span>}
+                        {y.isYingYao && <span className="ly-tag ly-ying">Ứng</span>}
+                      </td>
+                      <td>{vi(y.liuQin)}</td>
+                      <td className="ly-najia">
+                        {vi(y.naJia)}-{vi(y.wuXing)}
+                      </td>
+                      <td className="dim lyf-fu">{fuText}</td>
+                      <td className="ly-kong">{y.kongWangState && y.kongWangState !== 'not_kong' ? 'K' : ''}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="lyf-half">
+            {GUA_DE[bienCode] && <div className="ly-de">{GUA_DE[bienCode].toUpperCase()}</div>}
+            <table className="lyf-table lyf-main-right">
+              <thead>
+                <tr><th>Lục Thân</th><th>Can Chi</th><th>TK</th><th>Lục Thú</th><th>Hào</th></tr>
+              </thead>
+              <tbody>
+                {bienLines.slice().reverse().map((l) => {
+                  const y = topDown.find((x) => x.position === l.pos);
+                  const moving = l.changing;
+                  const kong = out.kongWang.kongDizhi.includes(l.branch as never);
+                  return (
+                    <tr key={l.pos} className={moving ? 'ly-moving' : ''}>
+                      <td>{vi(l.lq)}</td>
+                      <td className="ly-najia">
+                        {vi(l.branch)}-{vi(l.el)}
+                      </td>
+                      <td className="ly-kong">{kong ? 'K' : ''}</td>
+                      <td className="ly-god">{y ? (LIU_SHEN_VI[y.liuShen] ?? vi(y.liuShen)) : ''}</td>
+                      <td className="lyf-yao right"><YaoBar yang={l.yang} /></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* ── bảng phụ vượng suy / quái thân / lộc mã quý đào ── */}
+        <div className="lyf-grid2 lyf-subgrid">
+          <div className="lyf-half">
+            <table className="lyf-table lyf-subtable">
+              <thead>
+                <tr><th>Hào</th><th>V-S</th><th>Quái thân</th><th>Lộc</th><th>Mã</th><th>Quý</th><th>Đào</th></tr>
+              </thead>
+              <tbody>
+                {mainLines.slice().reverse().map((l) => {
+                  const mk = marksOf(l.branch);
+                  const vs = vsOf(l.el);
+                  return (
+                    <tr key={l.pos} className={l.changing ? 'ly-moving' : ''}>
+                      <td className="lyf-branch">{vi(l.stem)} {vi(l.branch)}</td>
+                      <td className={vs === 'Hưu' || vs === 'Tử' ? 'ly-vs-weak' : vs === 'Tù' ? 'ly-vs-tu' : ''}>{vs}</td>
+                      <td>{out.guaShen && !out.guaShen.absent && l.branch === out.guaShen.branch ? 'QT' : '-'}</td>
+                      <td>{mk.loc ? 'L' : '-'}</td>
+                      <td>{mk.ma ? 'M' : '-'}</td>
+                      <td>{mk.qui ? 'Q' : '-'}</td>
+                      <td>{mk.dao ? 'Đ' : '-'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="lyf-half">
+            <table className="lyf-table lyf-subtable">
+              <thead>
+                <tr><th>Hào</th><th>V-S</th><th>Lộc</th><th>Mã</th><th>Quý</th><th>Đào</th></tr>
+              </thead>
+              <tbody>
+                {bienLines.slice().reverse().map((l) => {
+                  const mk = marksOf(l.branch);
+                  const vs = vsOf(l.el);
+                  return (
+                    <tr key={l.pos} className={l.changing ? 'ly-moving' : ''}>
+                      <td className="lyf-branch">{vi(l.stem)} {vi(l.branch)}</td>
+                      <td className={vs === 'Hưu' || vs === 'Tử' ? 'ly-vs-weak' : vs === 'Tù' ? 'ly-vs-tu' : ''}>{vs}</td>
+                      <td>{mk.loc ? 'L' : '-'}</td>
+                      <td>{mk.ma ? 'M' : '-'}</td>
+                      <td>{mk.qui ? 'Q' : '-'}</td>
+                      <td>{mk.dao ? 'Đ' : '-'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -317,6 +318,6 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
           )}
         </div>
       )}
-    </div>
+    </>
   );
 }

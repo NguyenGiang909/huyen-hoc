@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ZiweiTab } from './components/ZiweiTab';
 import { BaziTab } from './components/BaziTab';
 import { KhamThienTab } from './components/KhamThienTab';
@@ -30,8 +30,10 @@ export default function App() {
   const calOnly = { cal, setCal };
 
   // mọi tab render một lần và giữ nguyên mount — tab ẩn bằng display:none,
-  // để state trong từng tab (checkbox, năm xem, giờ quẻ…) không bị reset
-  const panes: [string, ReactNode][] = [
+  // để state trong từng tab (checkbox, năm xem, giờ quẻ…) không bị reset.
+  // useMemo giữ nguyên React element giữa các lần đổi tab: nếu không, mỗi cú
+  // bấm tab làm cả 8 bộ môn render lại (kể cả tab ẩn), rất nặng ở Tử Vi/Lục Hào.
+  const panes: [string, ReactNode][] = useMemo(() => [
     ['ziwei', <ZiweiTab {...shared} />],
     ['khamthien', <KhamThienTab {...shared} />],
     ['bazi', <BaziTab {...shared} />],
@@ -40,7 +42,7 @@ export default function App() {
     ['qimen', <QimenTab {...calOnly} />],
     ['liuyao', <LiuyaoTab {...calOnly} />],
     ['meihua', <MeihuaTab {...calOnly} />],
-  ];
+  ], [birth, profileId, cal, zzSihua]);
   const TABS: [string, string][] = [
     ['ziwei', 'Tử Vi Đẩu Số'],
     ['khamthien', 'Khâm Thiên'],

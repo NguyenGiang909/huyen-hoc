@@ -35,7 +35,7 @@ type Arrow = { from: number; to: number; mutagen: MutagenKind; starVi: string; s
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function TuhoaChart({ chart, kt }: { chart: ViChartLike; kt: KhamThienAnalysis }) {
+export function TuhoaChart({ chart, kt, title }: { chart: ViChartLike; kt: KhamThienAnalysis; title?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const [geo, setGeo] = useState<{ w: number; h: number; center: Rect; cells: Record<number, Rect> } | null>(null);
@@ -250,6 +250,7 @@ export function TuhoaChart({ chart, kt }: { chart: ViChartLike; kt: KhamThienAna
           {Object.keys(GRID_POS).map(renderCell)}
           <div className="thc-center" style={{ gridRow: '2 / 4', gridColumn: '2 / 4' }}>
             <div className="thc-center-inner">
+              <div className="thc-title">{(title ?? '').trim() || 'LÁ SỐ TỬ VI'}</div>
               <div><b>{chart.fiveElementsClass}</b></div>
               <div className="dim">{chart.lunarDate}</div>
               <div className="thc-center-ln">

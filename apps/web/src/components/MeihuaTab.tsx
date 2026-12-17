@@ -8,6 +8,7 @@ import type { CalSystem } from '../lib/ziwei';
 import { vi } from '../lib/glossary';
 import { viMeihua } from '../lib/meihua-vi';
 import { LiuyaoFrame } from './LiuyaoFrame';
+import { MeihuaTuongTable } from './MeihuaTuongTable';
 
 const WX_VI: Record<string, string> = { 金: 'kim', 木: 'moc', 水: 'thuy', 火: 'hoa', 土: 'tho' };
 const REL_VI: Record<string, string> = {
@@ -209,6 +210,10 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
           question={question}
           methodVi={methodVi}
           showYongShen={false}
+          showNuclear
+          trigramRoles={out.movingLine <= 3
+            ? { upper: 'Thể' as const, lower: 'Dụng' as const }
+            : { upper: 'Dụng' as const, lower: 'Thể' as const }}
           headerExtra={
             castDerivation(out, method, nums, vnNumbers)
               ? <div className="dim lyf-derive">{castDerivation(out, method, nums, vnNumbers)}</div>
@@ -216,6 +221,8 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
           }
         />
       )}
+
+      {out && <MeihuaTuongTable out={out} />}
 
       {out && (
         <div className="lp-section">

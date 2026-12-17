@@ -6,6 +6,7 @@ import { BirthForm, CalPicker } from './BirthForm';
 import { computeKhamThienFull } from '../lib/ziwei';
 import { vi } from '../lib/glossary';
 import { TuhoaChart } from './TuhoaChart';
+import { useChartTitle } from '../lib/chart-title';
 import type { SharedBirthProps } from './ZiweiTab';
 
 const MUT_CLASS: Record<MutagenKind, string> = { lu: 'hua-lu', quan: 'hua-quan', ke: 'hua-ke', ji: 'hua-ji' };
@@ -18,6 +19,7 @@ function MutTag({ m }: { m: MutagenKind }) {
 export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua }: SharedBirthProps) {
   const chartRef = useRef<HTMLDivElement>(null);
   const [savingImg, setSavingImg] = useState(false);
+  const [chartTitle, setChartTitle] = useChartTitle();
 
   const saveChartImage = async () => {
     const node = chartRef.current;
@@ -76,6 +78,15 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
             <option value="zz">Trung Châu</option>
           </select>
         </label>
+        <label className="chart-title-inp">
+          Tiêu đề lá số
+          <input
+            type="text"
+            value={chartTitle}
+            placeholder="LÁ SỐ TỬ VI"
+            onChange={(e) => setChartTitle(e.target.value)}
+          />
+        </label>
       </div>
 
       {!kt || !ln ? (
@@ -96,7 +107,7 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
             </button>
           </div>
           <div className="thc-wrap" ref={chartRef}>
-            <TuhoaChart chart={viChart} kt={kt} />
+            <TuhoaChart chart={viChart} kt={kt} title={chartTitle} />
           </div>
         </>
       )}

@@ -58,6 +58,7 @@
 [data-theme='light'] .th-changsheng { color: #9a7418; }
 [data-theme='light'] .th-center { background: #f3eedd; color: #2c2620; }
 [data-theme='light'] .th-center-title { color: #8a6420; }
+[data-theme='light'] .thc-title { color: #8a6420; }
 [data-theme='light'] .th-center-rows .dim, [data-theme='light'] .th-pillar .dim { color: #7d7462; }
 [data-theme='light'] .th-pillar b { color: #9a7418; }
 [data-theme='light'] .th-cuc { color: #2e7d32; }
@@ -117,6 +118,20 @@
 [data-theme='light'] .mut-tag.hua-quan { background: #f5d0c8; color: #8a3020; }
 [data-theme='light'] .mut-tag.hua-ke { background: #cdebdc; color: #1c6a3a; }
 [data-theme='light'] .mut-tag.hua-ji { background: #cfe0f5; color: #1c4a8a; }
+
+/* trang dịch quái trên nền sáng — gần mẫu in truyền thống */
+[data-theme='light'] .lyf-frame {
+  --lyf-line: #9b968c;
+  --lyf-purple: #a000b8;
+  --lyf-blue: #2456a8;
+  --lyf-red: #e52222;
+  background: #fffdf8;
+}
+[data-theme='light'] .lyf-frame .ly-bar i { background: var(--lyf-blue); }
+[data-theme='light'] .lyf-frame .ly-bar.mv i { background: var(--lyf-red); }
+[data-theme='light'] .lyf-question { color: #8f35aa; }
+[data-theme='light'] .lyf-frame .ly-de { color: var(--text); }
+[data-theme='light'] .lyf-frame .lyf-head { background: transparent; }
 
 /* lục hào / misc */
 [data-theme='light'] .ly-title { color: #7a3fa8; }

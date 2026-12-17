@@ -611,3 +611,49 @@ details.lp-section { padding: 8px 12px; }
 .ly-dong-pos { font-size: 10.5px; color: var(--dim, #9a92b8); font-family: system-ui, sans-serif; white-space: nowrap; }
 .ly-dong-line.on .ly-dong-pos { color: #e53935; font-weight: 700; }
 .ly-bien-result { font-size: 13px; font-family: system-ui, sans-serif; }
+
+/* ── Khung quẻ Kinh Dịch Hội (LiuyaoFrame) ─────────────────── */
+.lyf-frame {
+  position: relative;
+  border: 2px solid var(--gold, #d7a24a);
+  outline: 1px solid var(--gold, #d7a24a);
+  outline-offset: 3px;
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  margin: 12px 4px 18px;
+  background: var(--panel, transparent);
+}
+/* góc trang trí — hình thoi xoay ở 4 góc khung */
+.lyf-corner { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.lyf-corner::before, .lyf-corner::after {
+  content: ''; position: absolute; inset: 0;
+  border: 1.5px solid var(--gold, #d7a24a); transform: rotate(45deg);
+}
+.lyf-corner::after { inset: 3.5px; background: var(--gold, #d7a24a); opacity: .55; }
+.lyf-corner.tl { top: -8px; left: -8px; }
+.lyf-corner.tr { top: -8px; right: -8px; }
+.lyf-corner.bl { bottom: -8px; left: -8px; }
+.lyf-corner.br { bottom: -8px; right: -8px; }
+
+.lyf-head { border-bottom: 1.5px solid var(--gold, #d7a24a); padding-bottom: 8px; margin-bottom: 4px; }
+.lyf-hrow { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.lyf-derive { font-size: 12px; margin-top: 2px; }
+
+/* hàng figure Bản / Hỗ / Biến */
+.lyf-hexrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 10px 0 2px; text-align: center; }
+.lyf-hexcol { min-width: 0; }
+.lyf-hexname { color: #e53935; font-weight: 800; letter-spacing: 1px; font-size: 15px; margin-bottom: 6px; min-height: 20px; }
+.lyf-static { color: var(--dim); font-size: 12px; padding: 30px 0; }
+
+/* figure 6 hào: tách nhóm quái trên/dưới, dấu ×/○ bên trái hào động */
+.lyf-fig { display: inline-flex; flex-direction: column; gap: 7px; margin: 4px 0; }
+.lyf-row { display: flex; align-items: center; gap: 8px; }
+.lyf-row.lyf-gap { margin-top: 9px; }  /* khoảng tách giữa quái trên và quái dưới (hào 4 = đầu quái trên khi xếp trên xuống) — thực tế áp trước hào 4 tức ranh giới */
+.lyf-mark { width: 18px; font-size: 15px; font-weight: 800; color: #e53935; text-align: center; }
+.lyf-ss { font-size: 11px; max-width: 110px; }
+
+/* banner quẻ đề giữa hai bảng — tô điểm giống mẫu xanh lá */
+.ly-de { font-size: 14px; padding: 3px 0 1px; color: #2e9e5b; }
+@media print {
+  .lyf-frame { break-inside: avoid; }
+}

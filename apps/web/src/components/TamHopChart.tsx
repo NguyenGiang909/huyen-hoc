@@ -76,7 +76,7 @@ function MutBadge({ mutagen }: { mutagen?: string }) {
   return <span className={`th-mut k-${kind ?? 'lu'}`}>{MUT_LETTER[mutagen] ?? mutagen}</span>;
 }
 
-export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { chart: ViChartLike; luu?: LuuForYear | null; nguyetHan?: NguyetHan | null; showTuongTinh?: boolean }) {
+export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false, title }: { chart: ViChartLike; luu?: LuuForYear | null; nguyetHan?: NguyetHan | null; showTuongTinh?: boolean; title?: string }) {
   const byBranch = new Map(chart.palaces.map((p) => [p.earthlyBranch, p]));
 
   // tuần không theo trụ năm + triệt không theo can năm
@@ -272,7 +272,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false }: { 
           </span>
         ))}
         <div className="th-center" style={{ gridRow: '2 / 4', gridColumn: '2 / 4' }}>
-          <div className="th-center-title">LÁ SỐ TỬ VI</div>
+          <div className="th-center-title">{(title ?? "").trim() || "LÁ SỐ TỬ VI"}</div>
           <div className="th-center-rows">
             <div><span className="dim">Dương lịch:</span> {chart.solarDate}</div>
             <div><span className="dim">{chart.lunarDate}</span></div>

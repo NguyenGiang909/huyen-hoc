@@ -39,6 +39,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
   const [showPanel, setShowPanel] = useState(true);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
+  const [chartTitle, setChartTitle] = usePersistedState<string>('ziwei-chart-title', '');
 
   /** Xuất lá số thành ảnh PNG — capture đúng node .tamhop-chart (nó là container
    *  của cqi units nên clone trong foreignObject vẫn giữ nguyên tỷ lệ chữ/layout) */
@@ -218,6 +219,15 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
         <span className="wx-legend">
           <i className="wx-dot wx-moc" />Mộc <i className="wx-dot wx-hoa" />Hỏa <i className="wx-dot wx-tho" />Thổ <i className="wx-dot wx-kim" />Kim <i className="wx-dot wx-thuy" />Thủy
         </span>
+        <label className="chart-title-inp">
+          Tiêu đề lá số
+          <input
+            type="text"
+            value={chartTitle}
+            placeholder="LÁ SỐ TỬ VI"
+            onChange={(e) => setChartTitle(e.target.value)}
+          />
+        </label>
         {viChart && (
           <button type="button" className="btn-export-png" onClick={exportPng} disabled={exporting}>
             {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
@@ -233,7 +243,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
 
       <div className="ziwei-layout">
         <div className="iztrolabe-wrap tamhop-wrap" ref={chartWrapRef}>
-          {viChart && <TamHopChart chart={viChart} luu={luu} nguyetHan={nguyetHan} showTuongTinh={profile.id === 'trung-chau'} />}
+          {viChart && <TamHopChart chart={viChart} luu={luu} nguyetHan={nguyetHan} showTuongTinh={profile.id === 'trung-chau'} title={chartTitle} />}
         </div>
         {showPanel && analysis && (
           <div className="lp-wrap">

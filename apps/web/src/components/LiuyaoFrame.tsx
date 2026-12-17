@@ -37,8 +37,12 @@ export function HexFigure({
   const rows = [6, 5, 4, 3, 2, 1];
   return (
     <div className="lyf-figwrap">
-      {roles?.upper && <span className="lyf-role upper" data-role={roles.upper}>{roles.upper}</span>}
-      {roles?.lower && <span className="lyf-role lower" data-role={roles.lower}>{roles.lower}</span>}
+      {(roles?.upper || roles?.lower) && (
+        <div className="lyf-roles">
+          <div className="lyf-rolecell">{roles?.upper && <span className="lyf-role" data-role={roles.upper}>{roles.upper}</span>}</div>
+          <div className="lyf-rolecell">{roles?.lower && <span className="lyf-role" data-role={roles.lower}>{roles.lower}</span>}</div>
+        </div>
+      )}
       <div className={`lyf-fig${big ? ' big' : ''}`}>
         {rows.map((pos) => (
           <div key={pos} className="lyf-row">
@@ -125,7 +129,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
 
   return (
     <>
-      <div className="lyf-frame">
+      <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`}>
         <div className="lyf-title">TRANG DỊCH QUÁI</div>
 
         {/* ── header thông tin ── */}
@@ -170,7 +174,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
         {/* ── bảng hào chính: bản quái trái, biến quái phải ── */}
         <div className="lyf-grid2">
           <div className="lyf-half">
-            {GUA_DE[code] && <div className="ly-de">{GUA_DE[code].toUpperCase()}</div>}
+            {GUA_DE[code] && <div className="ly-de"><span>{GUA_DE[code].toUpperCase()}</span></div>}
             <table className="lyf-table lyf-main-left">
               <thead>
                 <tr><th>Hào</th><th>T/Ứ</th><th>Lục Thân</th><th>Can Chi</th><th>Phục thần</th><th>TK</th></tr>
@@ -203,7 +207,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
           </div>
 
           <div className="lyf-half">
-            {GUA_DE[bienCode] && <div className="ly-de">{GUA_DE[bienCode].toUpperCase()}</div>}
+            {GUA_DE[bienCode] && <div className="ly-de"><span>{GUA_DE[bienCode].toUpperCase()}</span></div>}
             <table className="lyf-table lyf-main-right">
               <thead>
                 <tr><th>Lục Thân</th><th>Can Chi</th><th>TK</th><th>Lục Thú</th><th>Hào</th></tr>

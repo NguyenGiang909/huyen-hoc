@@ -580,7 +580,7 @@ details.lp-section { padding: 8px 12px; }
 .mh-tuong-cell { min-width: 265px; }
 .mh-tuong-core { font-size: 12.5px; }
 .mh-tuong-cell details { margin-top: 4px; font-size: 11.5px; }
-.mh-tuong-cell summary { display: inline-block; font-size: 11px; font-weight: 600; }
+.mh-tuong-cell summary { font-size: 11px; font-weight: 600; }
 .mh-tuong-detail {
   display: grid;
   gap: 3px;
@@ -730,11 +730,10 @@ details.lp-section { padding: 8px 12px; }
   letter-spacing: .7px;
   text-align: center;
 }
-.lyf-figwrap { position: relative; display: inline-flex; }
+.lyf-figwrap { position: relative; display: inline-flex; align-items: stretch; }
+.lyf-roles { display: flex; flex-direction: column; margin-right: 8px; }
+.lyf-rolecell { flex: 1; display: flex; align-items: center; justify-content: center; }
 .lyf-role {
-  position: absolute;
-  right: calc(100% + 8px);
-  z-index: 1;
   padding: 1px 5px;
   border: 1px solid currentColor;
   border-radius: 4px;
@@ -743,8 +742,6 @@ details.lp-section { padding: 8px 12px; }
   font-weight: 800;
   background: var(--bg-panel, transparent);
 }
-.lyf-role.upper { top: 24%; transform: translateY(-50%); }
-.lyf-role.lower { top: 76%; transform: translateY(-50%); }
 .lyf-role[data-role='Thể'] { color: #b06a00; }
 .lyf-role[data-role='Dụng'] { color: #2869b8; }
 .lyf-fig { display: inline-flex; flex-direction: column; gap: 7px; align-items: center; margin: 1px 0 5px; }
@@ -770,6 +767,9 @@ details.lp-section { padding: 8px 12px; }
 }
 .lyf-half { min-width: 0; }
 .lyf-half + .lyf-half { border-left: 1px solid var(--lyf-line); }
+.lyf-frame .ly-de span { position: relative; display: inline-block; }
+.lyf-nuc .lyf-half:first-child .ly-de span { left: -16.6667%; }
+.lyf-nuc .lyf-half:last-child .ly-de span { left: 16.6667%; }
 .lyf-frame .ly-de {
   margin: 0;
   padding: 7px 6px 6px;

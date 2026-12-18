@@ -1,9 +1,13 @@
 import type { MeihuaOutput } from 'taibu-core/meihua';
-import { vi } from '../lib/glossary';
+import { getHexagramContext } from 'taibu-core/liuyao';
+import { hexName, vi } from '../lib/glossary';
 import { BRANCH_EL, KE, SHENG, WX_VI } from '../lib/liuyao-shared';
 import { TRIGRAM_TUONG, TRIGRAM_TUONG_ORDER, type TrigramTuong } from '../lib/meihua-tuong';
+import { HEXAGRAM_XIANG_VI } from '../lib/meihua-xiang';
+import { TRIGRAM_ZHAN_LEI, ZHAN_CATEGORY_LABELS, ZHAN_CATEGORY_ORDER } from '../lib/meihua-zhanlei';
 
 type Trigram = MeihuaOutput['bodyTrigram'];
+type Hexagram = MeihuaOutput['mainHexagram'];
 type SeasonState = MeihuaOutput['seasonalState']['body'];
 
 const SEASON_VI: Record<string, string> = { 旺: 'Vượng', 相: 'Tướng', 休: 'Hưu', 囚: 'Tù', 死: 'Tử' };
@@ -53,6 +57,46 @@ function TuongDetail({ sym }: { sym: TrigramTuong }) {
       <div><b>Thời tiết/mùa:</b> {sym.nature}; {sym.season}</div>
       <div><b>Phương/màu/vị/số:</b> {sym.direction}; {sym.color}; vị {sym.taste}; số {sym.numbers}</div>
     </div>
+  );
+}
+
+function ZhanLeiCell({ hex }: { hex: Hexagram }) {
+  const ctx = getHexagramContext(hex.code);
+  const palace = ctx?.palace?.name;
+  const palaceElement = ctx?.palace?.element ?? '';
+  const zhan = palace ? TRIGRAM_ZHAN_LEI[palace] : undefined;
+  if (!palace || !zhan) return <>—</>;
+  return (
+    <div className="mh-zhan-cell">
+      <div className="mh-zhan-palace">
+        <b>Họ {vi(palace)}</b>
+        <span className={palaceElement ? wxCls(palaceElement) : ''}>{vi(palaceElement)}</span>
+      </div>
+      <div className="mh-zhan-food"><b>Ăn uống:</b> {zhan.food}</div>
+      <details>
+        <summary>tra 13 loại chiêm</summary>
+        <div className="mh-zhan-detail">
+          {ZHAN_CATEGORY_ORDER.map((key) => (
+            <div key={key}><b>{ZHAN_CATEGORY_LABELS[key]}:</b> {zhan[key]}</div>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+}
+
+function TrigramZhanDetail({ name }: { name: string }) {
+  const zhan = TRIGRAM_ZHAN_LEI[name];
+  if (!zhan) return null;
+  return (
+    <details className="mh-zhan-tri">
+      <summary>13 loại chiêm theo quái</summary>
+      <div className="mh-zhan-detail">
+        {ZHAN_CATEGORY_ORDER.map((key) => (
+          <div key={key}><b>{ZHAN_CATEGORY_LABELS[key]}:</b> {zhan[key]}</div>
+        ))}
+      </div>
+    </details>
   );
 }
 
@@ -117,14 +161,59 @@ export function MeihuaTuongTable({ out }: { out: MeihuaOutput }) {
     });
   }
 
+  const wholeRows: { key: string; stage: string; sub: string; hex: Hexagram }[] = [
+    { key: 'main', stage: 'Bản quẻ', sub: 'hiện tại', hex: out.mainHexagram },
+  ];
+  if (out.nuclearHexagram) {
+    wholeRows.push({ key: 'nuclear', stage: 'Hỗ quẻ', sub: 'diễn biến · chỉ tham khảo', hex: out.nuclearHexagram });
+  }
+  if (out.changedHexagram) {
+    wholeRows.push({ key: 'changed', stage: 'Biến quẻ', sub: 'kết cục', hex: out.changedHexagram });
+  }
+
   return (
     <div className="lp-section mh-tuong-section">
-      <h3>Bảng tra tượng pháp — Thể · Dụng · Hỗ · Biến</h3>
+      <h3>Bảng tra tượng pháp — toàn quẻ · Thể · Dụng · Hỗ · Biến</h3>
       <div className="dim mh-tuong-note">
         Hỗ thượng là hào 3–4–5, hỗ hạ là hào 2–3–4. Hỗ cùng phía Thể là Thể hỗ, gần Thể nhất;
-        hỗ còn lại là Dụng hỗ. Quẻ hỗ chủ yếu lấy bát quái để xét tượng và sinh khắc, không lấy tên trùng quái làm lời đoán chính.
+        hỗ còn lại là Dụng hỗ. Riêng thuần Càn/Khôn theo lệ “Càn Khôn vô hỗ, hỗ kỳ biến quái” — lấy các hào giữa của biến quẻ làm hỗ.
+        Quẻ hỗ chủ yếu lấy bát quái để xét tượng và sinh khắc, không lấy tên trùng quái làm lời đoán chính.
       </div>
 
+      <h4 className="dim mh-xiang-title">Tượng toàn quẻ — Đại Tượng</h4>
+      <div className="dim mh-xiang-note">
+        Đại Tượng nêu hình thế của cả quẻ rồi rút ra cách ứng dụng/tu dưỡng; phần của hỗ quẻ chỉ xem như tham khảo phụ.
+        Cột loại chiêm tra theo họ cung như bảng kinh điển (ví dụ Hỏa Địa Tấn thuộc họ Càn); khi luận Thể–Dụng chặt theo Mai Hoa, ưu tiên tra “13 loại chiêm theo quái” ở bảng bát quái bên dưới.
+      </div>
+      <div className="mh-table-scroll">
+        <table className="mh-tuong-table mh-xiang-table">
+          <thead>
+            <tr><th>Tầng</th><th>Quẻ · họ cung</th><th>Tượng toàn quẻ</th><th>Ứng dụng</th></tr>
+          </thead>
+          <tbody>
+            {wholeRows.map((row) => {
+              const xiang = HEXAGRAM_XIANG_VI[row.hex.name];
+              return (
+                <tr key={row.key}>
+                  <td className="mh-tuong-layer">
+                    <b>{row.stage}</b>
+                    <span>{row.sub}</span>
+                  </td>
+                  <td className="mh-xiang-name">
+                    <b>{hexName(row.hex.code, row.hex.name)}</b>
+                    <small title={row.hex.xiangCi}>{row.hex.name}</small>
+                    <ZhanLeiCell hex={row.hex} />
+                  </td>
+                  <td className="mh-xiang-image">{xiang?.image ?? '—'}</td>
+                  <td className="mh-xiang-practice">{xiang?.practice ?? '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <h4 className="dim mh-xiang-title">Tượng bát quái theo Thể · Dụng · Hỗ · Biến</h4>
       <div className="mh-table-scroll">
         <table className="mh-tuong-table">
           <thead>
@@ -159,6 +248,7 @@ export function MeihuaTuongTable({ out }: { out: MeihuaOutput }) {
                         <TuongDetail sym={sym} />
                       </details>
                     )}
+                    <TrigramZhanDetail name={tri.name} />
                   </td>
                 </tr>
               );
@@ -172,6 +262,7 @@ export function MeihuaTuongTable({ out }: { out: MeihuaOutput }) {
         <div className="dim mh-tuong-note">
           Tượng là từ điển để chọn theo câu hỏi, không phải lời đoán cứng. Khi dùng, ưu tiên người/thân thể/con vật
           theo Thuyết Quái, sau đó đến màu/vị/số theo ngũ hành và các tượng mở rộng của Mai Hoa.
+          Cột số ghi “tiên thiên · Hà Đồ”.
         </div>
         <div className="mh-table-scroll">
           <table className="mh-tuong-table mh-all-table">

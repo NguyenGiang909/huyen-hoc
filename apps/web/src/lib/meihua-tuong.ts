@@ -102,7 +102,7 @@ export const TRIGRAM_TUONG: Record<string, TrigramTuong> = {
     food: 'Thịt lợn, rượu, đồ biển, món có nước',
     color: 'Đen',
     taste: 'Mặn',
-    numbers: '6 · 1',
+    numbers: '6 · 1, 6',
     core: 'nước, hiểm, lo âu, trung nam, tai, máu, dòng chảy, kẻ trộm',
   },
   离: {

@@ -567,11 +567,33 @@ details.lp-section { padding: 8px 12px; }
 .mh-tuong-table tbody tr:last-child td { border-bottom: 0; }
 .mh-xiang-title { margin: 10px 0 4px; font-size: 12px; font-weight: 700; }
 .mh-xiang-note { font-size: 11.5px; line-height: 1.45; margin-bottom: 6px; }
-.mh-xiang-table { margin-bottom: 4px; }
-.mh-xiang-name { min-width: 138px; white-space: nowrap; }
+.mh-xiang-table { min-width: 800px; margin-bottom: 4px; }
+.mh-xiang-name { min-width: 220px; }
 .mh-xiang-name small { display: block; color: var(--text-dim); font-size: 10.5px; margin-top: 1px; }
-.mh-xiang-image { min-width: 230px; }
-.mh-xiang-practice { min-width: 250px; color: var(--text-dim); }
+.mh-xiang-image { min-width: 190px; }
+.mh-xiang-practice { min-width: 200px; color: var(--text-dim); }
+.mh-zhan-cell { margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(128,128,160,.22); }
+.mh-zhan-palace { display: flex; align-items: baseline; gap: 6px; margin-bottom: 3px; white-space: nowrap; }
+.mh-zhan-palace span { font-size: 11px; font-weight: 650; }
+.mh-zhan-food { font-size: 11.5px; line-height: 1.42; }
+.mh-zhan-cell details { margin-top: 4px; font-size: 11.5px; }
+.mh-zhan-cell summary { font-size: 11px; font-weight: 600; }
+.mh-zhan-tri { margin-top: 3px; font-size: 11.5px; }
+.mh-zhan-tri summary { font-size: 11px; font-weight: 600; }
+.mh-zhan-detail {
+  display: grid;
+  gap: 3px;
+  max-height: 220px;
+  overflow: auto;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--border);
+  background: rgba(128,128,160,.06);
+  border-radius: 0 5px 5px 0;
+  color: var(--text-dim);
+  line-height: 1.42;
+}
+.mh-zhan-detail b { color: var(--text); font-weight: 600; }
 .mh-tuong-layer { min-width: 128px; }
 .mh-tuong-layer b, .mh-tuong-layer span, .mh-tuong-layer small,
 .mh-tuong-tri b, .mh-tuong-tri small { display: block; }

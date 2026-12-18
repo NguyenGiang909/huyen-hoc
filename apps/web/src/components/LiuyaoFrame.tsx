@@ -129,7 +129,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
 
   return (
     <>
-      <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`}>
+      <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`} data-png-export={`trang-dich-quai-${date}`}>
         <div className="lyf-title">TRANG DỊCH QUÁI</div>
 
         {/* ── header thông tin ── */}

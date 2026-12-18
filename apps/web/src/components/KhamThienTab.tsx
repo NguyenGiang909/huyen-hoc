@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { toBlob } from 'html-to-image';
+import { nodeToPngBlob, saveBlobAs } from '../lib/export-png';
 import { ANSAO_PROFILES, BRANCH_VI, KY_SITUATION_VI, MUTAGEN_VI } from '@school/index.ts';
 import type { KhamThienAnalysis, MutagenKind } from '@school/index.ts';
 import { BirthForm, CalPicker } from './BirthForm';
@@ -26,15 +26,8 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
     if (!node || savingImg) return;
     setSavingImg(true);
     try {
-      const isLight = document.documentElement.dataset.theme === 'light';
-      const blob = await toBlob(node, { backgroundColor: isLight ? '#f4f0e4' : '#171a26', pixelRatio: 2 });
-      if (!blob) throw new Error('blob null');
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = `kham-thien-tu-hoa-${birth.dateStr || 'la-so'}.png`;
-      a.href = url;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      const blob = await nodeToPngBlob(node);
+      await saveBlobAs(blob, `kham-thien-tu-hoa-${birth.dateStr || 'la-so'}.png`);
     } catch (e) {
       console.error('Xuất ảnh lỗi', e);
     } finally {
@@ -106,7 +99,7 @@ export function KhamThienTab({ birth, setBirth, profileId, setProfileId, cal, se
               {savingImg ? 'Đang xuất…' : 'Lưu ảnh PNG'}
             </button>
           </div>
-          <div className="thc-wrap" ref={chartRef}>
+          <div className="thc-wrap" ref={chartRef} data-png-export={`kham-thien-tu-hoa-${birth.dateStr || 'la-so'}`}>
             <TuhoaChart chart={viChart} kt={kt} title={chartTitle} />
           </div>
         </>

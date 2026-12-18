@@ -8,6 +8,7 @@ import { QimenTab } from './components/QimenTab';
 import { LiuyaoTab } from './components/LiuyaoTab';
 import { MeihuaTab } from './components/MeihuaTab';
 import type { BirthInput, CalSystem } from './lib/ziwei';
+import { PngContextMenu } from './components/PngContextMenu';
 
 export default function App() {
   const [tab, setTab] = useState<string>('ziwei');
@@ -80,6 +81,7 @@ export default function App() {
           </div>
         ))}
       </main>
+      <PngContextMenu />
     </div>
   );
 }

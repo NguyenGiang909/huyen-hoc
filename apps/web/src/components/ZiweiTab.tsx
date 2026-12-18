@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { toPng } from 'html-to-image';
+import { nodeToPngBlob, saveBlobAs } from '../lib/export-png';
 
 /** useState có nhớ localStorage — toggle xem vận không mất sau mỗi lần reload */
 function usePersistedState<T>(key: string, init: T): [T, (v: T) => void] {
@@ -49,17 +49,9 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
     if (!root || exporting) return;
     setExporting(true);
     try {
-      const bg = getComputedStyle(document.body).backgroundColor || '#14121a';
-      const dataUrl = await toPng(root, {
-        pixelRatio: 2,
-        backgroundColor: bg,
-        cacheBust: true,
-      });
-      const a = document.createElement('a');
+      const blob = await nodeToPngBlob(root);
       const d = birth?.dateStr || 'la-so';
-      a.download = `la-so-tu-vi-${d}${lnOn ? `-han-${luuYear}` : ''}.png`;
-      a.href = dataUrl;
-      a.click();
+      await saveBlobAs(blob, `la-so-tu-vi-${d}${lnOn ? `-han-${luuYear}` : ''}.png`);
     } catch (err) {
       console.error('export png failed', err);
       alert('Không xuất được ảnh — xem console để biết lỗi.');
@@ -243,7 +235,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
       )}
 
       <div className="ziwei-layout">
-        <div className="iztrolabe-wrap tamhop-wrap" ref={chartWrapRef}>
+        <div className="iztrolabe-wrap tamhop-wrap" ref={chartWrapRef} data-png-export={`la-so-tu-vi-${birth?.dateStr || 'la-so'}`} data-png-capture=".tamhop-chart">
           {viChart && <TamHopChart chart={viChart} luu={luu} nguyetHan={nguyetHan} showTuongTinh={profile.id === 'trung-chau'} title={chartTitle} />}
         </div>
         {showPanel && analysis && (

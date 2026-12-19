@@ -81,6 +81,46 @@ export interface LiuyaoFrameProps {
   trigramRoles?: { upper?: 'Thể' | 'Dụng'; lower?: 'Thể' | 'Dụng' };
 }
 
+/** Panel phân tích dụng thần — render riêng được để đặt cột phải trong layout tách. */
+export function YongShenPanel({ out }: { out: LiuyaoOutput }) {
+  return (
+    <div className="lp-section">
+          <h3>Dụng thần</h3>
+          {out.yongShen.map((g) => (
+            <div key={g.targetLiuQin} className="row ly-ys">
+              <div>
+                <b>{vi(g.targetLiuQin)}</b>
+                {g.selected
+                  ? <>: {vi(g.selected.liuQin)} {vi(g.selected.naJia ?? '')} {vi(g.selected.element)}
+                      {g.selected.position ? ` — hào ${g.selected.position}` : ''} · {vi(g.selected.strengthLabel)}
+                      {g.selected.isShiYao ? ' (Thế)' : ''}{g.selected.isYingYao ? ' (Ứng)' : ''}</>
+                  : <span className="dim">: ẩn phục / vắng</span>}
+              </div>
+              {g.selectionNote && <div className="dim ly-ys-note">{viLiuyao(g.selectionNote)}</div>}
+            </div>
+          ))}
+          {out.fuShen && out.fuShen.length > 0 && (
+            <div className="row dim">
+              Phục thần: {out.fuShen.map((f) => `${vi(f.liuQin)} ${vi(f.naJia)} (phục tại hào ${f.feiShenPosition})${f.availabilityReason ? ` — ${viLiuyao(f.availabilityReason)}` : ''}`).join(', ')}
+            </div>
+          )}
+          {out.globalShenSha.length > 0 && (
+            <div className="row dim">Thần sát: {out.globalShenSha.map(vi).join(', ')}</div>
+          )}
+          {out.guaCi && <pre className="ly-guaci">{vi(out.guaCi)}{out.changedGuaCi ? '\nBiến: ' + vi(out.changedGuaCi) : ''}</pre>}
+          {out.warnings?.map((w, i) => <div key={i} className="row dim">⚠ {viLiuyao(w)}</div>)}
+          {out.timeRecommendations && out.timeRecommendations.length > 0 && (
+            <div className="ly-ungky">
+              <h4>Ứng kỳ</h4>
+              {out.timeRecommendations.map((t, i) => (
+                <div key={i} className="row dim">{viLiuyao(t.description)}</div>
+              ))}
+            </div>
+          )}
+        </div>
+  );
+}
+
 export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, headerExtra, showYongShen = true, showNuclear = false, trigramRoles }: LiuyaoFrameProps) {
   const chartLogo = useChartLogo()[0];
   const brandWeb = useBrandWeb()[0];
@@ -302,42 +342,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
         </div>
       </div>
 
-      {showYongShen && (
-        <div className="lp-section">
-          <h3>Dụng thần</h3>
-          {out.yongShen.map((g) => (
-            <div key={g.targetLiuQin} className="row ly-ys">
-              <div>
-                <b>{vi(g.targetLiuQin)}</b>
-                {g.selected
-                  ? <>: {vi(g.selected.liuQin)} {vi(g.selected.naJia ?? '')} {vi(g.selected.element)}
-                      {g.selected.position ? ` — hào ${g.selected.position}` : ''} · {vi(g.selected.strengthLabel)}
-                      {g.selected.isShiYao ? ' (Thế)' : ''}{g.selected.isYingYao ? ' (Ứng)' : ''}</>
-                  : <span className="dim">: ẩn phục / vắng</span>}
-              </div>
-              {g.selectionNote && <div className="dim ly-ys-note">{viLiuyao(g.selectionNote)}</div>}
-            </div>
-          ))}
-          {out.fuShen && out.fuShen.length > 0 && (
-            <div className="row dim">
-              Phục thần: {out.fuShen.map((f) => `${vi(f.liuQin)} ${vi(f.naJia)} (phục tại hào ${f.feiShenPosition})${f.availabilityReason ? ` — ${viLiuyao(f.availabilityReason)}` : ''}`).join(', ')}
-            </div>
-          )}
-          {out.globalShenSha.length > 0 && (
-            <div className="row dim">Thần sát: {out.globalShenSha.map(vi).join(', ')}</div>
-          )}
-          {out.guaCi && <pre className="ly-guaci">{vi(out.guaCi)}{out.changedGuaCi ? '\nBiến: ' + vi(out.changedGuaCi) : ''}</pre>}
-          {out.warnings?.map((w, i) => <div key={i} className="row dim">⚠ {viLiuyao(w)}</div>)}
-          {out.timeRecommendations && out.timeRecommendations.length > 0 && (
-            <div className="ly-ungky">
-              <h4>Ứng kỳ</h4>
-              {out.timeRecommendations.map((t, i) => (
-                <div key={i} className="row dim">{viLiuyao(t.description)}</div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      {showYongShen && <YongShenPanel out={out} />}
     </>
   );
 }

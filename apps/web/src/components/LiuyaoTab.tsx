@@ -3,7 +3,7 @@ import { calculateLiuyao, type LiuyaoOutput } from 'taibu-core/liuyao';
 import { HEXAGRAMS } from 'taibu-core/data/hexagrams';
 import { CalPicker } from './BirthForm';
 import { vi, hexName } from '../lib/glossary';
-import { LiuyaoFrame, YaoBar } from './LiuyaoFrame';
+import { LiuyaoFrame, YaoBar, YongShenPanel } from './LiuyaoFrame';
 import type { CalSystem } from '../lib/ziwei';
 import { LogoPicker, BrandWebInput } from './LogoPicker';
 
@@ -163,15 +163,23 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
 
       {err && <p className="ly-err">{err}</p>}
       {out && (
-        <LiuyaoFrame
-          out={out}
-          date={date}
-          hour={hour}
-          minute={minute}
-          cal={cal}
-          question={question}
-          methodVi={methodVi}
-        />
+        <div className="ly-split">
+          <div className="ly-split-l">
+            <LiuyaoFrame
+              out={out}
+              date={date}
+              hour={hour}
+              minute={minute}
+              cal={cal}
+              question={question}
+              methodVi={methodVi}
+              showYongShen={false}
+            />
+          </div>
+          <div className="ly-split-r">
+            <YongShenPanel out={out} />
+          </div>
+        </div>
       )}
     </div>
   );

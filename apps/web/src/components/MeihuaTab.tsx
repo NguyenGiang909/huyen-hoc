@@ -203,7 +203,10 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
         <BrandWebInput />
       </div>
 
-      {out && lyOut && (
+      {out && (
+        <div className="ly-split">
+          <div className="ly-split-l">
+      {lyOut && (
         <LiuyaoFrame
           out={lyOut}
           date={date}
@@ -224,10 +227,10 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
           }
         />
       )}
+          </div>
+          <div className="ly-split-r">
+      <MeihuaTuongTable out={out} />
 
-      {out && <MeihuaTuongTable out={out} />}
-
-      {out && (
         <div className="lp-section">
           <h3>
             Thể — Dụng
@@ -306,6 +309,8 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
               <pre className="xl-poem">{out.mainHexagram.guaCi}{'\n'}{out.mainHexagram.xiangCi}</pre>
             </details>
           )}
+        </div>
+          </div>
         </div>
       )}
     </div>

@@ -9,7 +9,7 @@ import { vi } from '../lib/glossary';
 import { viMeihua } from '../lib/meihua-vi';
 import { LiuyaoFrame } from './LiuyaoFrame';
 import { MeihuaTuongTable } from './MeihuaTuongTable';
-import { BrandWebInput } from './LogoPicker';
+import { LogoPicker, BrandWebInput } from './LogoPicker';
 
 const WX_VI: Record<string, string> = { 金: 'kim', 木: 'moc', 水: 'thuy', 火: 'hoa', 土: 'tho' };
 const REL_VI: Record<string, string> = {
@@ -199,6 +199,7 @@ export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
             </label>
           )}
         </div>
+        <LogoPicker />
         <BrandWebInput />
       </div>
 

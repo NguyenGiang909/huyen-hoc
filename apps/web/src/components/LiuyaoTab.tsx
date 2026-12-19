@@ -5,7 +5,7 @@ import { CalPicker } from './BirthForm';
 import { vi, hexName } from '../lib/glossary';
 import { LiuyaoFrame, YaoBar } from './LiuyaoFrame';
 import type { CalSystem } from '../lib/ziwei';
-import { BrandWebInput } from './LogoPicker';
+import { LogoPicker, BrandWebInput } from './LogoPicker';
 
 const YONG_SHEN = ['妻财', '官鬼', '父母', '兄弟', '子孙'] as const;
 
@@ -109,6 +109,7 @@ export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyst
             </span>
           </label>
         </div>
+        <LogoPicker />
         <BrandWebInput />
       </div>
 

@@ -936,7 +936,7 @@ details.lp-section { padding: 8px 12px; }
 .chart-title-inp input:focus { outline: none; border-color: #c9a86a; }
 
 /* logo lá số */
-.th-center-logo { max-height: 44px; max-width: 90px; object-fit: contain; margin: 0 auto 2px; display: block; }
+.th-center-logo { max-height: 45px; max-width: 90px; object-fit: contain; margin: 0 auto 2px; display: block; }
 .bz-logo { height: 68px; max-width: 96px; object-fit: contain; }
 .logo-picker { display: inline-flex; align-items: center; gap: 5px; }
 .logo-picker-thumb { height: 26px; max-width: 60px; object-fit: contain; border: 1px solid var(--border); border-radius: 4px; padding: 1px; cursor: pointer; }

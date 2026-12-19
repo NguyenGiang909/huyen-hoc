@@ -415,8 +415,8 @@ details.lp-section { padding: 8px 12px; }
 /* ── Bát tự ── */
 .bz-sheet { padding: 4px 2px; }
 .bz-birth { display: flex; gap: 18px; align-items: center; padding: 10px 8px 12px; border-bottom: 2px solid var(--accent, #c9a227); margin-bottom: 4px; }
-.bz-brand { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 96px; }
-.bz-brand-name { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--accent, #c9a227); text-align: center; white-space: nowrap; }
+.bz-brand { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 96px; }
+.bz-brand-web { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--accent, #c9a227); text-align: center; white-space: nowrap; min-height: 15px; line-height: 15px; }
 .bz-titleblock { text-align: left; }
 .bz-birth-title { font-weight: 800; font-size: 24px; letter-spacing: 2px; color: var(--accent, #c9a227); line-height: 1.15; }
 .bz-birth-sub { font-size: 11.5px; color: var(--dim, #9aa); letter-spacing: 1px; margin-top: 3px; }
@@ -942,3 +942,6 @@ details.lp-section { padding: 8px 12px; }
 .logo-picker-thumb { height: 26px; max-width: 60px; object-fit: contain; border: 1px solid var(--border); border-radius: 4px; padding: 1px; cursor: pointer; }
 .logo-picker-btn { padding: 5px 10px; border: 1px dashed var(--border); border-radius: 5px; background: transparent; color: var(--fg, #e8e6e3); cursor: pointer; font-size: 12px; }
 .logo-picker-btn:hover { border-color: var(--accent, #c9a227); color: var(--accent, #c9a227); }
+
+.bz-web-inp { width: 150px; padding: 5px 9px; border: 1px solid var(--border); border-radius: 5px; background: transparent; color: var(--fg, #e8e6e3); font-size: 12px; }
+.bz-web-inp:focus { border-color: var(--accent, #c9a227); outline: none; }

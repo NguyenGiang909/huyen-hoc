@@ -82,3 +82,30 @@ export async function fileToLogoDataUrl(file: File): Promise<string> {
   bmp.close();
   return cv.toDataURL('image/png');
 }
+
+// ─── Dòng trang web dưới logo — tùy chọn, để trống vẫn giữ chỗ ──────────
+
+const WEB_KEY = 'hh-brand-web';
+
+function loadWeb(): string {
+  try {
+    const raw = localStorage.getItem(WEB_KEY);
+    return raw != null ? (JSON.parse(raw) as string) : '';
+  } catch { return ''; }
+}
+
+let web = loadWeb();
+
+export function setBrandWeb(v: string) {
+  web = v;
+  try { localStorage.setItem(WEB_KEY, JSON.stringify(v)); } catch { /* ignore */ }
+  subs.forEach((f) => f());
+}
+
+export function useBrandWeb(): [string, (v: string) => void] {
+  const v = useSyncExternalStore(
+    (cb) => { subs.add(cb); return () => { subs.delete(cb); }; },
+    () => web,
+  );
+  return [v, setBrandWeb];
+}

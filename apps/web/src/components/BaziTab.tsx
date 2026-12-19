@@ -8,7 +8,7 @@ import { vi } from '../lib/glossary';
 import { analyzeBaziRelations, type RelationPillar } from '../lib/bazi-relations';
 import { GIO_SINH, type BirthInput, type CalSystem } from '../lib/ziwei';
 import { LogoPicker } from './LogoPicker';
-import { useChartLogo, useChartTitle } from '../lib/chart-title';
+import { useChartLogo, useBrandWeb } from '../lib/chart-title';
 
 // can/chi (ký tự Hán trong output taibu-core) → hành, dùng class .wx-c-* chung
 const CAN_WX: Record<string, string> = {
@@ -55,7 +55,7 @@ interface Props {
 
 export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
   const chartLogo = useChartLogo()[0];
-  const brandName = (useChartTitle()[0] || "").trim();
+  const [brandWeb, setBrandWeb] = useBrandWeb();
   const input = useMemo(() => {
     const [y, m, d] = birth.dateStr.split('-').map(Number);
     if (!y || !m || !d) return null;
@@ -217,6 +217,13 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
         {out && (
           <>
             <LogoPicker />
+            <input
+              className="bz-web-inp"
+              value={brandWeb}
+              onChange={(e) => setBrandWeb(e.target.value)}
+              placeholder="Trang web (dưới logo)…"
+              title="Dòng chữ nhỏ dưới logo — thường là trang web hoặc số điện thoại"
+            />
             <button type="button" className="bz-export" onClick={exportPng} disabled={exporting}>
               {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
             </button>
@@ -230,7 +237,7 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
             <div className="bz-birth">
               <div className="bz-brand">
                 {chartLogo && <img className="bz-logo" src={chartLogo} alt="" />}
-                {brandName && <div className="bz-brand-name">{brandName}</div>}
+                <div className="bz-brand-web">{brandWeb || ' '}</div>
               </div>
               <div className="bz-titleblock">
                 <div className="bz-birth-title">LÁ SỐ BÁT TỰ</div>

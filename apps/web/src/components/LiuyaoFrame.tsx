@@ -134,12 +134,6 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
     <>
       <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`} data-png-export={`trang-dich-quai-${date}`}>
         <div className="lyf-title">TRANG DỊCH QUÁI</div>
-        {(chartLogo || brandWeb) && (
-          <div className="lyf-brand">
-            {chartLogo && <img className="lyf-logo" src={chartLogo} alt="" />}
-            {brandWeb && <div className="lyf-web">{brandWeb}</div>}
-          </div>
-        )}
 
         {/* ── header thông tin ── */}
         <div className="ly-head lyf-head">
@@ -155,6 +149,12 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
           <div className="lyf-hline"><b>Phương pháp lập quẻ:</b> <b className="lyf-method">{methodVi}</b></div>
           {question ? <div className="lyf-hline lyf-question"><b>Việc cần xem:</b> {question}</div> : null}
           {headerExtra}
+          {(chartLogo || brandWeb) && (
+            <div className="lyf-brand">
+              {chartLogo && <img className="lyf-logo" src={chartLogo} alt="" />}
+              {brandWeb && <div className="lyf-web">{brandWeb}</div>}
+            </div>
+          )}
         </div>
 
         {/* ── hàng figure Bản / Biến ── */}

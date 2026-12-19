@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { useChartLogo, fileToLogoDataUrl } from '../lib/chart-title';
 
-/** Nút chọn/xóa logo lá số — logo hiển thị trong lá số và theo luôn vào ảnh PNG xuất ra. */
+/** Nút chọn/xóa logo lá số — logo hiển thị trong lá số và theo luôn vào ảnh PNG xuất ra.
+ *  Mặc định dùng logo của app; upload để thay, × để tắt hẳn. */
 export function LogoPicker() {
   const [logo, setLogo] = useChartLogo();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -26,8 +27,14 @@ export function LogoPicker() {
       />
       {logo ? (
         <>
-          <img className="logo-picker-thumb" src={logo} alt="logo" />
-          <button type="button" className="logo-picker-btn" title="Xóa logo" onClick={() => setLogo('')}>×</button>
+          <img
+            className="logo-picker-thumb"
+            src={logo}
+            alt="logo"
+            title="Bấm để đổi logo khác"
+            onClick={() => fileRef.current?.click()}
+          />
+          <button type="button" className="logo-picker-btn logo-picker-x" title="Tắt logo" onClick={() => setLogo('none')}>×</button>
         </>
       ) : (
         <button type="button" className="logo-picker-btn" title="Chọn ảnh logo chèn vào lá số" onClick={() => fileRef.current?.click()}>

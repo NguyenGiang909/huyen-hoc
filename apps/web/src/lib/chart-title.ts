@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import defaultLogo from '../assets/logo.png?inline';
 
 /** Tiêu đề lá số chia sẻ giữa Tử Vi tam hợp và Khâm Thiên — một ô nhập ở
  *  tab nào cũng cập nhật cả hai lá số, nhớ localStorage qua reload.
@@ -48,12 +49,22 @@ export function setChartLogo(v: string) {
   subs.forEach((f) => f());
 }
 
+/** Logo hiệu dụng: localStorage trống → logo mặc định của app;
+ *  sentinel 'none' → người dùng đã tắt; còn lại → logo custom đã upload. */
 export function useChartLogo(): [string, (v: string) => void] {
   const v = useSyncExternalStore(
     (cb) => { subs.add(cb); return () => { subs.delete(cb); }; },
-    () => logo,
+    () => (logo === 'none' ? '' : logo || defaultLogo),
   );
   return [v, setChartLogo];
+}
+
+/** true nếu đang dùng logo mặc định (chưa upload, chưa tắt) — UI hiển thị hint. */
+export function useIsDefaultLogo(): boolean {
+  return useSyncExternalStore(
+    (cb) => { subs.add(cb); return () => { subs.delete(cb); }; },
+    () => logo === '',
+  );
 }
 
 /** Đọc file ảnh → resize về tối đa 240px cạnh dài (đủ nét cho xuất PNG x2)

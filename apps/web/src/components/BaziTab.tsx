@@ -8,7 +8,7 @@ import { vi } from '../lib/glossary';
 import { analyzeBaziRelations, type RelationPillar } from '../lib/bazi-relations';
 import { GIO_SINH, type BirthInput, type CalSystem } from '../lib/ziwei';
 import { LogoPicker } from './LogoPicker';
-import { useChartLogo } from '../lib/chart-title';
+import { useChartLogo, useChartTitle } from '../lib/chart-title';
 
 // can/chi (ký tự Hán trong output taibu-core) → hành, dùng class .wx-c-* chung
 const CAN_WX: Record<string, string> = {
@@ -55,6 +55,7 @@ interface Props {
 
 export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
   const chartLogo = useChartLogo()[0];
+  const brandName = (useChartTitle()[0] || "").trim();
   const input = useMemo(() => {
     const [y, m, d] = birth.dateStr.split('-').map(Number);
     if (!y || !m || !d) return null;
@@ -227,10 +228,19 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
         <div className="bz-sheet" ref={sheetRef} data-png-export={`la-so-bat-tu-${birth?.dateStr || 'la-so'}`}>
           {birthInfo && (
             <div className="bz-birth">
-              {chartLogo && <img className="bz-logo" src={chartLogo} alt="" />}
-              <span className="bz-birth-title">Lá số Bát Tự</span>
-              <span><b>{birthInfo.gender}</b> · Dương lịch {birthInfo.solarText} · giờ {birthInfo.hourText}</span>
-              <span className="dim">Âm lịch {birthInfo.lunarText}</span>
+              <div className="bz-brand">
+                {chartLogo && <img className="bz-logo" src={chartLogo} alt="" />}
+                {brandName && <div className="bz-brand-name">{brandName}</div>}
+              </div>
+              <div className="bz-titleblock">
+                <div className="bz-birth-title">LÁ SỐ BÁT TỰ</div>
+                <div className="bz-birth-sub">Tứ trụ · Đại vận · Lưu niên</div>
+              </div>
+              <div className="bz-fields">
+                <div className="bz-field"><span>Giới tính</span><b>{birthInfo.gender}</b></div>
+                <div className="bz-field"><span>Dương lịch</span><b>{birthInfo.solarText} — giờ {birthInfo.hourText}</b></div>
+                <div className="bz-field"><span>Âm lịch</span><b>{birthInfo.lunarText}</b></div>
+              </div>
             </div>
           )}
           <div className="bz-info">

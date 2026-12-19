@@ -945,3 +945,10 @@ details.lp-section { padding: 8px 12px; }
 
 .bz-web-inp { width: 150px; padding: 5px 9px; border: 1px solid var(--border); border-radius: 5px; background: transparent; color: var(--fg, #e8e6e3); font-size: 12px; }
 .bz-web-inp:focus { border-color: var(--accent, #c9a227); outline: none; }
+
+/* logo khung trang dịch quái */
+.lyf-titlerow { position: relative; text-align: center; }
+.lyf-brand { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.lyf-logo { height: 36px; width: 36px; object-fit: contain; border-radius: 6px; }
+.lyf-web { font-size: 10px; color: var(--accent, #c9a227); letter-spacing: 1px; text-align: center; max-width: 130px; }
+.th-center-web { font-size: 10px; color: var(--accent, #c9a227); letter-spacing: 1px; text-align: center; min-height: 13px; line-height: 13px; }

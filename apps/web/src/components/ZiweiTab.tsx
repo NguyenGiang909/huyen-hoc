@@ -21,7 +21,7 @@ import { LuongPhaiPanel } from './LuongPhaiPanel';
 import { SihuaLookup } from './SihuaLookup';
 import { TamHopChart } from './TamHopChart';
 import { computeLuongPhai, computeViChart, computeLuuForYear, computeNguyetHan, relocateHoaLinh, applyZhongzhou, type BirthInput, type CalSystem } from '../lib/ziwei';
-import { useChartTitle } from '../lib/chart-title';
+import { useChartTitle , useBrandWeb} from '../lib/chart-title';
 import { LogoPicker } from './LogoPicker';
 
 /** Props ngày sinh + hệ phái chia sẻ giữa Tử Vi và Khâm Thiên — nâng lên App
@@ -38,6 +38,7 @@ export interface SharedBirthProps {
 }
 
 export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua }: SharedBirthProps) {
+  const [brandWeb, setBrandWeb] = useBrandWeb();
   const [showPanel, setShowPanel] = useState(true);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
@@ -223,6 +224,13 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
           />
         </label>
           <LogoPicker />
+          <input
+            className="bz-web-inp"
+            value={brandWeb}
+            onChange={(e) => setBrandWeb(e.target.value)}
+            placeholder="Trang web (dưới logo)…"
+            title="Dòng chữ nhỏ dưới logo — thường là trang web hoặc số điện thoại"
+          />
         {viChart && (
           <button type="button" className="btn-export-png" onClick={exportPng} disabled={exporting}>
             {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}

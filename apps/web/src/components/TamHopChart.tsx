@@ -1,6 +1,6 @@
 import { starWuXingOf, type MutagenKind } from '@school/index.ts';
 import type { ViChartLike, LuuForYear, NguyetHan } from '../lib/ziwei';
-import { useChartLogo } from '../lib/chart-title';
+import { useChartLogo, useBrandWeb } from '../lib/chart-title';
 
 /**
  * Lá số tam hợp truyền thống — layout theo kiểu in Việt Nam:
@@ -79,6 +79,7 @@ function MutBadge({ mutagen }: { mutagen?: string }) {
 
 export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false, title }: { chart: ViChartLike; luu?: LuuForYear | null; nguyetHan?: NguyetHan | null; showTuongTinh?: boolean; title?: string }) {
   const chartLogo = useChartLogo()[0];
+  const brandWeb = useBrandWeb()[0];
   const byBranch = new Map(chart.palaces.map((p) => [p.earthlyBranch, p]));
 
   // tuần không theo trụ năm + triệt không theo can năm
@@ -275,6 +276,7 @@ export function TamHopChart({ chart, luu, nguyetHan, showTuongTinh = false, titl
         ))}
         <div className="th-center" style={{ gridRow: '2 / 4', gridColumn: '2 / 4' }}>
           {chartLogo && <img className="th-center-logo" src={chartLogo} alt="" />}
+          {(chartLogo || brandWeb) && <div className="th-center-web">{brandWeb || ' '}</div>}
           <div className="th-center-title">{(title ?? "").trim() || "LÁ SỐ TỬ VI"}</div>
           <div className="th-center-rows">
             <div><span className="dim">Dương lịch:</span> {chart.solarDate}</div>

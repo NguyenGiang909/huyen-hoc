@@ -14,6 +14,7 @@ import {
   PALACE_ORDER_VI, GUA_DE, LIU_CHONG, LIU_HE, JIEQI_VI, linesOf, nuclearCodeOf, pureHexCodeOfGong,
 } from '../lib/liuyao-shared';
 import type { CalSystem } from '../lib/ziwei';
+import { useChartLogo, useBrandWeb } from '../lib/chart-title';
 
 /** nét hào: liền dương / đứt âm, động tô đỏ */
 export function YaoBar({ yang, mv, big }: { yang: boolean; mv?: boolean; big?: boolean }) {
@@ -74,6 +75,8 @@ export interface LiuyaoFrameProps {
 }
 
 export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, headerExtra, showYongShen = true, showNuclear = false, trigramRoles }: LiuyaoFrameProps) {
+  const chartLogo = useChartLogo()[0];
+  const brandWeb = useBrandWeb()[0];
   // code quẻ gốc từ 6 hào (hào 1→6, dưới→trên)
   const code = out.fullYaos.slice().sort((a, b) => a.position - b.position).map((y) => (y.type === 1 ? '1' : '0')).join('');
   const changedCode = out.fullYaos.some((y) => y.changedYao)
@@ -130,7 +133,15 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
   return (
     <>
       <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`} data-png-export={`trang-dich-quai-${date}`}>
-        <div className="lyf-title">TRANG DỊCH QUÁI</div>
+        <div className="lyf-titlerow">
+          <div className="lyf-title">TRANG DỊCH QUÁI</div>
+          {(chartLogo || brandWeb) && (
+            <div className="lyf-brand">
+              {chartLogo && <img className="lyf-logo" src={chartLogo} alt="" />}
+              {brandWeb && <div className="lyf-web">{brandWeb}</div>}
+            </div>
+          )}
+        </div>
 
         {/* ── header thông tin ── */}
         <div className="ly-head lyf-head">

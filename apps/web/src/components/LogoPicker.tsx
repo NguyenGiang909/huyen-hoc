@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useChartLogo, fileToLogoDataUrl } from '../lib/chart-title';
+import { useChartLogo, useBrandWeb, fileToLogoDataUrl } from '../lib/chart-title';
 
 /** Nút chọn/xóa logo lá số — logo hiển thị trong lá số và theo luôn vào ảnh PNG xuất ra.
  *  Mặc định dùng logo của app; upload để thay, × để tắt hẳn. */
@@ -42,5 +42,19 @@ export function LogoPicker() {
         </button>
       )}
     </span>
+  );
+}
+
+/** Ô nhập dòng trang web/điện thoại hiển thị dưới logo — dùng chung mọi tab. */
+export function BrandWebInput() {
+  const [brandWeb, setBrandWeb] = useBrandWeb();
+  return (
+    <input
+      className="bz-web-inp"
+      value={brandWeb}
+      onChange={(e) => setBrandWeb(e.target.value)}
+      placeholder="Trang web (dưới logo)…"
+      title="Dòng chữ nhỏ dưới logo — thường là trang web hoặc số điện thoại"
+    />
   );
 }

@@ -7,7 +7,7 @@ import { BirthForm, CalPicker } from './BirthForm';
 import { vi } from '../lib/glossary';
 import { analyzeBaziRelations, type RelationPillar } from '../lib/bazi-relations';
 import { GIO_SINH, type BirthInput, type CalSystem } from '../lib/ziwei';
-import { LogoPicker } from './LogoPicker';
+import { LogoPicker, BrandWebInput } from './LogoPicker';
 import { useChartLogo, useBrandWeb } from '../lib/chart-title';
 
 // can/chi (ký tự Hán trong output taibu-core) → hành, dùng class .wx-c-* chung
@@ -55,7 +55,7 @@ interface Props {
 
 export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
   const chartLogo = useChartLogo()[0];
-  const [brandWeb, setBrandWeb] = useBrandWeb();
+  const brandWeb = useBrandWeb()[0];
   const input = useMemo(() => {
     const [y, m, d] = birth.dateStr.split('-').map(Number);
     if (!y || !m || !d) return null;
@@ -217,13 +217,7 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
         {out && (
           <>
             <LogoPicker />
-            <input
-              className="bz-web-inp"
-              value={brandWeb}
-              onChange={(e) => setBrandWeb(e.target.value)}
-              placeholder="Trang web (dưới logo)…"
-              title="Dòng chữ nhỏ dưới logo — thường là trang web hoặc số điện thoại"
-            />
+<BrandWebInput />
             <button type="button" className="bz-export" onClick={exportPng} disabled={exporting}>
               {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
             </button>

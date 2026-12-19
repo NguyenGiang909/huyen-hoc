@@ -27,10 +27,12 @@ export function YaoBar({ yang, mv, big }: { yang: boolean; mv?: boolean; big?: b
 
 /** Figure quẻ lớn: 6 hào xếp trên xuống dưới, hào động tô đỏ. */
 export function HexFigure({
-  code, moving, big, roles,
+  code, moving, movingMark, big, roles,
 }: {
   code: string;
   moving?: Set<number>;
+  /** dấu bên cạnh nét hào động: × ở bản quẻ, ○ ở biến quẻ */
+  movingMark?: 'x' | 'o';
   big?: boolean;
   /** Mai Hoa: quái trên/dưới của bản quẻ là Thể hay Dụng */
   roles?: { upper?: 'Thể' | 'Dụng'; lower?: 'Thể' | 'Dụng' };
@@ -47,7 +49,12 @@ export function HexFigure({
       <div className={`lyf-fig${big ? ' big' : ''}`}>
         {rows.map((pos) => (
           <div key={pos} className="lyf-row">
-            <YaoBar big={big} yang={code[pos - 1] === '1'} mv={moving?.has(pos) ?? false} />
+            <span className="lyf-barwrap">
+              <YaoBar big={big} yang={code[pos - 1] === '1'} mv={(movingMark !== 'o' && moving?.has(pos)) ?? false} />
+              {moving?.has(pos) && movingMark && (
+                <span className={`lyf-mark${movingMark === 'o' ? ' o' : ''}`}>{movingMark === 'o' ? '○' : '×'}</span>
+              )}
+            </span>
           </div>
         ))}
       </div>
@@ -161,7 +168,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
         <div className={`lyf-hexrow${showNuclear ? ' three' : ''}`}>
           <div className="lyf-hexcol">
             <div className="lyf-hexname">{nameOf(code, out.hexagramName, out.hexagramGong, mainCtx)}</div>
-            <HexFigure big code={code} moving={changing} roles={trigramRoles} />
+            <HexFigure big code={code} moving={changing} movingMark="x" roles={trigramRoles} />
             <div className="ly-ho dim">{hoOf(code, out.hexagramGong, mainCtx)}</div>
           </div>
           {showNuclear && (
@@ -175,7 +182,7 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
             <div className="lyf-hexname">
               {nameOf(bienCode, out.changedHexagramName ?? out.hexagramName, out.changedHexagramGong ?? out.hexagramGong, bienCtx)}
             </div>
-            <HexFigure big code={bienCode} />
+            <HexFigure big code={bienCode} moving={changing} movingMark="o" />
             <div className="ly-ho dim">{hoOf(bienCode, out.changedHexagramGong ?? out.hexagramGong, bienCtx)}{hasMoving ? '' : ' · QUẺ TĨNH'}</div>
           </div>
         </div>

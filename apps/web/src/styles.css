@@ -956,3 +956,7 @@ details.lp-section { padding: 8px 12px; }
 .ly-head.lyf-head { position: relative; padding-right: 150px; }
 
 .lyf-frame { position: relative; }
+
+/* dấu ×/○ cạnh nét hào động — tràn absolute không phá trục giữa */
+.lyf-barwrap { position: relative; display: inline-flex; }
+.lyf-mark { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); color: var(--lyf-red); font-weight: 700; font-size: 13px; line-height: 1; }

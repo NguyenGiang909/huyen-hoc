@@ -134,9 +134,13 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
     <>
       <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`} data-png-export={`trang-dich-quai-${date}`}>
         <div className="lyf-titlerow">
-          {chartLogo && <img className="lyf-logo" src={chartLogo} alt="" />}
           <div className="lyf-title">TRANG DỊCH QUÁI</div>
-          {brandWeb && <div className="lyf-web">{brandWeb}</div>}
+          {(chartLogo || brandWeb) && (
+            <div className="lyf-brand">
+              {chartLogo && <img className="lyf-logo" src={chartLogo} alt="" />}
+              {brandWeb && <div className="lyf-web">{brandWeb}</div>}
+            </div>
+          )}
         </div>
 
         {/* ── header thông tin ── */}

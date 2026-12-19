@@ -7,6 +7,8 @@ import { BirthForm, CalPicker } from './BirthForm';
 import { vi } from '../lib/glossary';
 import { analyzeBaziRelations, type RelationPillar } from '../lib/bazi-relations';
 import { GIO_SINH, type BirthInput, type CalSystem } from '../lib/ziwei';
+import { LogoPicker } from './LogoPicker';
+import { useChartLogo } from '../lib/chart-title';
 
 // can/chi (ký tự Hán trong output taibu-core) → hành, dùng class .wx-c-* chung
 const CAN_WX: Record<string, string> = {
@@ -52,6 +54,7 @@ interface Props {
 }
 
 export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
+  const chartLogo = useChartLogo()[0];
   const input = useMemo(() => {
     const [y, m, d] = birth.dateStr.split('-').map(Number);
     if (!y || !m || !d) return null;
@@ -211,16 +214,20 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
           <CalPicker value={cal} onChange={setCal} />
         </BirthForm>
         {out && (
-          <button type="button" className="bz-export" onClick={exportPng} disabled={exporting}>
-            {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
-          </button>
+          <>
+            <LogoPicker />
+            <button type="button" className="bz-export" onClick={exportPng} disabled={exporting}>
+              {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}
+            </button>
+          </>
         )}
       </div>
       {!out && <p className="dim">Nhập ngày sinh hợp lệ để lập lá số.</p>}
       {out && pillars && (
-        <div className="bz-sheet" ref={sheetRef}>
+        <div className="bz-sheet" ref={sheetRef} data-png-export={`la-so-bat-tu-${birth?.dateStr || 'la-so'}`}>
           {birthInfo && (
             <div className="bz-birth">
+              {chartLogo && <img className="bz-logo" src={chartLogo} alt="" />}
               <span className="bz-birth-title">Lá số Bát Tự</span>
               <span><b>{birthInfo.gender}</b> · Dương lịch {birthInfo.solarText} · giờ {birthInfo.hourText}</span>
               <span className="dim">Âm lịch {birthInfo.lunarText}</span>
@@ -274,7 +281,7 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
                     <b className={`wx-c-${CHI_WX[d.branch] ?? 'tho'}`}>{vi(d.branch)}</b>
                   </div>
                   <div className="bz-dy-ten">{vi(d.branchTenGod)}</div>
-                  <div className="bz-dy-age">{d.startAge}t · {d.startYear}</div>
+                  <div className="bz-dy-age">{d.startAge}–{d.startAge + 9}t<br />{d.startYear}</div>
                 </div>
               ))}
             </div>

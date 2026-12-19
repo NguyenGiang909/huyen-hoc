@@ -22,6 +22,7 @@ import { SihuaLookup } from './SihuaLookup';
 import { TamHopChart } from './TamHopChart';
 import { computeLuongPhai, computeViChart, computeLuuForYear, computeNguyetHan, relocateHoaLinh, applyZhongzhou, type BirthInput, type CalSystem } from '../lib/ziwei';
 import { useChartTitle } from '../lib/chart-title';
+import { LogoPicker } from './LogoPicker';
 
 /** Props ngày sinh + hệ phái chia sẻ giữa Tử Vi và Khâm Thiên — nâng lên App
  *  để chuyển tab không mất dữ liệu đã nhập. */
@@ -221,6 +222,7 @@ export function ZiweiTab({ birth, setBirth, profileId, setProfileId, cal, setCal
             onChange={(e) => setChartTitle(e.target.value)}
           />
         </label>
+          <LogoPicker />
         {viChart && (
           <button type="button" className="btn-export-png" onClick={exportPng} disabled={exporting}>
             {exporting ? 'Đang xuất…' : 'Lưu ảnh PNG'}

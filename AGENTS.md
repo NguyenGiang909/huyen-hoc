@@ -2,6 +2,9 @@
 
 ## Quy tắc của người dùng (standing instructions)
 - **Commit + push LUÔN ngay sau khi xong việc** — không cần hỏi xác nhận.
+- **Ghi chép phiên vào `docs/PHIEN-LAM-VIEC.md`** (một mục/ngày, mới nhất lên đầu) —
+  sổ gộp duy nhất, không tạo file theo ngày. Có phiên song song cùng repo — đọc sổ này
+  đầu tiên để biết phiên khác đã làm gì.
 - User sửa file giữa chừng: trước khi commit phải `git status`/`git diff` kiểm tra,
   chỉ stage phần việc của mình (selective staging), không cuốn theo việc đang dở của user.
 - File scratch trong `lab/` (ảnh png, script .mjs test…) KHÔNG commit.

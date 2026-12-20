@@ -1074,3 +1074,43 @@ details.lp-section { padding: 8px 12px; }
   .ly-split { grid-template-columns: 1fr; }
   .ly-split-l { position: static; }
 }
+
+/* ══ mobile ≤720px — đặt CUỐI FILE để thắng cascade ══ */
+@media (max-width: 720px) {
+  /* header gọn + nav cuộn ngang */
+  .app-header { gap: 12px; padding: 8px 10px; }
+  .app-header h1 { font-size: 15px; letter-spacing: 1px; }
+  .tabs { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { white-space: nowrap; padding: 5px 10px; font-size: 13px; flex: 0 0 auto; }
+  main { padding: 12px 10px; }
+
+  /* tử vi: panel lương phái không ép min-width */
+  .lp-wrap { min-width: 0; }
+
+  /* bát tự: header xếp lại, lưu niên 5x2 */
+  .bz-birth { flex-wrap: wrap; gap: 8px 12px; padding: 8px 4px 10px; }
+  .bz-birth-title { font-size: 18px; letter-spacing: 1px; }
+  .bz-birth-sub { font-size: 10.5px; }
+  .bz-fields { margin-left: 0; flex-basis: 100%; }
+  .bz-field { font-size: 12px; }
+  .bz-liunian { grid-template-columns: repeat(5, 1fr); }
+
+  /* tra cứu: bảng rộng cuộn ngang trong vùng chứa */
+  .lp-section, .mh-tuong-section { overflow-x: auto; }
+
+
+  /* ── lục hào / mai hoa: khung quẻ vừa màn hình, KHÔNG thanh trượt ── */
+  .lyf-frame { overflow-x: visible; padding: 8px 8px 0; margin: 10px 0 12px; }
+  .lyf-head, .lyf-hexrow, .lyf-grid2 { min-width: 0; }
+  .lyf-head { font-size: 12.5px; line-height: 1.55; }
+  .ly-head.lyf-head { padding-right: 88px; }
+  .lyf-brand { right: 10px; }
+  .lyf-logo { height: 56px; width: 56px; border-radius: 9px; }
+  .lyf-web { font-size: 9.5px; }
+  /* hai bảng hào xếp dọc — mỗi bảng full chiều rộng, đủ chỗ 6 cột */
+  .lyf-grid2 { grid-template-columns: 1fr; margin: 0 -8px; }
+  .lyf-half + .lyf-half { border-left: 0; border-top: 1px solid var(--lyf-line); }
+  .lyf-hexrow { margin: 0 -8px; }
+  .lyf-hexcol { padding: 6px 4px; }
+}

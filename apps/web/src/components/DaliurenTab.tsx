@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { usePersistedState } from '../lib/persist';
+import { useFitZoom } from '../lib/fit-zoom';
 import { calculateDaliuren, type DaliurenOutput } from 'taibu-core/daliuren';
 import { CalPicker } from './BirthForm';
 import type { CalSystem } from '../lib/ziwei';
@@ -91,8 +92,9 @@ function TianDiPanGrid({ out }: { out: DaliurenOutput }) {
   [out.sanChuan.chu, out.sanChuan.zhong, out.sanChuan.mo].forEach((t, i) => {
     if (t[0]) truyenOf.set(t[0], [...(truyenOf.get(t[0]) ?? []), labels[i]]);
   });
+  const fitRef = useFitZoom<HTMLDivElement>(607);
   return (
-    <div className="lr-grid">
+    <div className="lr-grid" ref={fitRef}>
       {Object.entries(GRID_POS).map(([diZhi, [r, c]]) => {
         const g = byDiZhi.get(diZhi);
         if (!g) return null;

@@ -22,7 +22,13 @@ Nguồn dựng lần đầu (20/12): git log 68 commit + docs/GIT-REFLOG-archive
 **Android APK đang làm:**
 - Toolchain: JDK 21 có sẵn; cài Android cmdline-tools + platform-tools + platforms;android-34 + build-tools 34 + NDK 26.1.10909125 vào `%LOCALAPPDATA%\Android\Sdk` (setx ANDROID_HOME). Rust targets aarch64/armv7/i686/x86_64-linux-android.
 - Lỗi đã gặp: chạy 2 rustup song song → rollback lỗi rename file — chỉ chạy 1 cái, tuần tự.
-- `npx tauri android init` xong — project ở `apps/web/src-tauri/gen/android`. Build APK lần đầu đang chạy.
+- `npx tauri android init` xong — project ở `apps/web/src-tauri/gen/android` (đã commit, keystore.properties gitignored).
+- **APK đầu tiên build + ký + verify xong**: `D:\huyen-hoc-keys\Huyen-Hoc-0.1.0.apk` (46MB universal 4 ABI). Rust .so nhúng frontend — không có file assets riêng, bình thường với Tauri mobile.
+- Keystore `D:\huyen-hoc-keys\huyen-hoc.jks` + pass trong storepass.txt cùng thư mục — **NGOÀI repo, phải backup thủ công**; mất thì người dùng không update được mà phải gỡ cài lại. Validity 30 năm.
+- build.gradle.kts đã thêm signingConfigs release đọc keystore.properties — các lần build sau tự ký.
+- Frontend dist chưa đóng gói mới nhất vào APK? APK build chạy beforeBuildCommand npm run build — nên đã gồm mobile fit mới nhất.
+- Chưa test thiết bị thật: loại trừ rủi ro PNG export download trên Android WebView (showSaveFilePicker không có, fallback <a download> — cần test).
+- Tối ưu treo: APK 46MB vì universal 4 ABI × ~12MB .so — có thể tách per-ABI hoặc strip symbols sau.
 
 ---
 

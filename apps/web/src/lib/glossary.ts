@@ -123,7 +123,7 @@ const TERMS: [string, string][] = [
   ['飞宫格', 'Phi Cung Cách'], ['飞干格', 'Phi Can Cách'], ['伏宫格', 'Phục Cung Cách'],
   ['伏干格', 'Phục Can Cách'], ['上格', 'Thượng Cách'], ['得使', 'đắc sử'], ['门迫', 'môn phá'],
   ['星伏吟', 'tinh phục ngâm'], ['门伏吟', 'môn phục ngâm'], ['星反吟', 'tinh phản ngâm'],
-  ['门反吟', 'môn phản ngâm'], ['全盘', 'toàn bàn'],
+  ['门反吟', 'môn phản ngâm'], ['全盘', 'toàn bàn'], ['虚中', 'Hư Trung'], ['虛中', 'Hư Trung'],
   // bát tự — quan hệ can chi & thần sát ghép
   ['无恩之刑', 'vô ân chi hình'], ['恃势之刑', 'thiệt thế chi hình'], ['无礼之刑', 'vô lễ chi hình'],
   ['自刑', 'tự hình'], ['相刑', 'tương hình'], ['相破', 'tương phá'], ['相害', 'tương hại'], ['相冲', 'tương xung'],

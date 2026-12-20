@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePersistedState } from '../lib/persist';
-import { calculateQimen, type QimenOutput } from 'taibu-core/qimen';
+import { calculateQimen, deriveQimenPalace, type QimenInput, type QimenOutput } from 'taibu-core/qimen';
 import { CalPicker } from './BirthForm';
 import type { CalSystem } from '../lib/ziwei';
 import { vi } from '../lib/glossary';
+import { QimenLookup, qimenSelectorForLookup } from './QimenLookup';
 
 type QimenPalaceInfo = QimenOutput['palaces'][number];
 
@@ -17,13 +18,25 @@ const LUOSHU: Record<number, [number, number]> = {
 /** ngũ hành → class màu, dùng chung palette với các học phái khác */
 const WX_CLASS: Record<string, string> = { 木: 'moc', 火: 'hoa', 土: 'tho', 金: 'kim', 水: 'thuy' };
 
-function PalaceCell({ p, style }: { p: QimenPalaceInfo; style?: React.CSSProperties }) {
+function PalaceCell({ p, style, active, onSelect }: {
+  p: QimenPalaceInfo;
+  style?: React.CSSProperties;
+  active: boolean;
+  onSelect: () => void;
+}) {
   const flags = [
     p.isKongWang && 'không vong', p.isYiMa && 'dịch mã', p.isRuMu && 'nhập mộc', p.isMenPo && 'môn phá', p.isJiXing && 'kịch hình',
   ].filter((f): f is string => Boolean(f));
   const isCenter = p.palaceIndex === 5;
+  const formations = p.formations.filter((name) => !(p.isMenPo && name === '门迫'));
   return (
-    <div className={`qm-cell ${isCenter ? 'qm-center' : ''}`} style={style}>
+    <button
+      type="button"
+      aria-pressed={active}
+      className={`qm-cell qm-cell-btn ${isCenter ? 'qm-center' : ''} ${active ? 'active' : ''}`}
+      style={style}
+      onClick={onSelect}
+    >
       <div className="qm-cell-top dim">
         <span>{vi(p.deity)}</span>
         <span>{vi(p.palaceName)} · {vi(p.element)}</span>
@@ -41,29 +54,60 @@ function PalaceCell({ p, style }: { p: QimenPalaceInfo; style?: React.CSSPropert
       </div>
       <div className={`qm-gate wx-c-${WX_CLASS[p.gateElement] ?? 'tho'}`}>{vi(p.gate)}</div>
       <div className="qm-flags">{flags.map((f) => <span key={f} className="flag">{f}</span>)}</div>
-      {p.formations.length > 0 && <div className="qm-formations">{p.formations.map(vi).join('；')}</div>}
-    </div>
+      {formations.length > 0 && <div className="qm-formations">{formations.map(vi).join('；')}</div>}
+    </button>
   );
 }
 
+interface QimenFormState {
+  date: string;
+  hour: number;
+  minute: number;
+  panType: 'zhuan' | 'fei';
+  juMethod: 'chaibu' | 'maoshan' | 'equal';
+  question: string;
+}
+
+function qimenInputFromForm(form: QimenFormState): QimenInput | null {
+  const [year, month, day] = form.date.split('-').map(Number);
+  if (!year) return null;
+  return {
+    year, month, day, hour: form.hour, minute: form.minute,
+    panType: form.panType, juMethod: form.juMethod,
+    question: form.question || undefined, timezone: 'Asia/Ho_Chi_Minh',
+  };
+}
+
 export function QimenTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSystem) => void }) {
-  const [form, setForm] = usePersistedState('qm-form', { date: '2026-12-05', hour: 15, minute: 0, panType: 'zhuan' as 'zhuan' | 'fei', juMethod: 'chaibu' as 'chaibu' | 'maoshan' | 'equal', question: '' });
+  const [form, setForm] = usePersistedState<QimenFormState>('qm-form', { date: '2026-12-05', hour: 15, minute: 0, panType: 'zhuan', juMethod: 'chaibu', question: '' });
   const [out, setOut] = useState<QimenOutput | null>(null);
   const [err, setErr] = useState('');
+  const [lookup, setLookup] = useState('zhishi');
+  const input = useMemo(() => qimenInputFromForm(form), [form]);
 
   useEffect(() => {
     let live = true;
-    const [y, m, d] = form.date.split('-').map(Number);
-    if (!y) return;
-    calculateQimen({
-      year: y, month: m, day: d, hour: form.hour, minute: form.minute,
-      panType: form.panType, juMethod: form.juMethod,
-      question: form.question || undefined, timezone: 'Asia/Ho_Chi_Minh',
-    })
+    if (!input) return;
+    calculateQimen(input)
       .then((r) => { if (live) { setOut(r); setErr(''); } })
       .catch((e) => { if (live) { setErr(String(e)); setOut(null); } });
     return () => { live = false; };
-  }, [form]);
+  }, [input]);
+
+  const lookupState = useMemo(() => {
+    if (!out || !input) return null;
+    try {
+      return { detail: deriveQimenPalace(out, qimenSelectorForLookup(lookup, out), input), missing: false };
+    } catch {
+      try {
+        return { detail: deriveQimenPalace(out, { palace: out.zhiShi.palace }, input), missing: true };
+      } catch {
+        return null;
+      }
+    }
+  }, [out, input, lookup]);
+  const lookupDetail = lookupState?.detail ?? null;
+  const activePalaceIndex = lookupDetail?.sections.宫位.宫位序号 ?? out?.zhiShi.palace;
 
   return (
     <div className="tab-qimen">
@@ -100,9 +144,18 @@ export function QimenTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSyste
           <div className="qm-grid">
             {out.palaces.map((p) => {
               const pos = LUOSHU[p.palaceIndex];
-              return pos ? <PalaceCell key={p.palaceIndex} p={p} style={{ gridRow: pos[0] + 1, gridColumn: pos[1] + 1 }} /> : null;
+              return pos ? (
+                <PalaceCell
+                  key={p.palaceIndex}
+                  p={p}
+                  active={activePalaceIndex === p.palaceIndex}
+                  onSelect={() => setLookup(`palace:${p.palaceIndex}`)}
+                  style={{ gridRow: pos[0] + 1, gridColumn: pos[1] + 1 }}
+                />
+              ) : null;
             })}
           </div>
+          {lookupDetail && <QimenLookup detail={lookupDetail} chart={out} lookup={lookup} missing={lookupState?.missing ?? false} onLookup={setLookup} />}
           {out.globalFormations.length > 0 && (
             <details className="lp-section">
               <summary>Cách cục toàn cục ({out.globalFormations.length})</summary>

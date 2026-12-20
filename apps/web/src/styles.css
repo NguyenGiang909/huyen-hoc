@@ -351,7 +351,7 @@ details.lp-section { padding: 8px 12px; }
 .thc-arrow.sel { stroke-width: 1.5; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6)); }
 .thc-arrow-letter { font: 800 10px system-ui, sans-serif; fill: #10131b; text-anchor: middle; }
 
-.thc-legend { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; font-size: 11px; padding: 0 20px; }
+.thc-legend { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; font-size: 11px; padding: 2px 20px 14px; }
 .thc-legend-item { display: inline-flex; align-items: center; gap: 4px; }
 .thc-legend-sep { width: 1px; height: 14px; background: #343a4c; }
 .thc-flybar { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; margin: 8px 20px 0; padding: 7px 10px; border: 1px solid #343a4c; border-radius: 6px; font-size: 12px; background: #171b27; }

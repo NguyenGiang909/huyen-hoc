@@ -1,10 +1,10 @@
-# Bài công bố Huyền Học — bản chia sẻ file cài (repo private)
+# Bài công bố Huyền Học — bản mã nguồn mở (repo public)
 
 ---
 
-**HUYỀN HỌC — phần mềm lá số miễn phí, xin gửi tới anh em đồng môn**
+**HUYỀN HỌC — phần mềm lá số mã nguồn mở, miễn phí, xin gửi tới anh em đồng môn**
 
-Sau một tháng mày mò đêm hôm, tôi xin chia sẻ công cụ tự xây dựng cho chính việc nghiên cứu và luận đoán của mình: **Huyền Học** — một phần mềm gom đủ 8 bộ môn trong một ứng dụng duy nhất, chạy trên máy tính Windows, **hoàn toàn miễn phí**.
+Sau một tháng mày mò đêm hôm, tôi xin chia sẻ công cụ tự xây dựng cho chính việc nghiên cứu và luận đoán của mình: **Huyền Học** — một phần mềm gom đủ 8 bộ môn trong một ứng dụng duy nhất, chạy trên máy tính Windows, **hoàn toàn miễn phí và công khai mã nguồn**.
 
 **Tám bộ môn trong một app:**
 
@@ -29,17 +29,20 @@ Sau một tháng mày mò đêm hôm, tôi xin chia sẻ công cụ tự xây d�
 - **Vừa xem vừa tra** — tượng quẻ, tượng phi tinh, loại chiêm hiện ngay cạnh lá số, hai cột song song như ngồi nghiên cứu.
 - **Tự nhớ lá số đang xem** — hôm nay xem dở quẻ nào, mai mở app lên là tiếp tục ngay đúng chỗ đó.
 
-Phần mềm làm trước hết để tự dùng, nay thấy đã đủ chững nên xin chia sẻ cho anh em nào cần — file cài nhỏ gọn, cài xong dùng ngay, không cần đăng ký gì cả.
+Phần mềm làm trước hết để tự dùng, nay thấy đã đủ chững nên xin công khai cho anh em: tải về dùng thoải mái, góp ý thoải mái, ai biết lập trình muốn xem mã nguồn hay góp thêm tính năng càng quý.
 
-📥 **Anh em muốn dùng thử inbox hoặc bình luận bên dưới, tôi gửi link tải.** *(hoặc: Link tải — [DÁN LINK DRIVE]* *)*
+📥 **Tải file cài (Windows, 4 MB):** https://github.com/NguyenGiang909/huyen-hoc/releases/tag/v0.1.0
+*(vào link → kéo xuống mục Assets → bấm file Huyen-Hoc-0.1.0-setup.exe)*
+
+🔗 **Mã nguồn:** https://github.com/NguyenGiang909/huyen-hoc
 
 Anh em dùng thử thấy chỗ nào sai sót — nhất là phần an sao, tứ hóa, quẻ đề — xin cứ nói thẳng, tôi đối chiếu sách và sửa ngay. Mệnh lý vốn là đường dài, công cụ tốt chỉ là phương tiện — mong được học hỏi cùng anh em.
 
-#TuVi #BatTu #LucHao #MaiHoa #KyMon #LucNham
+#TuVi #BatTu #LucHao #MaiHoa #KyMon #LucNham #MaNguonMo
 
 ---
 
 **Ghi chú khi đăng:**
-- Kèm 2-3 ảnh chụp màn hình: lá số tử vi tam hợp, khung Trang Dịch Quái, lá số bát tự có logo — ảnh thật từ app sức hút hơn chữ nhiều
-- Nếu up file cài lên Drive: bấm chuột phải file → Chia sẻ → "Bất kỳ ai có đường link" → dán vào chỗ [DÁN LINK DRIVE] và xóa dòng inbox
-- File cài: `D:\huyen-hoc\apps\web\src-tauri\target\release\bundle\nsis\Huyền Học_0.1.0_x64-setup.exe` (4.1 MB)
+- Kèm 2-3 ảnh chụp màn hình thật: lá số tử vi tam hợp, khung Trang Dịch Quái, lá số bát tự có logo — ảnh thật hút hơn chữ nhiều
+- Link release đã kiểm chứng tải công khai không cần đăng nhập; muốn link tải thẳng một phát (không qua trang release) thì dùng: https://github.com/NguyenGiang909/huyen-hoc/releases/download/v0.1.0/Huyen-Hoc-0.1.0-setup.exe
+- Khi ra bản mới: nhớ đổi link v0.1.0 → bản mới, hoặc chỉ trang release latest: https://github.com/NguyenGiang909/huyen-hoc/releases/latest

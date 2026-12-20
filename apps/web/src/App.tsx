@@ -8,16 +8,18 @@ import { QimenTab } from './components/QimenTab';
 import { LiuyaoTab } from './components/LiuyaoTab';
 import { MeihuaTab } from './components/MeihuaTab';
 import type { BirthInput, CalSystem } from './lib/ziwei';
+import { usePersistedState } from './lib/persist';
 import { PngContextMenu } from './components/PngContextMenu';
 
 export default function App() {
-  const [tab, setTab] = useState<string>('ziwei');
+  const [tab, setTab] = usePersistedState<string>('hh-tab', 'ziwei');
   // ngày sinh + hệ phái dùng chung cho Tử Vi và Khâm Thiên — nhập một lần,
-  // chuyển tab không mất; state nâng lên đây vì 2 tab cùng phân tích 1 lá số
-  const [birth, setBirth] = useState<BirthInput>({ dateStr: '1990-05-15', timeIndex: 8, gender: 'male' });
-  const [profileId, setProfileId] = useState<string>('nam-phai-vn');
+  // chuyển tab không mất; state nâng lên đây vì 2 tab cùng phân tích 1 lá số.
+  // Nhớ localStorage: mở lại app khôi phục đúng lá số đang xem gần nhất.
+  const [birth, setBirth] = usePersistedState<BirthInput>('hh-birth', { dateStr: '1990-05-15', timeIndex: 8, gender: 'male' });
+  const [profileId, setProfileId] = usePersistedState<string>('hh-profile', 'nam-phai-vn');
   // hệ lịch âm dùng chung mọi bộ môn: VN (điểm sóc UTC+7) hay TQ (engine gốc)
-  const [cal, setCal] = useState<CalSystem>('vn');
+  const [cal, setCal] = usePersistedState<CalSystem>('hh-cal', 'vn');
   // giao diện sáng/tối — mặc định tối, nhớ lựa chọn
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     (localStorage.getItem('hh-theme') as 'dark' | 'light') || 'dark');
@@ -26,7 +28,7 @@ export default function App() {
     localStorage.setItem('hh-theme', theme);
   }, [theme]);
   // bảng tứ hóa: phổ thông (mặc định) hay Trung Châu (khoa Mậu→Thái Dương, Canh/Nhâm→Thiên Phủ)
-  const [zzSihua, setZzSihua] = useState(false);
+  const [zzSihua, setZzSihua] = usePersistedState<boolean>('hh-zzsihua', false);
   const shared = { birth, setBirth, profileId, setProfileId, cal, setCal, zzSihua, setZzSihua };
   const calOnly = { cal, setCal };
 

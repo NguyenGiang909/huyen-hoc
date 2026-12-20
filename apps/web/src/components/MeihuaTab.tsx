@@ -7,6 +7,7 @@ import type { CalSystem } from '../lib/ziwei';
 
 import { vi } from '../lib/glossary';
 import { viMeihua } from '../lib/meihua-vi';
+import { usePersistedState } from '../lib/persist';
 import { LiuyaoFrame } from './LiuyaoFrame';
 import { MeihuaTuongTable } from './MeihuaTuongTable';
 import { LogoPicker, BrandWebInput } from './LogoPicker';
@@ -89,12 +90,13 @@ function vnTimeCastNumbers(date: string, hour: number): number[] | null {
 }
 
 export function MeihuaTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSystem) => void }) {
-  const [question, setQuestion] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [hour, setHour] = useState(() => new Date().getHours());
-  const [minute, setMinute] = useState(() => new Date().getMinutes());
-  const [method, setMethod] = useState<Method>('time');
-  const [nums, setNums] = useState<[number, number, number]>([0, 0, 0]);
+  // mọi input nhớ localStorage — mở lại app thấy đúng quẻ đang xem gần nhất
+  const [question, setQuestion] = usePersistedState('mh-question', '');
+  const [date, setDate] = usePersistedState('mh-date', new Date().toISOString().slice(0, 10));
+  const [hour, setHour] = usePersistedState('mh-hour', new Date().getHours());
+  const [minute, setMinute] = usePersistedState('mh-minute', new Date().getMinutes());
+  const [method, setMethod] = usePersistedState<Method>('mh-method', 'time');
+  const [nums, setNums] = usePersistedState<[number, number, number]>('mh-nums', [0, 0, 0]);
 
   // 'time' + lịch VN: tự tính số gieo theo âm VN rồi nạp qua number_triplet.
   // Phải useMemo: vnTimeCastNumbers trả về array mới mỗi render; nếu để trực tiếp,

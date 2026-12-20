@@ -5,6 +5,7 @@ import { CalPicker } from './BirthForm';
 import { vi, hexName } from '../lib/glossary';
 import { LiuyaoFrame, YaoBar, YongShenPanel } from './LiuyaoFrame';
 import type { CalSystem } from '../lib/ziwei';
+import { usePersistedState } from '../lib/persist';
 import { LogoPicker, BrandWebInput } from './LogoPicker';
 
 const YONG_SHEN = ['妻财', '官鬼', '父母', '兄弟', '子孙'] as const;
@@ -12,19 +13,20 @@ const YONG_SHEN = ['妻财', '官鬼', '父母', '兄弟', '子孙'] as const;
 type Method = 'time' | 'coins' | 'select';
 
 export function LiuyaoTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSystem) => void }) {
-  const [question, setQuestion] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [hour, setHour] = useState(() => new Date().getHours());
-  const [minute, setMinute] = useState(() => new Date().getMinutes());
-  const [method, setMethod] = useState<Method>('coins');
+  // mọi input nhớ localStorage — mở lại app thấy đúng quẻ đang xem gần nhất
+  const [question, setQuestion] = usePersistedState('lh-question', '');
+  const [date, setDate] = usePersistedState('lh-date', new Date().toISOString().slice(0, 10));
+  const [hour, setHour] = usePersistedState('lh-hour', new Date().getHours());
+  const [minute, setMinute] = usePersistedState('lh-minute', new Date().getMinutes());
+  const [method, setMethod] = usePersistedState<Method>('lh-method', 'coins');
   // gieo đồng xu: tổng 3 đồng xu mỗi lần, hào 1 (dưới) → hào 6 (trên)
-  const [yaos, setYaos] = useState<number[]>([7, 7, 7, 7, 7, 7]);
-  const [hexSel, setHexSel] = useState('乾为天');
+  const [yaos, setYaos] = usePersistedState<number[]>('lh-yaos', [7, 7, 7, 7, 7, 7]);
+  const [hexSel, setHexSel] = usePersistedState('lh-hexsel', '乾为天');
   // hào động chọn tay trong chế độ chọn quẻ — index 0 = hào 1 (dưới).
   // Người gieo xuống tiền biết hào nào động, không tự tính biến quái —
   // biến quái được suy ra tự động bằng cách lật các hào động.
-  const [movingSel, setMovingSel] = useState<boolean[]>([false, false, false, false, false, false]);
-  const [targets, setTargets] = useState<string[]>(['妻财', '官鬼', '父母', '兄弟', '子孙']);
+  const [movingSel, setMovingSel] = usePersistedState<boolean[]>('lh-movingsel', [false, false, false, false, false, false]);
+  const [targets, setTargets] = usePersistedState<string[]>('lh-targets', ['妻财', '官鬼', '父母', '兄弟', '子孙']);
   const [out, setOut] = useState<LiuyaoOutput | null>(null);
   const [err, setErr] = useState('');
 

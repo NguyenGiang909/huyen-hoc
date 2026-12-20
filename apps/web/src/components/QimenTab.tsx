@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { usePersistedState } from '../lib/persist';
 import { calculateQimen, type QimenOutput } from 'taibu-core/qimen';
 import { CalPicker } from './BirthForm';
 import type { CalSystem } from '../lib/ziwei';
@@ -46,7 +47,7 @@ function PalaceCell({ p, style }: { p: QimenPalaceInfo; style?: React.CSSPropert
 }
 
 export function QimenTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSystem) => void }) {
-  const [form, setForm] = useState({ date: '2026-12-05', hour: 15, minute: 0, panType: 'zhuan' as 'zhuan' | 'fei', juMethod: 'chaibu' as 'chaibu' | 'maoshan' | 'equal', question: '' });
+  const [form, setForm] = usePersistedState('qm-form', { date: '2026-12-05', hour: 15, minute: 0, panType: 'zhuan' as 'zhuan' | 'fei', juMethod: 'chaibu' as 'chaibu' | 'maoshan' | 'equal', question: '' });
   const [out, setOut] = useState<QimenOutput | null>(null);
   const [err, setErr] = useState('');
 

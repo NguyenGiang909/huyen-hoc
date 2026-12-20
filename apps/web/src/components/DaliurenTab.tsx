@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { usePersistedState } from '../lib/persist';
 import { calculateDaliuren, type DaliurenOutput } from 'taibu-core/daliuren';
 import { CalPicker } from './BirthForm';
 import type { CalSystem } from '../lib/ziwei';
@@ -124,10 +125,10 @@ function TianDiPanGrid({ out }: { out: DaliurenOutput }) {
 }
 
 export function DaliurenTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSystem) => void }) {
-  const [date, setDate] = useState('2026-12-05');
-  const [hour, setHour] = useState(15);
-  const [minute, setMinute] = useState(0);
-  const [question, setQuestion] = useState('');
+  const [date, setDate] = usePersistedState('dlr-date', '2026-12-05');
+  const [hour, setHour] = usePersistedState('dlr-hour', 15);
+  const [minute, setMinute] = usePersistedState('dlr-minute', 0);
+  const [question, setQuestion] = usePersistedState('dlr-question', '');
 
   const out = useMemo(() => {
     try {

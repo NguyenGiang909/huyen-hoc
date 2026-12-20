@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { usePersistedState } from '../lib/persist';
 import { calculateXiaoliurenData, type XiaoliurenStatus } from 'taibu-core/xiaoliuren';
 import { solar2vnLunar, parseYmd } from '@school/index.ts';
 import { CalPicker } from './BirthForm';
@@ -12,9 +13,9 @@ const NATURE_VI: Record<string, string> = { 吉: 'Cát', 凶: 'Hung', 半吉半�
 const ORDER: XiaoliurenStatus[] = ['大安', '留连', '速喜', '赤口', '小吉', '空亡'];
 
 export function XiaoliurenTab({ cal, setCal }: { cal: CalSystem; setCal: (c: CalSystem) => void }) {
-  const [date, setDate] = useState('2026-12-05');
-  const [hour, setHour] = useState(15);
-  const [question, setQuestion] = useState('');
+  const [date, setDate] = usePersistedState('xlr-date', '2026-12-05');
+  const [hour, setHour] = usePersistedState('xlr-hour', 15);
+  const [question, setQuestion] = usePersistedState('xlr-question', '');
 
   const out = useMemo(() => {
     try {

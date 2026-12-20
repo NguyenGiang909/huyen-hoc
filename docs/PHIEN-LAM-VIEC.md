@@ -46,6 +46,8 @@ Nguồn dựng lần đầu (20/12): git log 68 commit + docs/GIT-REFLOG-archive
 - Kỳ Môn tra cứu nhanh theo cung (`8c43bc3`) — engine deriveQimenPalace đủ dữ kiện; bấm cung/Trực Phù/Trực Sử/trụ can/bát môn xem chi tiết; xử lý trung cung chuyển bàn, Hư Trung phi bàn
 - Bát Tự quan hệ trụ 2 cột (`4a1c7ed`) — lá số xuất PNG đỡ dài; sửa khoảng trắng dính chữ can chi tự hợp
 
+**Quyết định phát hành:** repo GIỮ PRIVATE — trong history có nguyên văn sách bản quyền (PDF Vương Đình Chi, bản dịch Việt Lương Nhược Du) không public được; chia sẻ app qua file cài đặt. Bài công bố viết sẵn ở `docs/BAI-CONG-BO.md` (hướng inbox/Drive, không link GitHub).
+
 **Việc treo cuối ngày:** 12 đoạn luận lai nhân cung Khâm Thiên (nhỏ, đã bàn chưa làm); tầng ứng kỳ động bàn (Phase C LUAN.md); tam hợp chưa có tra cách cục — nguyên liệu 51 cách cục Việt sẵn trong `references/TuViMCP/tuvi_mcp/_data/cach_cuc.json`.
 
 ## Phiên 18/12 — Tra sách Mai Hoa, chuột phải lưu ảnh, quẻ đề thẳng hàng

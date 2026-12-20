@@ -557,8 +557,13 @@ details.lp-section { padding: 8px 12px; }
 .bz-dy-ten { font-size: 10.5px; color: var(--dim, #9aa); min-height: 13px; }
 .bz-dy-age { font-size: 10px; color: var(--dim, #9aa); margin-top: 2px; line-height: 1.3; }
 .bz-dy-note { font-size: 11px; margin: 6px 0 0; }
-/* quan hệ trụ — nhãn loại phân màu hợp/xung */
-.bz-rel { display: flex; align-items: baseline; gap: 8px; }
+/* quan hệ trụ — nhãn loại phân màu hợp/xung; xếp 2 cột cho khung ảnh đỡ dài, màn hẹp về 1 cột */
+.bz-rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+@media (max-width: 720px) {
+  .bz-rel-grid { grid-template-columns: 1fr; }
+}
+.bz-rel { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.bz-rel > span:last-child { min-width: 0; }
 .bz-rel-type { flex: 0 0 auto; min-width: 64px; text-align: center; font-size: 10.5px; font-weight: 600; border-radius: 3px; padding: 0 5px; border: 1px solid; }
 .bz-rel-type.hop { color: #7fb069; border-color: color-mix(in srgb, #7fb069 55%, transparent); background: color-mix(in srgb, #7fb069 10%, transparent); }
 .bz-rel-type.khac { color: #e57373; border-color: color-mix(in srgb, #e57373 55%, transparent); background: color-mix(in srgb, #e57373 9%, transparent); }

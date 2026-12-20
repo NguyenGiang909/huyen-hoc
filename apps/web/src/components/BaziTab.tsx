@@ -320,16 +320,18 @@ export function BaziTab({ birth, setBirth, cal, setCal }: Props) {
           {relationItems.length > 0 && (
             <div className="lp-section">
               <h3>Quan hệ trụ</h3>
-              {relationItems.map((r, i) => (
-                <div key={i} className="row bz-rel">
-                  <span className={`bz-rel-type ${r.nature}`}>{r.type}</span>
-                  <span>
-                    {vi(r.text)}
-                    {r.hua && <span className="dim"> hóa {vi(r.hua)}</span>}
-                    <span className="dim"> ({r.pos.join('–')})</span>
-                  </span>
-                </div>
-              ))}
+              <div className="bz-rel-grid">
+                {relationItems.map((r, i) => (
+                  <div key={i} className="row bz-rel">
+                    <span className={`bz-rel-type ${r.nature}`}>{r.type}</span>
+                    <span>
+                      {vi(r.text)}
+                      {r.hua && <span className="dim"> hóa {vi(r.hua)}</span>}
+                      <span className="dim"> ({r.pos.join('–')})</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

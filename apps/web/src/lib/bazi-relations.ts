@@ -204,7 +204,7 @@ export function analyzeBaziRelations(pillars: RelationPillar[]): RelationItem[] 
   for (const p of pillars) {
     const bk = p.hiddenStems[0]?.stem;
     if (bk && wuHe(p.stem, bk)) {
-      items.push({ nature: 'hop', type: 'Tự hợp', text: `${p.stem}${p.branch}can chi tự hợp(${p.stem}${bk}hợp)`, pos: [POS_LABEL[p.key]] });
+      items.push({ nature: 'hop', type: 'Tự hợp', text: `${p.stem}${p.branch}can chi tự hợp (${p.stem}${bk}hợp)`, pos: [POS_LABEL[p.key]] });
     }
   }
 

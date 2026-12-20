@@ -47,6 +47,7 @@ Nguồn dựng lần đầu (20/12): git log 68 commit + docs/GIT-REFLOG-archive
 - Bát Tự quan hệ trụ 2 cột (`4a1c7ed`) — lá số xuất PNG đỡ dài; sửa khoảng trắng dính chữ can chi tự hợp
 
 **Quyết định phát hành:** repo GIỮ PRIVATE — trong history có nguyên văn sách bản quyền (PDF Vương Đình Chi, bản dịch Việt Lương Nhược Du) không public được; chia sẻ app qua file cài đặt. Bài công bố viết sẵn ở `docs/BAI-CONG-BO.md` (hướng inbox/Drive, không link GitHub).
+File cài đã up lên **GitHub Release v0.1.0** (asset `Huyen-Hoc-0.1.0-setup.exe`, đổi tên ASCII vì GitHub cắt dấu): https://github.com/NguyenGiang909/huyen-hoc/releases/tag/v0.1.0 — LƯU Ý repo private nên link chỉ tải được khi có quyền truy cập repo; muốn public link phải public repo hoặc share Drive. Build release mới: copy exe ra tên ASCII trước khi `gh release upload` (GitHub cắt ký tự Unicode trong tên asset).
 
 **Việc treo cuối ngày:** 12 đoạn luận lai nhân cung Khâm Thiên (nhỏ, đã bàn chưa làm); tầng ứng kỳ động bàn (Phase C LUAN.md); tam hợp chưa có tra cách cục — nguyên liệu 51 cách cục Việt sẵn trong `references/TuViMCP/tuvi_mcp/_data/cach_cuc.json`.
 

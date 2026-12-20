@@ -955,21 +955,21 @@ details.lp-section { padding: 8px 12px; }
 /* bảng kiểu trang in: hàng đều nhau để hai nửa thẳng hàng */
 .lyf-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; }
 .lyf-table th {
-  height: 26px;
-  padding: 3px 4px;
+  height: 24px;
+  padding: 2px 3px;
   border-bottom: 1px solid var(--lyf-line);
   color: var(--text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   text-align: center;
   white-space: nowrap;
 }
 .lyf-table td {
-  height: 28px;
-  padding: 3px 4px;
+  height: 25px;
+  padding: 2px 3px;
   border-bottom: 1px solid var(--lyf-line);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 12.5px;
   text-align: center;
   vertical-align: middle;
   white-space: nowrap;
@@ -977,23 +977,25 @@ details.lp-section { padding: 8px 12px; }
   text-overflow: ellipsis;
 }
 .lyf-table tbody tr:last-child td { border-bottom: 0; }
-.lyf-subgrid .lyf-table td { height: 26px; font-size: 13px; }
+.lyf-subgrid .lyf-table td { height: 23px; font-size: 12px; }
 .lyf-subgrid { border-bottom: 0; }
 
 /* tỉ lệ cột theo mẫu truyền thống */
-.lyf-main-left th:nth-child(1) { width: 13%; }
+.lyf-table .ly-bar { width: 44px; height: 8px; gap: 6px; }
+.lyf-main-left th:nth-child(1) { width: 15%; }
 .lyf-main-left th:nth-child(2) { width: 10%; }
 .lyf-main-left th:nth-child(3) { width: 17%; }
-.lyf-main-left th:nth-child(4) { width: 20%; }
+.lyf-main-left th:nth-child(4) { width: 18%; }
 .lyf-main-left th:nth-child(5) { width: 31%; }
 .lyf-main-left th:nth-child(6) { width: 9%; }
-.lyf-main-right th:nth-child(1) { width: 19%; }
-.lyf-main-right th:nth-child(2) { width: 20%; }
+.lyf-main-right th:nth-child(1) { width: 20%; }
+.lyf-main-right th:nth-child(2) { width: 21%; }
 .lyf-main-right th:nth-child(3) { width: 9%; }
-.lyf-main-right th:nth-child(4) { width: 25%; }
-.lyf-main-right th:nth-child(5) { width: 27%; }
-.lyf-subtable th:first-child { width: 24%; }
-.lyf-subtable th:nth-child(2) { width: 15%; }
+.lyf-main-right th:nth-child(4) { width: 20%; }
+.lyf-main-right th:nth-child(5) { width: 16%; }
+.lyf-subtable th:first-child { width: 20%; }
+.lyf-subtable th:nth-child(3) { width: 17%; }
+.lyf-subtable th:nth-child(2) { width: 13%; }
 
 /* nét hào xanh, hào động đỏ */
 .lyf-yao { overflow: visible; }

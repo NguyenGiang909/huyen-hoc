@@ -1024,11 +1024,6 @@ details.lp-section { padding: 8px 12px; }
 .lyf-frame .ly-moving td.ly-vs-weak,
 .lyf-frame .ly-moving td.ly-vs-tu { color: var(--lyf-red) !important; }
 
-@media (max-width: 860px) {
-  .lyf-frame { padding-left: 8px; padding-right: 8px; overflow-x: auto; }
-  .lyf-hexrow, .lyf-grid2 { min-width: 720px; }
-  .lyf-head { min-width: 720px; }
-}
 @media print {
   .lyf-frame { break-inside: avoid; }
 }
@@ -1100,17 +1095,4 @@ details.lp-section { padding: 8px 12px; }
   .lp-section, .mh-tuong-section { overflow-x: auto; }
 
 
-  /* ── lục hào / mai hoa: khung quẻ vừa màn hình, KHÔNG thanh trượt ── */
-  .lyf-frame { overflow-x: visible; padding: 8px 8px 0; margin: 10px 0 12px; }
-  .lyf-head, .lyf-hexrow, .lyf-grid2 { min-width: 0; }
-  .lyf-head { font-size: 12.5px; line-height: 1.55; }
-  .ly-head.lyf-head { padding-right: 88px; }
-  .lyf-brand { right: 10px; }
-  .lyf-logo { height: 56px; width: 56px; border-radius: 9px; }
-  .lyf-web { font-size: 9.5px; }
-  /* hai bảng hào xếp dọc — mỗi bảng full chiều rộng, đủ chỗ 6 cột */
-  .lyf-grid2 { grid-template-columns: 1fr; margin: 0 -8px; }
-  .lyf-half + .lyf-half { border-left: 0; border-top: 1px solid var(--lyf-line); }
-  .lyf-hexrow { margin: 0 -8px; }
-  .lyf-hexcol { padding: 6px 4px; }
 }

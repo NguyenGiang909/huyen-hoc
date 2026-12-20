@@ -4,9 +4,19 @@ import { toBlob } from 'html-to-image';
 export async function nodeToPngBlob(node: HTMLElement): Promise<Blob> {
   const isLight = document.documentElement.dataset.theme === 'light';
   const bg = getComputedStyle(document.body).backgroundColor || (isLight ? '#f4f0e4' : '#171a26');
-  const blob = await toBlob(node, { pixelRatio: 2, backgroundColor: bg, cacheBust: true });
-  if (!blob) throw new Error('blob null');
-  return blob;
+  // các khối fit-zoom (khung quẻ, bàn lục nhâm trên màn hẹp) đang bị scale nhỏ
+  // để hiển thị — xuất ảnh thì reset về cỡ thiết kế cho chữ nét đúng kích thước
+  const scaled = [node, ...node.querySelectorAll<HTMLElement>('[data-fitzoom]')]
+    .filter((el): el is HTMLElement => el instanceof HTMLElement && !!el.dataset.fitzoom)
+    .map((el) => ({ el, zoom: el.style.zoom, width: el.style.width }));
+  for (const s of scaled) { s.el.style.zoom = ''; s.el.style.width = `${s.el.dataset.fitzoom}px`; }
+  try {
+    const blob = await toBlob(node, { pixelRatio: 2, backgroundColor: bg, cacheBust: true });
+    if (!blob) throw new Error('blob null');
+    return blob;
+  } finally {
+    for (const s of scaled) { s.el.style.zoom = s.zoom; s.el.style.width = s.width; }
+  }
 }
 
 /** Lưu blob với dialog "Save As" thật (File System Access API — Chrome/Edge/WebView2);

@@ -15,6 +15,7 @@ import {
 } from '../lib/liuyao-shared';
 import type { CalSystem } from '../lib/ziwei';
 import { useChartLogo, useBrandWeb } from '../lib/chart-title';
+import { useFitZoom } from '../lib/fit-zoom';
 
 /** nét hào: liền dương / đứt âm, động tô đỏ */
 export function YaoBar({ yang, mv, big }: { yang: boolean; mv?: boolean; big?: boolean }) {
@@ -177,9 +178,10 @@ export function LiuyaoFrame({ out, date, hour, minute, cal, question, methodVi, 
   const nameOf = (c: string, zhName: string, gong: string, ctx: ReturnType<typeof getHexagramContext>) =>
     ctx?.palace?.order === 0 ? `BÁT THUẦN ${vi(gong).toUpperCase()}` : hexName(c, zhName).toUpperCase();
 
+  const fitRef = useFitZoom<HTMLDivElement>(760);
   return (
     <>
-      <div className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`} data-png-export={`trang-dich-quai-${date}`}>
+      <div ref={fitRef} className={`lyf-frame${showNuclear ? ' lyf-nuc' : ''}`} data-png-export={`trang-dich-quai-${date}`}>
         <div className="lyf-title">TRANG DỊCH QUÁI</div>
 
         {/* ── header thông tin ── */}

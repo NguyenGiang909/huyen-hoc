@@ -6,6 +6,26 @@ Nguồn dựng lần đầu (20/12): git log 68 commit + docs/GIT-REFLOG-archive
 
 ---
 
+## 21/12/2026 — Mobile fit + chuẩn bị đóng gói Android
+
+**Responsive mobile (390px) — commit `857ce6e`, `2d0dad3`, `0889c64`:**
+- Nav 8 tab cuộn ngang — trước đẩy cả trang rộng 668px (thủ phạm chính mọi tràn vỡ)
+- **Quyết định thiết kế quan trọng: scale poster, KHÔNG xếp dọc.** User chốt hướng "co khoảng cách / giảm cỡ chữ, không xuống hàng tè le". Cơ chế `useFitZoom` (lib/fit-zoom.ts): zoom tỉ lệ toàn khối theo chiều rộng chứa — zoom ảnh hưởng layout nên cha tự co chiều cao, khác transform. Desktop đủ rộng → zoom 1 không đổi gì.
+- Khung Lục Hào/Mai Hoa: thiết kế 760px, scale vừa mọi độ rộng (390→0.49, cột hẹp 688→0.91). Hai bảng hào luôn cạnh nhau y hệt desktop.
+- Bàn Đại Lục Nhâm: zoom 607px design — tránh chồng lấn chữ trung tâm (co từng ô là vỡ).
+- **Xuất PNG reset zoom về cỡ thiết kế trong lúc render** (lib/export-png.ts qua data-fitzoom) — ảnh từ điện thoại vẫn 1520px nét. Lỗi đã bắt: reset zoom mà width về auto thì frame co theo parent → PNG nhỏ mờ.
+- Hết cắt chữ trong bảng: font th 12/td 12.5 ở cỡ thiết kế, nét hào bảng 44px, cân lại tỉ lệ cột (Hào phải 27→16%, Quái thân có width riêng) — probe scrollWidth/clientWidth xác nhận 0 ô tràn.
+- Bát tự header wrap + lưu niên 5×2; tử vi lp-wrap bỏ min-width 420; bảng tra mai hoa cuộn ngang trong vùng chứa.
+- Bài học cascade: media query phải đặt CUỐI file (block mobile tổng hợp cuối styles.css).
+- Regression 10/10 PASS sau mỗi commit.
+
+**Android APK đang làm:**
+- Toolchain: JDK 21 có sẵn; cài Android cmdline-tools + platform-tools + platforms;android-34 + build-tools 34 + NDK 26.1.10909125 vào `%LOCALAPPDATA%\Android\Sdk` (setx ANDROID_HOME). Rust targets aarch64/armv7/i686/x86_64-linux-android.
+- Lỗi đã gặp: chạy 2 rustup song song → rollback lỗi rename file — chỉ chạy 1 cái, tuần tự.
+- `npx tauri android init` xong — project ở `apps/web/src-tauri/gen/android`. Build APK lần đầu đang chạy.
+
+---
+
 ## Trạng thái hiện tại (chốt 20/12/2026)
 
 **App desktop (Tauri) + web, 8 tab, mọi tính toán client-side:**

@@ -28,7 +28,10 @@ Nguồn dựng lần đầu (20/12): git log 68 commit + docs/GIT-REFLOG-archive
 - build.gradle.kts đã thêm signingConfigs release đọc keystore.properties — các lần build sau tự ký.
 - Frontend dist chưa đóng gói mới nhất vào APK? APK build chạy beforeBuildCommand npm run build — nên đã gồm mobile fit mới nhất.
 - Chưa test thiết bị thật: loại trừ rủi ro PNG export download trên Android WebView (showSaveFilePicker không có, fallback <a download> — cần test).
-- Tối ưu treo: APK 46MB vì universal 4 ABI × ~12MB .so — có thể tách per-ABI hoặc strip symbols sau.
+- Tối ưu treo: strip symbols/lto chưa bật.
+- **Icon adaptive đã sửa** (21/12 chiều): APK đầu dùng icon template Tauri mặc định + nền trắng — crop tròn bị dẹt. Làm lại từ icon Bắc Đẩu gốc: navy #1e1b29 full-bleed + glyph 62.5% safe zone, gen bằng PIL vào cả gen/android/res lẫn src-tauri/icons/android. Commit icons đã push.
+- **Release v0.1.0 đã có 2 asset Android+Windows**: `Huyen-Hoc-0.1.0-arm64.apk` (13.6MB, chỉ arm64 — chiếm ~99% máy thật) + setup.exe Windows. Build arm64 chỉ 1.5 phút khi cargo fresh; universal 40+ phút vì cargo compile tuần tự 4 ABI do file lock.
+- Lưu ý build: `tauri android build --target aarch64` GHI ĐÈ cùng thư mục output universal — file universal thật phải build riêng nếu cần. Hiện chỉ phát hành bản arm64.
 
 ---
 

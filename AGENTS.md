@@ -27,3 +27,15 @@
   padding dọc — chữ sát mép biên ảnh sẽ bị cắt nửa glyph (foreignObject giãn layout)
 - Build desktop: `cd apps/web && npx tauri build` (~4-5 phút) →
   `apps/web/src-tauri/target/release/bundle/nsis/Huyền Học_0.1.0_x64-setup.exe`
+
+## Android APK
+- Toolchain đã cài: SDK/NDK 26.1 tại `%LOCALAPPDATA%\Android\Sdk` (env ANDROID_HOME đã setx),
+  JDK 21, rust targets 4×`*-linux-android`. Project: `apps/web/src-tauri/gen/android` (committed).
+- Build: `cd apps/web && npx tauri android build --apk` (universal 4 ABI, ~40 phút vì cargo compile
+  tuần tự từng ABI do file lock — `--target aarch64` chỉ 1 ABI nhanh hơn nhiều).
+  Output: `gen/android/app/build/outputs/apk/...` — đã cấu hình signingConfigs release đọc
+  `gen/android/keystore.properties` (gitignored) → APK ra đã ký sẵn.
+- Keystore NGOÀI repo: `D:\huyen-hoc-keys\huyen-hoc.jks`, pass trong storepass.txt cùng thư mục.
+  Mất keystore = user không update được app — phải backup.
+- Icon adaptive: nguồn `src-tauri/icons/icon.png` → script gen trong lab (navy #1e1b29 full-bleed,
+  glyph 62.5% safe zone). Nền trắng mặc định của `tauri icon` làm icon bị dẹt khi crop tròn.
